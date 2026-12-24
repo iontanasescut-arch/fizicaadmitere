@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="Fizică pentru liceu, Bacalaureat și admiterea la POLITEHNICA București și Academia Tehnică Militară. Teorie, probleme rezolvate, grile și laborator virtual.">
+  <title>Fizică pentru Bacalaureat și Admitere – 2027</title>
+  <link rel="stylesheet" href="style.css?v=1.0.0">
+  <script defer src="date.js?v=1.0.0"></script>
+  <script defer src="app.js?v=1.0.0"></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Sari la conținut</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="#acasa" aria-label="Fizica 2027, pagina principală"><span class="brand-symbol" aria-hidden="true">Φ</span><span>FIZICA<span class="logo-dot">.</span><small>BAC & ADMITERE 2027</small></span></a>
+      <button class="mobile-menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ <span>Meniu</span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigare principală">
+        <a href="#acasa" data-nav>Acasă</a><a href="#teorie" data-nav>Teorie</a><a href="#admitere" data-nav>Admitere</a><a href="#probleme" data-nav>Probleme</a><a href="#teste" data-nav>Teste</a><a href="#laborator" data-nav>Laborator</a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <section class="hero" id="acasa" aria-labelledby="hero-title">
+      <div class="hero-decor hero-orbit-a" aria-hidden="true"></div><div class="hero-decor hero-orbit-b" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-content"><span class="eyebrow">PLATFORMĂ EDUCAȚIONALĂ • ACCES GRATUIT</span>
+          <h1 id="hero-title">Înțelege fizica.<br><em>Rezolvă cu încredere.</em></h1>
+          <p>De la prima lecție de mecanică la grilele de admitere. Teorie clară, exemple explicate, exerciții originale, simulări și verificare imediată.</p>
+          <div class="hero-actions"><a class="btn primary" href="#admitere">Pregătire pentru admitere <span aria-hidden="true">→</span></a><a class="btn ghost-on-dark" href="#probleme">Explorează problemele</a></div>
+          <p class="hero-detail">Fără cont • Fără reclame • Accesibil de pe telefon și calculator</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="science-circle"><div class="science-dot"></div><div class="science-dot alt"></div><span class="science-glyph">F = m·a</span></div>
+          <div class="formula-card formula-top">v = v₀ + at</div><div class="formula-card formula-bottom">U = R · I</div>
+        </div>
+      </div>
+    </section>
+    <section class="container quicknav" aria-label="Acces rapid">
+      <a class="quick-card" href="#teorie"><span class="quick-icon blue">▦</span><span><strong>Clasele IX–XII</strong><small>Teorie și consolidare</small></span><span class="chevron">›</span></a>
+      <a class="quick-card" href="#admitere"><span class="quick-icon purple">◈</span><span><strong>Admitere 2027</strong><small>POLITEHNICA • ATM</small></span><span class="chevron">›</span></a>
+      <a class="quick-card" href="#teste"><span class="quick-icon orange">✓</span><span><strong>Grile interactive</strong><small>Corectare automată</small></span><span class="chevron">›</span></a>
+    </section>
+    <section class="section container" id="teorie" aria-labelledby="teorie-title">
+      <div class="section-header"><div><span class="section-kicker">ÎNVAȚĂ PAS CU PAS</span><h2 id="teorie-title">Fizică pentru clasele IX–XII</h2><p>Alege clasa. Lecțiile conțin idei esențiale, formule, exemple și atenționări.</p></div></div>
+      <div class="grade-tabs" id="gradeTabs" role="group" aria-label="Alege clasa"></div>
+      <div class="lessons-layout"><div class="lesson-list" id="lessonList"></div><div class="lesson-detail" id="lessonDetail" aria-live="polite"></div></div>
+    </section>
+    <section class="section section-tinted" id="admitere" aria-labelledby="admitere-title">
+      <div class="container"><div class="section-header"><div><span class="section-kicker">PREGĂTIRE DIRECȚIONATĂ</span><h2 id="admitere-title">Admitere la facultăți tehnice și militare</h2><p>Aceleași noțiuni, antrenament adaptat fiecărui examen.</p></div></div>
+        <div class="university-grid"><article class="university-card"><div class="uni-heading"><span class="uni-icon poli">P</span><div><h3>POLITEHNICA București</h3><span class="muted small">Pregătire pentru proba de fizică, acolo unde este prevăzută</span></div></div><p>Probleme pe capitole și metode, grile cu răspuns argumentat, simulări pentru facultățile care acceptă fizica în concurs.</p><div class="tag-list"><span>Mecanică</span><span>Termodinamică</span><span>Electricitate</span></div><div class="uni-actions"><button class="btn secondary" type="button" data-preset="poli">Vezi problemele →</button><a class="text-link" href="https://admitere.pub.ro/" target="_blank" rel="noopener noreferrer">Portal oficial ↗</a></div><p class="source-note">Condițiile și disciplinele depind de facultate. Referință documentară disponibilă: regulamentul 2026; regulamentul 2027 trebuie verificat la publicare.</p></article>
+          <article class="university-card accent-card"><div class="uni-heading"><span class="uni-icon atm">A</span><div><h3>Academia Tehnică Militară</h3><span class="muted small">„Ferdinand I” • sesiunea 2027–2028</span></div></div><p>Conform regulamentului publicat: 9 grile de fizică, dintre care 5 la mecanică și 4 la curent continuu, în cadrul unui test comun de 27 de grile, 180 de minute.</p><div class="tag-list"><span>5 × Mecanică</span><span>4 × Electricitate</span><span>4 variante de răspuns</span></div><div class="uni-actions"><button class="btn secondary" type="button" data-preset="atm">Probleme ATM →</button><a class="text-link" href="https://mta.ro/admitere" target="_blank" rel="noopener noreferrer">Admitere oficială ↗</a></div><p class="source-note">Testul interactiv de pe acest site folosește probleme proprii, nu reproduce un subiect oficial și nu include probele de matematică și informatică.</p></article></div>
+        <div class="roadmap-strip"><strong>Extindere:</strong><span>În viitoarele versiuni: alte universități tehnice și militare, arhive de subiecte, statistici pe capitole și variante complete cu barem. Disciplinele fiecărui concurs vor fi verificate separat.</span></div>
+      </div>
+    </section>
+    <section class="section container" id="probleme" aria-labelledby="probleme-title">
+      <div class="section-header"><div><span class="section-kicker">CULEGERE DIGITALĂ</span><h2 id="probleme-title">Bancă de probleme rezolvate</h2><p>Enunț, variante, raționament pas cu pas și greșeli de evitat.</p></div><span id="problemCount" class="total-count" aria-live="polite"></span></div>
+      <div class="filter-panel"><label class="field field-search"><span>Caută după cuvinte</span><input id="searchInput" type="search" placeholder="Ex.: legea lui Ohm, plan înclinat, viteză…" autocomplete="off"></label><label class="field"><span>Obiectiv</span><select id="goalFilter"><option value="toate">Toate</option><option value="bac">Bacalaureat</option><option value="poli">POLITEHNICA</option><option value="atm">ATM</option><option value="salvate">Salvate ☆</option></select></label><label class="field"><span>Capitol</span><select id="topicFilter"><option value="toate">Toate capitolele</option><option value="Mecanică">Mecanică</option><option value="Electricitate">Electricitate</option><option value="Termodinamică">Termodinamică</option><option value="Optică">Optică</option><option value="Oscilații și unde">Oscilații și unde</option><option value="Fizică modernă">Fizică modernă</option></select></label><label class="field"><span>Nivel</span><select id="levelFilter"><option value="toate">Toate nivelurile</option><option value="Fundamental">Fundamental</option><option value="Mediu">Mediu</option><option value="Avansat">Avansat</option></select></label><button class="reset-filter" id="clearFilters" type="button">Resetează filtrele</button></div>
+      <div class="problem-grid" id="problemsGrid" aria-live="polite"></div><div id="emptyProblems" class="empty-state" hidden>Nu există probleme pentru aceste filtre. Încearcă alt capitol sau elimină un filtru.</div>
+    </section>
+    <section class="section section-tinted" id="teste" aria-labelledby="teste-title"><div class="container"><div class="section-header"><div><span class="section-kicker">AUTOEVALUARE</span><h2 id="teste-title">Teste grilă interactive</h2><p>Exersează ca la admitere, apoi analizează explicațiile fiecărui răspuns.</p></div></div>
+      <div class="test-shell"><div class="test-intro"><span class="test-overline">TEST DE ANTRENAMENT • ATM • FIZICĂ</span><h3>9 probleme · mecanică și electricitate</h3><p>5 întrebări de mecanică și 4 de electricitate, fiecare cu 4 variante și un singur răspuns corect. Testul verifică exclusiv partea de fizică, nu reprezintă simularea examenului complet.</p><div class="test-meta"><span>◷ Ritm propriu</span><span>✓ Corectare imediată</span><span>↻ Repetare nelimitată</span></div><button class="btn primary" id="startTest" type="button">Începe testul →</button></div>
+      <div id="quizArea" class="quiz-area" hidden><div class="quiz-progress"><span id="quizProgressText"></span><div class="progress-track"><div id="quizProgressBar"></div></div></div><form id="quizForm"><div id="quizQuestion"></div><div class="quiz-bottom"><button type="button" class="btn secondary" id="prevQuestion">← Înapoi</button><button type="button" class="btn primary" id="nextQuestion">Următoarea →</button></div></form></div><div id="quizResult" class="quiz-results" hidden aria-live="polite"></div></div>
+    </div></section>
+    <section class="section container" id="laborator" aria-labelledby="lab-title"><div class="section-header"><div><span class="section-kicker">EXPERIMENTE VIRTUALE</span><h2 id="lab-title">Laborator: mișcarea rectilinie uniform variată</h2><p>Modifică viteza inițială și accelerația. Observă graficele poziției și vitezei.</p></div></div>
+      <div class="lab-layout"><div class="lab-controls"><h3>Parametrii mișcării</h3><label for="speedSlider">Viteza inițială <strong><output id="speedValue">4</output> m/s</strong></label><input id="speedSlider" type="range" min="0" max="20" step="1" value="4"><label for="accelSlider">Accelerația <strong><output id="accelValue">2</output> m/s²</strong></label><input id="accelSlider" type="range" min="-3" max="5" step="0.5" value="2"><label for="timeSlider">Momentul observat <strong><output id="timeValue">4</output> s</strong></label><input id="timeSlider" type="range" min="0" max="10" step="0.5" value="4"><div class="lab-readings"><div><span>Poziție</span><strong id="positionResult">32 m</strong></div><div><span>Viteză</span><strong id="velocityResult">12 m/s</strong></div></div><p class="lab-formula">x = v₀t + at²/2 &nbsp;&nbsp;·&nbsp;&nbsp; v = v₀ + at</p><p class="source-note">Model idealizat: mișcare pe o axă, accelerație constantă, x₀ = 0.</p></div>
+      <div class="lab-charts"><figure><figcaption>Poziția x(t) <span>metri</span></figcaption><canvas id="positionChart" role="img" aria-label="Graficul poziției în funcție de timp, din modelul de mișcare rectilinie uniform variată" height="220"></canvas></figure><figure><figcaption>Viteza v(t) <span>m/s</span></figcaption><canvas id="velocityChart" role="img" aria-label="Graficul vitezei în funcție de timp" height="220"></canvas></figure></div></div>
+    </section>
+    <section class="section section-tinted" id="resurse" aria-labelledby="sources-title"><div class="container"><span class="section-kicker">SURSE ȘI DOCUMENTE</span><h2 id="sources-title">Resurse oficiale pentru admitere</h2><p class="resource-lead">Documentele de concurs sunt distincte de problemele originale de antrenament. Cerințele se pot modifica de la un an la altul.</p><div class="resource-grid"><a href="https://mta.ro/wp-content/uploads/2026/12/Regulament_Admitere_ATM_2027-site.pdf" target="_blank" rel="noopener noreferrer"><strong>Regulament ATM 2027–2028 ↗</strong><span>Structura și condițiile concursului (PDF)</span></a><a href="https://mta.ro/culegeri-de-probleme-pentru-admitere" target="_blank" rel="noopener noreferrer"><strong>Culegeri oficiale ATM ↗</strong><span>Fizică, matematică și informatică</span></a><a href="https://upb.ro/wp-content/uploads/2026/01/Regulament_admitere_licenta_2026.pdf" target="_blank" rel="noopener noreferrer"><strong>Regulament POLITEHNICA 2026 ↗</strong><span>Referință până la apariția normelor 2027</span></a><a href="https://www.admitere.pub.ro/docs/exemplu-test-Fizica-20152.pdf" target="_blank" rel="noopener noreferrer"><strong>Exemplu test fizică POLITEHNICA ↗</strong><span>Model istoric publicat pe portalul oficial</span></a></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><strong>Φ FIZICA.</strong><p>Materiale pentru învățare și consolidare. Site educațional independent, neafiliat instituțiilor de admitere.</p></div><div><span>Versiunea <strong id="appVersion">1.0.0</strong> • 24 decembrie 2026</span><a href="#acasa">Înapoi sus ↑</a></div></div></footer>
+</body>
+</html>
