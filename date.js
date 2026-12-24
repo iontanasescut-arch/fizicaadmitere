@@ -1,10 +1,10 @@
-/* DATELE SITE-ULUI — ediția 2.1.0. Conținutul este separat de interfață, pentru extindere. */
+/* DATELE SITE-ULUI — ediția 2.2.0. Conținutul este separat de interfață, pentru extindere. */
 window.FIZICA_DATE = {
- version:'2.1.0',
+ version:'2.2.0',
  lessons:[
   {id:'ix-miscare',grade:'IX',title:'Mișcarea rectilinie',subtitle:'Poziție, viteză și accelerație',summary:'Descriem mișcarea unui corp printr-un sistem de referință, coordonate, timp, viteză și accelerație.',points:['Viteza medie este raportul dintre distanța totală parcursă și durata totală, pentru rapiditatea medie.','În MRU, viteza este constantă; în MRUV, accelerația este constantă.','Graficul x(t) este o dreaptă pentru MRU și o parabolă pentru MRUV.'],formula:'v = v₀ + at;  x = x₀ + v₀t + at²/2',example:'Un corp pornește cu v₀ = 2 m/s și accelerația a = 1 m/s². După 4 s: v = 6 m/s, iar deplasarea este 2·4 + 4²/2 = 16 m.',mistake:'Nu confunda distanța parcursă cu deplasarea atunci când mișcarea își schimbă sensul.'},
-  {id:'ix-forte',grade:'IX',title:'Principiile dinamicii',subtitle:'Forțe și legea a II-a Newton',summary:'Forța rezultantă determină accelerația, nu viteza în sine.',points:['Construim diagrama tuturor forțelor asupra unui singur corp.','Alegem axele în raport cu direcția mișcării sau cu planul înclinat.','Scriem proiecțiile ecuației vectoriale ΣF = ma pe axe.'],formula:'ΣF⃗ = m a⃗;  Ff = μN',example:'Pe un plan orizontal, un corp de 2 kg este tras cu 10 N, iar forța de frecare este 4 N. Rezultanta este 6 N, deci a = 3 m/s².',mistake:'Reacțiunea normală N nu este în orice situație egală cu mg.'},
-  {id:'ix-energie',grade:'IX',title:'Lucru mecanic și energie',subtitle:'Teorema variației energiei cinetice',summary:'Legăm forțele de variația energiei și utilizăm conservarea energiei când este aplicabilă.',points:['Lucrul mecanic al unei forțe constante este L = Fd cosα.','Energia cinetică depinde de pătratul vitezei.','Energia mecanică se conservă doar când lucrul forțelor neconservative este nul.'],formula:'Eₖ = mv²/2;  Eₚ = mgh;  ΔEₖ = Lrez',example:'La v = 3 m/s, un corp de 2 kg are Eₖ = 2·9/2 = 9 J.',mistake:'Nu aplica conservarea energiei mecanice fără a analiza frecările.'},
+  {id:'ix-forte',grade:'IX',title:'Principiile dinamicii',subtitle:'Forțe și legea a II-a Newton',summary:'Forța rezultantă determină accelerația, nu viteza în sine.',points:['Construim diagrama tuturor forțelor asupra unui singur corp.','Alegem axele în raport cu direcția mișcării sau cu planul înclinat.','Scriem proiecțiile ecuației vectoriale ΣF = ma pe axe.'],formula:'ΣFₓ = maₓ; ΣFᵧ = maᵧ; Ff = μN',example:'Pe un plan orizontal, un corp de 2 kg este tras cu 10 N, iar forța de frecare este 4 N. Rezultanta este 6 N, deci a = 3 m/s².',mistake:'Reacțiunea normală N nu este în orice situație egală cu mg.'},
+  {id:'ix-energie',grade:'IX',title:'Lucru mecanic și energie',subtitle:'Teorema variației energiei cinetice',summary:'Legăm forțele de variația energiei și utilizăm conservarea energiei când este aplicabilă.',points:['Lucrul mecanic al unei forțe constante este L = Fd cosα.','Energia cinetică depinde de pătratul vitezei.','Energia mecanică se conservă doar când lucrul forțelor neconservative este nul.'],formula:'E_c = mv²/2;  Eₚ = mgh;  ΔE_c = Lrez',example:'La v = 3 m/s, un corp de 2 kg are E_c = 2·9/2 = 9 J.',mistake:'Nu aplica conservarea energiei mecanice fără a analiza frecările.'},
   {id:'x-termica',grade:'X',title:'Starea gazului ideal',subtitle:'Parametri și transformări',summary:'Un sistem termodinamic este caracterizat prin parametri de stare precum presiunea, volumul și temperatura.',points:['Cantitatea de substanță se notează ν (niu), se măsoară în moli și este ν = m/M. Pentru ν constantă, pV/T este constant.','La izotermă T este constantă, deci pV este constant.','Temperatura din relația gazului ideal este în kelvini.'],formula:'pV = νRT;  ν = m/M;  p₁V₁/T₁ = p₂V₂/T₂',example:'La o transformare izotermă, dacă volumul scade de la 3 L la 2 L, presiunea crește de 1,5 ori.',mistake:'Nu utiliza grade Celsius în rapoartele temperaturilor absolute.'},
   {id:'x-electric',grade:'X',title:'Curent electric continuu',subtitle:'Legea lui Ohm și conexiuni',summary:'Curentul electric este mișcarea ordonată a purtătorilor de sarcină.',points:['Intensitatea I = ΔQ/Δt se măsoară în amperi.','Pentru rezistorul ohmic, U = RI.','La serie rezistențele se adună; la paralel se adună conductanțele.'],formula:'I = U/R;  P = UI;  Q = I²Rt',example:'Două rezistoare de 6 Ω și 3 Ω conectate în paralel au 1/Req = 1/6 + 1/3 = 1/2, deci Req = 2 Ω.',mistake:'Nu aduna direct rezistențele într-o conexiune în paralel.'},
   {id:'x-energie',grade:'X',title:'Principiul I al termodinamicii',subtitle:'Căldură, energie internă și lucru mecanic',summary:'Energia internă variază prin transfer de căldură și lucru mecanic.',points:['Stabilește întâi convenția pentru semnul lucrului mecanic.','Pentru gaz ideal, energia internă depinde de temperatură.','Transformările izocore nu implică lucru mecanic de variație de volum.'],formula:'ΔU = Q − L  (L: lucrul efectuat de gaz)',example:'Un gaz primește Q = 300 J și efectuează L = 100 J: ΔU = 200 J.',mistake:'Nu combina convențiile de semn diferite fără a le explicita.'},
@@ -12,7 +12,7 @@ window.FIZICA_DATE = {
   {id:'xi-unde',grade:'XI',title:'Unde mecanice',subtitle:'Viteză, lungime de undă și interferență',summary:'Undele transportă energie fără transport macroscopic net de materie.',points:['Lungimea de undă este distanța parcursă de undă într-o perioadă.','Frecvența este stabilită de sursă; viteza depinde de mediu.','Interferența cere suprapunerea undelor coerente pentru un desen stabil.'],formula:'v = λf;  λ = vT',example:'O undă cu viteza 12 m/s și frecvența 3 Hz are λ = 4 m.',mistake:'Nu confunda viteza de propagare a undei cu viteza de oscilație a unei particule.'},
   {id:'xi-opt',grade:'XI',title:'Optică ondulatorie',subtitle:'Interferență și difracție',summary:'Superpoziția undelor explică maximele și minimele de intensitate observate experimental.',points:['La interferență constructivă, diferența de drum este un multiplu întreg de λ.','La interferență distructivă, diferența de drum este (k + 1/2)λ.','Difracția este pronunțată când dimensiunea obstacolului/fantei este comparabilă cu λ.'],formula:'δ = kλ  (maxime);  δ = (k + 1/2)λ  (minime)',example:'Două unde în fază sosesc cu diferență de drum 2λ și se întăresc.',mistake:'Nu confunda diferența de fază cu diferența de drum optic.'},
   {id:'xii-rel',grade:'XII',title:'Relativitate restrânsă',subtitle:'Dilatarea timpului și contracția lungimilor',summary:'Viteza luminii în vid are aceeași valoare în toate sistemele inerțiale.',points:['Factorul Lorentz depinde de raportul v/c.','Timpul propriu este măsurat între evenimente în sistemul în care acestea au loc în același punct.','Formulele se aplică între sisteme inerțiale în mișcare relativă uniformă.'],formula:'γ = 1/√(1 − v²/c²);  Δt = γΔτ',example:'La v = 0,6c, γ = 1/√(1 − 0,36) = 1,25.',mistake:'Nu aplica formula clasică de compunere a vitezelor la viteze apropiate de c.'},
-  {id:'xii-foto',grade:'XII',title:'Efect fotoelectric extern',subtitle:'Foton, lucru de extracție, frecvență de prag',summary:'Energia fotonilor explică emisia electronilor de pe suprafața metalelor.',points:['Fotonul are energia E = hf.','Emisia apare dacă hf ≥ Lextracție.','Intensitatea luminii influențează numărul de electroni emiși, nu energia maximă pentru frecvență fixă.'],formula:'hf = L + Eₖ,max;  Eₖ,max = eUₛ',example:'Dacă energia unui foton depășește lucrul de extracție cu 1 eV, energia cinetică maximă este 1 eV.',mistake:'Nu presupune că o intensitate oricât de mare poate compensa o frecvență sub prag.'}
+  {id:'xii-foto',grade:'XII',title:'Efect fotoelectric extern',subtitle:'Foton, lucru de extracție, frecvență de prag',summary:'Energia fotonilor explică emisia electronilor de pe suprafața metalelor.',points:['Fotonul are energia E = hf.','Emisia apare dacă hf ≥ Lextracție.','Intensitatea luminii influențează numărul de electroni emiși, nu energia maximă pentru frecvență fixă.'],formula:'hf = L + E_c,max;  E_c,max = eUₛ',example:'Dacă energia unui foton depășește lucrul de extracție cu 1 eV, energia cinetică maximă este 1 eV.',mistake:'Nu presupune că o intensitate oricât de mare poate compensa o frecvență sub prag.'}
  ],
  problems:[
   {id:'M01',title:'Viteza medie pe un traseu',topic:'Mecanică',level:'Fundamental',goals:['bac','poli','atm'],question:'Un automobil parcurge 180 km în 2,5 h. Care este viteza sa medie, exprimată în km/h?',options:['36 km/h','60 km/h','72 km/h','90 km/h'],correct:2,steps:['Folosim definiția: vmed = distanța totală / durata totală.','Înlocuim: vmed = 180 km / 2,5 h.','Rezultă vmed = 72 km/h.'],mistake:'Împarte distanța la timp, nu invers.'},
@@ -21,7 +21,7 @@ window.FIZICA_DATE = {
   {id:'M04',title:'Forță de frecare pe orizontală',topic:'Mecanică',level:'Mediu',goals:['bac','poli','atm'],question:'Un corp de 2 kg este tras orizontal cu 10 N. Coeficientul de frecare este 0,2, iar g = 10 m/s². Accelerația este:',options:['1 m/s²','2 m/s²','2,5 m/s²','3 m/s²'],correct:3,steps:['Pe verticală: N = mg = 2·10 = 20 N.','Frecarea la alunecare este Ff = μN = 0,2·20 = 4 N.','Pe orizontală: ma = F − Ff = 10 − 4 = 6 N.','Accelerația a = 6/2 = 3 m/s².'],mistake:'Scade frecarea din forța aplicată înainte să împarți la masă.'},
   {id:'M05',title:'Viteză după cădere liberă',topic:'Mecanică',level:'Mediu',goals:['bac','poli','atm'],question:'Un corp este lăsat să cadă de la înălțimea de 20 m, din repaus, fără rezistența aerului. Pentru g = 10 m/s², viteza la sol este:',options:['10 m/s','14 m/s','20 m/s','40 m/s'],correct:2,steps:['Aplicăm conservarea energiei: mgh = mv²/2.','Simplificăm masa: v² = 2gh = 2·10·20 = 400.','Viteza este v = 20 m/s.'],mistake:'Viteza depinde de rădăcina pătrată a înălțimii, nu liniar.'},
   {id:'M06',title:'Componenta greutății pe plan înclinat',topic:'Mecanică',level:'Mediu',goals:['bac','poli','atm'],question:'Pentru un corp de 4 kg pe un plan înclinat la 30°, fără frecare, cât este componenta greutății paralelă cu planul? (g = 10 m/s²)',options:['10 N','20 N','30 N','40 N'],correct:1,steps:['Componenta de-a lungul planului este G∥ = mg sinα.','G∥ = 4·10·sin30° = 40·0,5 = 20 N.'],mistake:'Nu folosi cosα pentru proiecția paralelă cu planul când α este unghiul planului cu orizontala.'},
-  {id:'M07',title:'Energia cinetică',topic:'Mecanică',level:'Fundamental',goals:['bac','poli','atm'],question:'Un corp de 2 kg are viteza de 3 m/s. Energia cinetică este:',options:['3 J','6 J','9 J','18 J'],correct:2,steps:['Formula: Eₖ = mv²/2.','Calcul: Eₖ = 2·3²/2 = 9 J.'],mistake:'Viteza se ridică la pătrat.'},
+  {id:'M07',title:'Energia cinetică',topic:'Mecanică',level:'Fundamental',goals:['bac','poli','atm'],question:'Un corp de 2 kg are viteza de 3 m/s. Energia cinetică este:',options:['3 J','6 J','9 J','18 J'],correct:2,steps:['Formula: E_c = mv²/2.','Calcul: E_c = 2·3²/2 = 9 J.'],mistake:'Viteza se ridică la pătrat.'},
   {id:'M08',title:'Lucrul mecanic și puterea',topic:'Mecanică',level:'Fundamental',goals:['bac','poli','atm'],question:'Un mecanism funcționează cu putere constantă de 600 W timp de 10 s. Lucrul mecanic efectuat este:',options:['60 J','600 J','3000 J','6000 J'],correct:3,steps:['Puterea medie este P = L/Δt.','L = P·Δt = 600·10 = 6000 J.'],mistake:'1 watt înseamnă 1 joule pe secundă.'},
   {id:'M09',title:'Energia potențială gravitațională',topic:'Mecanică',level:'Fundamental',goals:['bac','poli','atm'],question:'Energia potențială a unui corp de 2 kg situat la 5 m deasupra nivelului de referință este (g = 10 m/s²):',options:['10 J','25 J','50 J','100 J'],correct:3,steps:['Eₚ = mgh.','Eₚ = 2·10·5 = 100 J.'],mistake:'Precizează întotdeauna nivelul de referință pentru energia potențială.'},
   {id:'E01',title:'Legea lui Ohm pentru un rezistor',topic:'Electricitate',level:'Fundamental',goals:['bac','poli','atm'],question:'La bornele unui rezistor de 10 Ω se aplică tensiunea de 20 V. Intensitatea curentului este:',options:['0,5 A','1 A','2 A','200 A'],correct:2,steps:['Legea lui Ohm: I = U/R.','I = 20 V / 10 Ω = 2 A.'],mistake:'Nu confunda rezistența R cu tensiunea U.'},
@@ -101,7 +101,7 @@ window.FIZICA_DATE.lessons.splice(3, 0, ...[
       "La resort ideal: |Fel| = k|Δl|.",
       "Pe plan orizontal fără alte componente verticale, N = mg."
     ],
-    "formula": "Ff = μN; F⃗el = −k x⃗; Eₑₗ = kx²/2",
+    "formula": "Ff = μN; F_el,x = −kx; Eₑₗ = kx²/2",
     "example": "La k = 200 N/m și alungire x = 0,05 m, forța elastică are modulul 10 N.",
     "mistake": "Frecarea statică nu este automat egală cu μsN.",
     "method": "orizontal"
@@ -145,7 +145,7 @@ window.FIZICA_DATE.lessons.splice(3, 0, ...[
     "subtitle": "Conservarea impulsului",
     "summary": "Pentru un sistem izolat, suma vectorială a impulsurilor se conservă în timpul ciocnirii.",
     "points": [
-      "Impulsul este mărime vectorială: p⃗ = mv⃗.",
+      "Impulsul este o mărime vectorială. Pe fiecare axă: pₓ = mvₓ și pᵧ = mvᵧ.",
       "În ciocnirea perfect inelastică, corpurile se deplasează cu o viteză comună.",
       "Energia cinetică se conservă numai în ciocnirea elastică."
     ],
@@ -251,6 +251,7 @@ window.FIZICA_DATE.mechanicsMethods = [
     "examples": [
       {
         "q": "Viteza crește uniform de la 0 la 12 m/s în 4 s. Găsește a și deplasarea.",
+        "graph": "vt-ex1",
         "steps": [
           "a = (12 − 0)/4 = 3 m/s².",
           "Aria triunghiului sub v(t) este Δx = 4·12/2 = 24 m."
@@ -259,6 +260,7 @@ window.FIZICA_DATE.mechanicsMethods = [
       },
       {
         "q": "Un corp merge 3 s cu 6 m/s, apoi frânează uniform până la repaus în următoarele 2 s. Află distanța.",
+        "graph": "vt-ex2",
         "steps": [
           "Prima porțiune: dreptunghi, d₁ = 3·6 = 18 m.",
           "A doua porțiune: triunghi, d₂ = 2·6/2 = 6 m.",
@@ -305,7 +307,7 @@ window.FIZICA_DATE.mechanicsMethods = [
     "topic": "Dinamică",
     "level": "Mediu",
     "diagram": "forces",
-    "formula": "ΣFₓ = ma; N = mg; Ff = μN (la alunecare)",
+    "formula": "ΣFₓ = maₓ; ΣFᵧ = maᵧ = 0; N = mg; Ff = μN (la alunecare)",
     "guide": [
       "Desenează toate forțele asupra corpului.",
       "Pe verticală, dacă nu există accelerație, ΣFᵧ = 0.",
@@ -338,18 +340,18 @@ window.FIZICA_DATE.mechanicsMethods = [
     "topic": "Dinamică",
     "level": "Mediu",
     "diagram": "incline",
-    "formula": "G∥ = mg sinα; N = mg cosα; a = g(sinα − μ cosα) (alunecare în jos)",
+    "formula": "G∥ = mg sinα; G⊥ = mg cosα; ΣFₓ = maₓ = G∥ − Ff; ΣFᵧ = maᵧ = 0; a = g(sinα − μ cosα) (alunecare în jos)",
     "guide": [
-      "Alege axa Ox paralelă cu planul și Oy perpendiculară pe plan.",
+      "Pentru alunecarea în jos, alege Ox în jos pe pantă (în sensul accelerației) și Oy perpendiculară pe plan, spre exterior.",
       "Descompune doar greutatea G: G∥ = mg sinα în jos pe pantă, G⊥ = mg cosα spre plan. Componentele nu sunt forțe suplimentare.",
-      "Stabilește sensul frecării opus vitezei relative și scrie ΣFₓ = ma."
+      "Stabilește sensul frecării opus alunecării și scrie G∥ − Ff = maₓ, respectiv N − G⊥ = maᵧ = 0."
     ],
     "warning": "Formula pentru accelerație presupune alunecare în jos și frecare de alunecare. Forța de frecare Ff nu trebuie confundată cu G∥. La repaus verifică frecarea statică.",
     "examples": [
       {
         "q": "Un corp de 2 kg coboară fără frecare pe un plan la 30°; g = 10 m/s². Află a și N.",
         "steps": [
-          "Pe direcția pantei: ma = mg sin30° ⇒ a = 10·0,5 = 5 m/s².",
+          "Alegem Ox în jos pe pantă. Pe Ox: maₓ = mg sin30° ⇒ a = 10·0,5 = 5 m/s².",
           "N = mg cos30° = 20·√3/2 = 10√3 N ≈ 17,3 N."
         ],
         "answer": "a = 5 m/s²; N = 10√3 N."
@@ -357,7 +359,7 @@ window.FIZICA_DATE.mechanicsMethods = [
       {
         "q": "Un corp alunecă în jos pe un plan la 30°, cu μ = 0,2 și g = 10 m/s². Calculează a (sin30° = 0,5; cos30° ≈ 0,866).",
         "steps": [
-          "a = g(sinα − μ cosα).",
+          "Alegem Ox în jos pe pantă: mg sinα − μmg cosα = maₓ, deci a = g(sinα − μ cosα).",
           "a = 10·(0,5 − 0,2·0,866) = 10·0,3268 ≈ 3,27 m/s²."
         ],
         "answer": "a ≈ 3,27 m/s²."
@@ -402,13 +404,13 @@ window.FIZICA_DATE.mechanicsMethods = [
     "title": "Lucrul mecanic și bilanțul de energie",
     "topic": "Energie",
     "level": "Mediu",
-    "formula": "ΔEₖ = Lrez;  Eₘ,f − Eₘ,i = Lneconservativ",
+    "formula": "ΔE_c = L_rez; ΔE_m = L_neconservativ = −E_disipată (la frecare)",
     "guide": [
-      "Alege sistemul și stările inițială/finală.",
-      "Identifică forțele conservative și lucrul frecării.",
-      "Scrie bilanțul de energie și rezolvă ecuația scalară."
+      "Alege sistemul și stările inițială/finală; notează E_c = mv²/2 și E_m = E_c + E_p.",
+      "Identifică forțele conservative și lucrul neconservativ (cu semn).",
+      "Aplică teorema variației energiei cinetice ΔE_c = L_rez sau variația energiei mecanice ΔE_m = L_nc. Nu confunda E_m cu E_tot."
     ],
-    "warning": "Conservarea energiei mecanice nu este valabilă în prezența lucrului neconservativ nenul.",
+    "warning": "L_neconservativ reprezintă lucru mecanic cu semn: la frecare este negativ. E_disipată este o mărime pozitivă, de aceea ΔE_m = −E_disipată. Energia totală a sistemului izolat se conservă: ΔE_tot = 0.",
     "examples": [
       {
         "q": "Un corp de 2 kg cade liber de la 5 m din repaus, fără rezistența aerului; g = 10 m/s². Cu ce viteză ajunge la sol?",
@@ -434,7 +436,7 @@ window.FIZICA_DATE.mechanicsMethods = [
     "topic": "Impuls",
     "level": "Avansat",
     "diagram": "collision",
-    "formula": "p⃗ = mv⃗; Δp⃗ = F⃗ₘ Δt;  Σp⃗ înainte = Σp⃗ după (sistem izolat)",
+    "formula": "pₓ = mvₓ; pᵧ = mvᵧ; Δpₓ = Fmed,x·Δt; Δpᵧ = Fmed,y·Δt; Σpₓ inițial = Σpₓ final (sistem izolat)",
     "guide": [
       "Alege sensul pozitiv al vitezelor.",
       "Identifică tipul ciocnirii: perfect inelastică sau elastică.",

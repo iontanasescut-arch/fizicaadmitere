@@ -1,8 +1,17 @@
 # Fizică pentru Bacalaureat și Admitere — 2027
 
-Site educațional static, gratuit, fără reclame și fără necesitatea unui cont. **Versiunea 2.1.0 – 24 decembrie 2026.**
+Site educațional static, gratuit, fără reclame și fără necesitatea unui cont. **Versiunea 2.2.0 – 24 decembrie 2026.**
 
-## Actualizare v2.1.0 — schema corectă pentru planul înclinat
+## Actualizare v2.2.0 — corecturi de fizică și grafică (după observațiile profesorului)
+
+- Notația energiei cinetice este `E_c`, nu `E_k`, iar teorema se numește *Teorema variației energiei cinetice*: `ΔE_c = L_rez`.
+- Bilanțul energetic distinge `ΔE_m = L_nc` (lucru mecanic **algebric**) și `ΔE_m = −E_disipată` (energie disipată pozitivă). Pentru un sistem izolat, `ΔE_tot = 0`.
+- Au fost eliminate caracterele de săgeată vectorială combinată care apăreau ca dreptunghiuri. Proiecțiile pe axe sunt scrise explicit (`ΣFₓ = maₓ` și `ΣFᵧ = maᵧ`).
+- Am introdus **câte un grafic numeric v(t)** la ambele exemple rezolvate ale metodei de interpretare grafică, cu aria triunghiului/dreptunghiului indicată.
+- La planul înclinat, pentru coborâre, axa `Ox` este orientată **în jos pe plan**, în sensul accelerației.
+- Se păstrează culorile forțelor reale (albastru) și ale componentelor (portocaliu), precum și notația `ν` pentru cantitatea de substanță.
+
+## Anterior, în v2.1 — schema corectă pentru planul înclinat
 
 - Corpul este desenat **deasupra suprafeței** și sprijinit pe plan, nu în interiorul lui.
 - Toate **forțele reale** sunt albastre: greutatea `G`, reacțiunea `N` și frecarea `Ff`.
@@ -21,7 +30,7 @@ Site educațional static, gratuit, fără reclame și fără necesitatea unui co
 - Desene explicative la planul înclinat, sistem cu scripete, diagrame de forțe, v(t) și ciocnire.
 - Test ATM de antrenament (9 grile: 5 mecanică + 4 electricitate), plus test nou de Mecanică (12 grile). **Niciunul nu este subiect oficial sau examenul complet.**
 - Corecție de notație pentru Termodinamică: cantitatea de substanță este **ν (niu)**, nu n, inclusiv `pV = νRT` și `ν = m/M`.
-- Cache busting: fișiere încărcate cu `?v=2.1.0`.
+- Cache busting: fișiere încărcate cu `?v=2.2.0`.
 
 ## Publicarea actualizării pe GitHub Pages
 
@@ -31,7 +40,7 @@ Repository-ul existent: `https://github.com/iontanasescut-arch/fizicaadmitere`
 2. În repository, încarcă prin **Add file → Upload files** fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md` la rădăcină.
 3. GitHub va recunoaște fișiere cu aceleași nume și le va **suprascrie printr-un nou commit** după apăsarea `Commit changes` (nu șterge repository-ul).
 4. Nu schimba **Settings → Pages**: `main`, `/(root)` rămân corecte.
-5. Accesează `https://iontanasescut-arch.github.io/fizicaadmitere/` și verifică în subsol `Versiunea 2.1.0`. Dacă se afișează versiunea 1, încearcă fereastră Incognito sau Ctrl+F5.
+5. Accesează `https://iontanasescut-arch.github.io/fizicaadmitere/` și verifică în subsol `Versiunea 2.2.0`. Dacă se afișează versiunea 1, încearcă fereastră Incognito sau Ctrl+F5.
 
 ## Arhitectura datelor
 

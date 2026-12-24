@@ -35,3 +35,10 @@
 .incline-diagram figcaption{font-size:12.5px;line-height:1.7;color:#364f69;border-top:1px solid #e3ebf2;padding:10px 4px 3px}
 .incline-diagram figcaption strong{color:#1e4f80}
 @media (max-width:650px){.incline-diagram{padding:7px}.vector-key{font-size:11px;gap:5px 10px}.incline-diagram figcaption{font-size:12px}}
+
+/* v2.2 — graficele numerice ale exemplelor rezolvate */
+.worked-graph{max-width:510px;margin:12px auto 15px;padding:8px;background:#fff;border:1px solid #dfeaf4;border-radius:12px}
+.worked-graph .example-graph{display:block;width:100%;height:auto}
+.worked-graph figcaption{font-size:12px;line-height:1.55;color:#425970;text-align:center;padding:2px 6px 6px}
+
+.lesson-formula sub,.method-equations sub,.method-caution sub,.problem-sol sub,.worked-example sub,.quiz-prompt sub,.lesson-detail sub{font-size:.72em;vertical-align:sub;line-height:0}
