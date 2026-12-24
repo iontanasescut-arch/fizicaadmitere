@@ -1,2 +1,2 @@
 # fizicaadmitere
-fizicaadmitere ar 1
+Fizica pentru admitere si bacalaureat
