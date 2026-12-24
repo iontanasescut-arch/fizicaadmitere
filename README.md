@@ -1,45 +1,52 @@
 # Fizică pentru Bacalaureat și Admitere — 2027
 
-Site educațional static, gratuit, fără reclame și fără necesitatea unui cont. Prima versiune (1.0.0), datată 24 decembrie 2026.
+Site educațional static, gratuit, fără reclame și fără necesitatea unui cont. **Versiunea 2.1.0 – 24 decembrie 2026.**
 
-## Conținutul versiunii 1
+## Actualizare v2.1.0 — schema corectă pentru planul înclinat
 
-- Lecții introductive pentru clasele IX–XII (11 fișe de teorie).
-- Secțiuni distincte de pregătire pentru POLITEHNICA București și Academia Tehnică Militară „Ferdinand I”.
-- 22 de probleme originale cu grile, rezolvare pas cu pas și greșeli frecvente.
-- Căutare și filtre după obiectiv, capitol și nivel; posibilitatea de a salva local probleme.
-- Un test interactiv cu 9 grile de fizică (5 mecanică + 4 electricitate), ca exercițiu de antrenament pentru secțiunea de fizică a ATM. Acesta **nu** este subiect oficial și **nu** reprezintă examenul complet.
-- Laborator virtual: graficele mișcării rectilinii uniform variate.
-- Linkuri către regulamente și materiale oficiale.
+- Corpul este desenat **deasupra suprafeței** și sprijinit pe plan, nu în interiorul lui.
+- Toate **forțele reale** sunt albastre: greutatea `G`, reacțiunea `N` și frecarea `Ff`.
+- Componentele greutății sunt portocalii: `G∥ = mg sinα`, `G⊥ = mg cosα`; paralelogramul descompunerii este marcat cu linii portocalii întrerupte.
+- Axele locale x și y sunt gri. Legenda și explicația arată că proiecțiile nu reprezintă forțe suplimentare.
+- Sensul frecării din schemă corespunde **tendinței de alunecare în jos**; pentru suprafață netedă `Ff = 0`.
+- Este păstrată notația **ν (niu)** pentru cantitatea de substanță din Termodinamică.
 
-## Cum se publică pe GitHub Pages
+## Nou în versiunea 2 — Mecanică
 
-1. Deschide GitHub folosind contul tău `iontanasescut-arch`.
-2. Creează un repository **Public** nou, recomandat: `fizicaadmitere` (separat de `mateadmitere`).
-3. Încarcă cele patru fișiere **direct la rădăcina repository-ului**: `index.html`, `style.css`, `date.js`, `app.js`, precum și `README.md`.
-4. Intră în **Settings → Pages**, selectează **Deploy from a branch**, `main`, `/(root)` și salvează.
-5. URL-ul va avea forma `https://iontanasescut-arch.github.io/fizicaadmitere/` după activare. Acesta este un URL anticipat, nu un site confirmat ca publicat.
+- 10 metode de rezolvare, **20 de exemple rezolvate pas cu pas** (câte două la fiecare metodă).
+- 8 lecții noi la clasa a IX-a: viteza medie, grafice, mișcare verticală, frecare/elasticitate, plan înclinat, sisteme cuplate, impuls/ciocniri, putere/randament.
+- 31 de probleme noi, originale, cu variante A–D, rezolvări argumentate și referință la metoda aferentă.
+- 53 de probleme în total (22 din v1 + 31 noi), 19 lecții de teorie în total (11 din v1 + 8 noi).
+- Filtre după obiectiv (Bacalaureat, POLITEHNICA, ATM), capitol și nivel; butoane pentru indicii, soluții și metode.
+- Desene explicative la planul înclinat, sistem cu scripete, diagrame de forțe, v(t) și ciocnire.
+- Test ATM de antrenament (9 grile: 5 mecanică + 4 electricitate), plus test nou de Mecanică (12 grile). **Niciunul nu este subiect oficial sau examenul complet.**
+- Corecție de notație pentru Termodinamică: cantitatea de substanță este **ν (niu)**, nu n, inclusiv `pV = νRT` și `ν = m/M`.
+- Cache busting: fișiere încărcate cu `?v=2.1.0`.
 
-Pentru a verifica funcționarea înainte de publicare, deschide `index.html` în browser.
+## Publicarea actualizării pe GitHub Pages
 
-## Cum adaugi conținut
+Repository-ul existent: `https://github.com/iontanasescut-arch/fizicaadmitere`
 
-- În `date.js`, adaugă un obiect în `lessons` pentru fiecare lecție sau în `problems` pentru fiecare problemă.
-- `goals` poate conține `bac`, `poli`, `atm`, în orice combinație. O problemă poate apărea în mai multe trasee de pregătire.
-- Pentru alte universități, extinde lista `goals` și introdu filtrul corespunzător în `index.html` + eticheta în `app.js`.
-- Ai grijă ca fiecare problemă să aibă **4 variante** și un răspuns `correct` între 0 și 3.
-- Problemele și soluțiile din această ediție sunt originale; documentele oficiale sunt doar linkuite, nu reproduse.
+1. Dezarhivează arhiva v2.1.
+2. În repository, încarcă prin **Add file → Upload files** fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md` la rădăcină.
+3. GitHub va recunoaște fișiere cu aceleași nume și le va **suprascrie printr-un nou commit** după apăsarea `Commit changes` (nu șterge repository-ul).
+4. Nu schimba **Settings → Pages**: `main`, `/(root)` rămân corecte.
+5. Accesează `https://iontanasescut-arch.github.io/fizicaadmitere/` și verifică în subsol `Versiunea 2.1.0`. Dacă se afișează versiunea 1, încearcă fereastră Incognito sau Ctrl+F5.
 
-## Evitarea problemei cu cache-ul
+## Arhitectura datelor
 
-La fiecare actualizare a codului, modifică versiunea `?v=1.0.0` pentru `style.css`, `date.js` și `app.js` în `index.html`, precum și numărul din `date.js`. După publicare verifică și într-o fereastră Incognito. Versiunea afișată în subsolul site-ului confirmă ce fișiere rulează.
+- `index.html`: secțiunile, navigarea și testele.
+- `style.css`: stiluri responsive.
+- `app.js`: logică pentru lecții, metode, filtre, soluții, teste și simularea de cinematică.
+- `date.js`: toate lecțiile, metodele și problemele. Metodele sunt în `window.FIZICA_DATE.mechanicsMethods` și sunt legate prin `method` de lecții și probleme.
+- `README.md`: documentația vizibilă pe GitHub (nu elevilor pe site).
 
-## Documente oficiale verificate la 24 decembrie 2026
+Salvarea problemelor favorite rămâne locală în browser, fără creare de cont.
 
-- ATM: https://mta.ro/admitere
-- Regulament ATM 2027–2028: https://mta.ro/wp-content/uploads/2026/12/Regulament_Admitere_ATM_2027-site.pdf
-- Culegeri oficiale ATM: https://mta.ro/culegeri-de-probleme-pentru-admitere
-- POLITEHNICA: https://admitere.pub.ro/
-- Regulament POLITEHNICA 2026: https://upb.ro/wp-content/uploads/2026/01/Regulament_admitere_licenta_2026.pdf
+## Condițiile de admitere
 
-**Atenție:** nu extrapola automat condițiile POLITEHNICA 2026 pentru admiterea 2027. Fiecare facultate și domeniu pot avea reguli diferite. Conținutul site-ului este pentru învățare și nu substituie documentele oficiale.
+- ATM 2027–2028: regulament și calendar: https://mta.ro/admitere; regulament: https://mta.ro/wp-content/uploads/2026/12/Regulament_Admitere_ATM_2027-site.pdf
+- ATM: test comun cu 27 de itemi — 9 Matematică, 9 Informatică, 9 Fizică (5 mecanică, 4 curent continuu), 180 min. Testele noastre acoperă **numai fizica** sau **numai mecanica**.
+- POLITEHNICA: https://admitere.pub.ro/; regulile 2027 diferă posibil de cele din 2026 și trebuie verificate pentru fiecare facultate/program înainte de înscriere.
+
+Materialele de aici sunt originale și nu reproduc subiectele instituțiilor. Se vor adăuga treptat variante din arhive oficiale, citate și tratate conform drepturilor aplicabile.

@@ -1,11 +1,11 @@
-/* DATELE SITE-ULUI — ediția 1.0.0. Conținutul este separat de interfață, pentru extindere. */
+/* DATELE SITE-ULUI — ediția 2.1.0. Conținutul este separat de interfață, pentru extindere. */
 window.FIZICA_DATE = {
- version:'1.0.0',
+ version:'2.1.0',
  lessons:[
   {id:'ix-miscare',grade:'IX',title:'Mișcarea rectilinie',subtitle:'Poziție, viteză și accelerație',summary:'Descriem mișcarea unui corp printr-un sistem de referință, coordonate, timp, viteză și accelerație.',points:['Viteza medie este raportul dintre distanța totală parcursă și durata totală, pentru rapiditatea medie.','În MRU, viteza este constantă; în MRUV, accelerația este constantă.','Graficul x(t) este o dreaptă pentru MRU și o parabolă pentru MRUV.'],formula:'v = v₀ + at;  x = x₀ + v₀t + at²/2',example:'Un corp pornește cu v₀ = 2 m/s și accelerația a = 1 m/s². După 4 s: v = 6 m/s, iar deplasarea este 2·4 + 4²/2 = 16 m.',mistake:'Nu confunda distanța parcursă cu deplasarea atunci când mișcarea își schimbă sensul.'},
   {id:'ix-forte',grade:'IX',title:'Principiile dinamicii',subtitle:'Forțe și legea a II-a Newton',summary:'Forța rezultantă determină accelerația, nu viteza în sine.',points:['Construim diagrama tuturor forțelor asupra unui singur corp.','Alegem axele în raport cu direcția mișcării sau cu planul înclinat.','Scriem proiecțiile ecuației vectoriale ΣF = ma pe axe.'],formula:'ΣF⃗ = m a⃗;  Ff = μN',example:'Pe un plan orizontal, un corp de 2 kg este tras cu 10 N, iar forța de frecare este 4 N. Rezultanta este 6 N, deci a = 3 m/s².',mistake:'Reacțiunea normală N nu este în orice situație egală cu mg.'},
   {id:'ix-energie',grade:'IX',title:'Lucru mecanic și energie',subtitle:'Teorema variației energiei cinetice',summary:'Legăm forțele de variația energiei și utilizăm conservarea energiei când este aplicabilă.',points:['Lucrul mecanic al unei forțe constante este L = Fd cosα.','Energia cinetică depinde de pătratul vitezei.','Energia mecanică se conservă doar când lucrul forțelor neconservative este nul.'],formula:'Eₖ = mv²/2;  Eₚ = mgh;  ΔEₖ = Lrez',example:'La v = 3 m/s, un corp de 2 kg are Eₖ = 2·9/2 = 9 J.',mistake:'Nu aplica conservarea energiei mecanice fără a analiza frecările.'},
-  {id:'x-termica',grade:'X',title:'Starea gazului ideal',subtitle:'Parametri și transformări',summary:'Un sistem termodinamic este caracterizat prin parametri de stare precum presiunea, volumul și temperatura.',points:['Pentru o cantitate fixă de gaz ideal, pV/T este constant.','La izotermă T este constantă, deci pV este constant.','Temperatura din relația gazului ideal este în kelvini.'],formula:'pV = nRT;  p₁V₁/T₁ = p₂V₂/T₂',example:'La o transformare izotermă, dacă volumul scade de la 3 L la 2 L, presiunea crește de 1,5 ori.',mistake:'Nu utiliza grade Celsius în rapoartele temperaturilor absolute.'},
+  {id:'x-termica',grade:'X',title:'Starea gazului ideal',subtitle:'Parametri și transformări',summary:'Un sistem termodinamic este caracterizat prin parametri de stare precum presiunea, volumul și temperatura.',points:['Cantitatea de substanță se notează ν (niu), se măsoară în moli și este ν = m/M. Pentru ν constantă, pV/T este constant.','La izotermă T este constantă, deci pV este constant.','Temperatura din relația gazului ideal este în kelvini.'],formula:'pV = νRT;  ν = m/M;  p₁V₁/T₁ = p₂V₂/T₂',example:'La o transformare izotermă, dacă volumul scade de la 3 L la 2 L, presiunea crește de 1,5 ori.',mistake:'Nu utiliza grade Celsius în rapoartele temperaturilor absolute.'},
   {id:'x-electric',grade:'X',title:'Curent electric continuu',subtitle:'Legea lui Ohm și conexiuni',summary:'Curentul electric este mișcarea ordonată a purtătorilor de sarcină.',points:['Intensitatea I = ΔQ/Δt se măsoară în amperi.','Pentru rezistorul ohmic, U = RI.','La serie rezistențele se adună; la paralel se adună conductanțele.'],formula:'I = U/R;  P = UI;  Q = I²Rt',example:'Două rezistoare de 6 Ω și 3 Ω conectate în paralel au 1/Req = 1/6 + 1/3 = 1/2, deci Req = 2 Ω.',mistake:'Nu aduna direct rezistențele într-o conexiune în paralel.'},
   {id:'x-energie',grade:'X',title:'Principiul I al termodinamicii',subtitle:'Căldură, energie internă și lucru mecanic',summary:'Energia internă variază prin transfer de căldură și lucru mecanic.',points:['Stabilește întâi convenția pentru semnul lucrului mecanic.','Pentru gaz ideal, energia internă depinde de temperatură.','Transformările izocore nu implică lucru mecanic de variație de volum.'],formula:'ΔU = Q − L  (L: lucrul efectuat de gaz)',example:'Un gaz primește Q = 300 J și efectuează L = 100 J: ΔU = 200 J.',mistake:'Nu combina convențiile de semn diferite fără a le explicita.'},
   {id:'xi-osc',grade:'XI',title:'Oscilații armonice',subtitle:'Amplitudine, perioadă, frecvență',summary:'Mișcarea armonică are accelerația proporțională și opusă elongației.',points:['Perioada T este durata unei oscilații complete.','Frecvența f = 1/T; pulsația ω = 2πf.','Într-o oscilație armonică ideală, energia se transformă între forma cinetică și potențială.'],formula:'x = A cos(ωt + φ);  a = −ω²x',example:'Dacă T = 0,25 s, frecvența oscilației este 4 Hz.',mistake:'Perioada și frecvența nu au aceleași unități de măsură.'},
@@ -39,3 +39,1254 @@ window.FIZICA_DATE = {
   {id:'R01',title:'Factorul Lorentz',topic:'Fizică modernă',level:'Avansat',goals:[],question:'La viteza v = 0,6c față de un sistem inerțial, factorul Lorentz γ este:',options:['0,8','1','1,25','1,6'],correct:2,steps:['γ = 1/√(1−v²/c²).','γ = 1/√(1−0,36) = 1/0,8 = 1,25.'],mistake:'Factorul Lorentz este cel puțin egal cu 1 pentru v<c.'}
  ]
 };
+
+/* MECANICĂ — lecții, metode (două exemple fiecare), probleme de antrenament. */
+window.FIZICA_DATE.lessons.splice(3, 0, ...[
+  {
+    "id": "ix-medie",
+    "grade": "IX",
+    "title": "Viteză medie și trasee",
+    "subtitle": "Distanță totală, timp total, opriri",
+    "summary": "Viteza medie scalară se calculează pe întregul traseu, incluzând toate intervalele de timp.",
+    "points": [
+      "La etape cu viteze constante: tᵢ = dᵢ/vᵢ.",
+      "Viteza medie scalară nu este, în general, media aritmetică a vitezelor.",
+      "Opririle cresc timpul total, dar nu distanța totală."
+    ],
+    "formula": "vₘ = (d₁ + d₂ + …)/(t₁ + t₂ + …)",
+    "example": "60 km la 30 km/h și 60 km la 60 km/h: t = 2 + 1 = 3 h, vₘ = 120/3 = 40 km/h.",
+    "mistake": "Nu face media 30 și 60 fără să analizezi duratele.",
+    "method": "medie"
+  },
+  {
+    "id": "ix-grafice",
+    "grade": "IX",
+    "title": "Graficele mișcării",
+    "subtitle": "Interpretare x(t) și v(t)",
+    "summary": "Panta graficului x(t) oferă viteza instantanee; panta lui v(t) oferă accelerația.",
+    "points": [
+      "Aria algebrică de sub v(t) este deplasarea.",
+      "Aria de sub graficul modulului |v(t)| este distanța.",
+      "O pantă negativă la v(t) indică accelerație negativă, nu obligatoriu deplasare spre stânga."
+    ],
+    "formula": "v = Δx/Δt (MRU); a = Δv/Δt; Δx = aria algebrică de sub v(t)",
+    "example": "Dacă v crește de la 0 la 12 m/s în 4 s, deplasarea este aria triunghiului: 24 m.",
+    "mistake": "Nu confunda panta graficului v(t) cu viteza însăși.",
+    "method": "grafice"
+  },
+  {
+    "id": "ix-verticala",
+    "grade": "IX",
+    "title": "Mișcarea verticală",
+    "subtitle": "Cădere liberă și aruncare în sus",
+    "summary": "În câmp gravitațional uniform, neglijând rezistența aerului, accelerația este constantă și orientată în jos.",
+    "points": [
+      "Dacă Oy este orientată în sus, accelerația este a = −g.",
+      "La înălțimea maximă viteza este momentan zero.",
+      "Pentru cădere din repaus: h = gt²/2."
+    ],
+    "formula": "y = y₀ + v₀t − gt²/2; v = v₀ − gt",
+    "example": "Aruncare în sus cu 20 m/s: la g = 10 m/s², urcarea durează 2 s.",
+    "mistake": "În punctul cel mai înalt accelerația rămâne −g, nu zero.",
+    "method": "verticala"
+  },
+  {
+    "id": "ix-frecare",
+    "grade": "IX",
+    "title": "Frecarea și forța elastică",
+    "subtitle": "Reacțiune normală, legea lui Hooke",
+    "summary": "Forța de frecare se opune alunecării relative; forța elastică a resortului se opune deformării.",
+    "points": [
+      "La alunecare: Ff = μN.",
+      "La resort ideal: |Fel| = k|Δl|.",
+      "Pe plan orizontal fără alte componente verticale, N = mg."
+    ],
+    "formula": "Ff = μN; F⃗el = −k x⃗; Eₑₗ = kx²/2",
+    "example": "La k = 200 N/m și alungire x = 0,05 m, forța elastică are modulul 10 N.",
+    "mistake": "Frecarea statică nu este automat egală cu μsN.",
+    "method": "orizontal"
+  },
+  {
+    "id": "ix-plan",
+    "grade": "IX",
+    "title": "Planul înclinat",
+    "subtitle": "Proiecția greutății și ecuații Newton",
+    "summary": "Proiecțiile gravitației pe direcția pantei și perpendicular pe pantă simplifică ecuațiile mișcării.",
+    "points": [
+      "Componenta paralelă cu planul: mg sinα.",
+      "Componenta normală: mg cosα.",
+      "La coborâre cu alunecare: ma = mg sinα − μmg cosα."
+    ],
+    "formula": "a = g(sinα − μ cosα)",
+    "example": "Fără frecare, la α = 30°, accelerația de coborâre este 5 m/s² pentru g = 10 m/s².",
+    "mistake": "Nu inversa sinusul și cosinusul la proiecțiile greutății.",
+    "method": "inclinat"
+  },
+  {
+    "id": "ix-sisteme",
+    "grade": "IX",
+    "title": "Corpuri legate și scripeți",
+    "subtitle": "Tensiunea firului și accelerația comună",
+    "summary": "În modelele ideale, corpurile cuplate au accelerații corelate, iar tensiunile interne se elimină la analiza sistemului.",
+    "points": [
+      "Izolează fiecare corp într-o diagramă separată.",
+      "Scrie legea a II-a a lui Newton pentru fiecare corp.",
+      "Adună ecuațiile ca să determini accelerația sistemului."
+    ],
+    "formula": "a = (m₁ − m₂)g/(m₁ + m₂) (Atwood ideal)",
+    "example": "Mase suspendate de 3 kg și 2 kg: a = (3 − 2)·10/5 = 2 m/s².",
+    "mistake": "Nu trata tensiunea din fir ca forță exterioară asupra întregului sistem.",
+    "method": "legate"
+  },
+  {
+    "id": "ix-impuls",
+    "grade": "IX",
+    "title": "Impuls și ciocniri",
+    "subtitle": "Conservarea impulsului",
+    "summary": "Pentru un sistem izolat, suma vectorială a impulsurilor se conservă în timpul ciocnirii.",
+    "points": [
+      "Impulsul este mărime vectorială: p⃗ = mv⃗.",
+      "În ciocnirea perfect inelastică, corpurile se deplasează cu o viteză comună.",
+      "Energia cinetică se conservă numai în ciocnirea elastică."
+    ],
+    "formula": "m₁v₁ᵢ + m₂v₂ᵢ = (m₁ + m₂)v (ciocnire perfect inelastică)",
+    "example": "2 kg cu 6 m/s se cuplează cu 1 kg în repaus: v = 12/3 = 4 m/s.",
+    "mistake": "Nu aplica simultan conservarea energiei cinetice la o ciocnire perfect inelastică.",
+    "method": "impuls"
+  },
+  {
+    "id": "ix-putere",
+    "grade": "IX",
+    "title": "Putere și randament",
+    "subtitle": "Aplicații pentru motoare și dispozitive",
+    "summary": "Puterea exprimă rapiditatea transferului de energie, iar randamentul ponderea energiei utile.",
+    "points": [
+      "Puterea medie este L/Δt.",
+      "Puterea instantanee pentru o forță este P = Fv cosα.",
+      "Randamentul este un raport fără unitate, exprimat adesea în procente."
+    ],
+    "formula": "P = L/t; η = Putil/Pabsorbit",
+    "example": "Motor de 1000 J în 5 s: P = 200 W.",
+    "mistake": "Nu inversa raportul la calculul randamentului.",
+    "method": "putere"
+  }
+]);
+window.FIZICA_DATE.mechanicsMethods = [
+  {
+    "id": "mruv",
+    "title": "Ecuațiile mișcării rectilinii uniform variate",
+    "topic": "Cinematică",
+    "level": "Fundamental",
+    "formula": "v = v₀ + at; Δx = v₀t + at²/2; v² − v₀² = 2aΔx",
+    "guide": [
+      "Alege sensul pozitiv al axei și scrie semnele lui v₀ și a.",
+      "Identifică mărimile cunoscute și alege ecuația cu o singură necunoscută.",
+      "Verifică unitățile și semnul rezultatului."
+    ],
+    "warning": "La frânare accelerația este negativă în raport cu sensul vitezei inițiale.",
+    "examples": [
+      {
+        "q": "Un corp pleacă cu v₀ = 4 m/s și a = 2 m/s². Cât parcurge în 3 s și ce viteză are?",
+        "steps": [
+          "v = 4 + 2·3 = 10 m/s.",
+          "Δx = 4·3 + 2·3²/2 = 12 + 9 = 21 m."
+        ],
+        "answer": "v = 10 m/s; Δx = 21 m."
+      },
+      {
+        "q": "Un automobil frânează de la 18 m/s cu accelerație constantă a = −3 m/s². Determină timpul și distanța de oprire.",
+        "steps": [
+          "La oprire v = 0, deci 0 = 18 − 3t, de unde t = 6 s.",
+          "Δx = 18·6 − 3·6²/2 = 108 − 54 = 54 m."
+        ],
+        "answer": "t = 6 s; d = 54 m."
+      }
+    ]
+  },
+  {
+    "id": "medie",
+    "title": "Viteza medie pe trasee cu mai multe etape",
+    "topic": "Cinematică",
+    "level": "Mediu",
+    "formula": "vₘ = distanța totală / timpul total",
+    "guide": [
+      "Calculează timpul fiecărei etape cu tᵢ = dᵢ/vᵢ.",
+      "Adună toate duratele, inclusiv opririle.",
+      "Împarte distanța totală la timpul total; nu media aritmetic vitezele."
+    ],
+    "warning": "Pentru distanțe egale parcurse cu viteze diferite, media vitezelor nu este, în general, media aritmetică.",
+    "examples": [
+      {
+        "q": "Un biciclist parcurge 60 km cu 30 km/h și încă 60 km cu 60 km/h. Determină viteza medie.",
+        "steps": [
+          "t₁ = 60/30 = 2 h; t₂ = 60/60 = 1 h.",
+          "dₜ = 120 km; tₜ = 3 h.",
+          "vₘ = 120/3 = 40 km/h."
+        ],
+        "answer": "vₘ = 40 km/h."
+      },
+      {
+        "q": "Un autocar parcurge 90 km în 1,5 h și se oprește 0,5 h. Ce viteză medie are pe întreaga durată?",
+        "steps": [
+          "Timpul total include și staționarea: 1,5 + 0,5 = 2 h.",
+          "vₘ = 90/2 = 45 km/h."
+        ],
+        "answer": "vₘ = 45 km/h."
+      }
+    ]
+  },
+  {
+    "id": "grafice",
+    "title": "Interpretarea graficului v(t)",
+    "topic": "Cinematică",
+    "level": "Mediu",
+    "diagram": "vt",
+    "formula": "a = Δv/Δt; Δx = aria algebrică dintre v(t) și axa timpului",
+    "guide": [
+      "Citește viteza din ordonată și timpul din abscisă.",
+      "Panta segmentului dă accelerația.",
+      "Calculează deplasarea ca arie cu semn; distanța ca sumă a ariilor în modul."
+    ],
+    "warning": "Dacă v trece sub axa timpului, aria negativă se scade din deplasare, dar se adună în distanță.",
+    "examples": [
+      {
+        "q": "Viteza crește uniform de la 0 la 12 m/s în 4 s. Găsește a și deplasarea.",
+        "steps": [
+          "a = (12 − 0)/4 = 3 m/s².",
+          "Aria triunghiului sub v(t) este Δx = 4·12/2 = 24 m."
+        ],
+        "answer": "a = 3 m/s²; Δx = 24 m."
+      },
+      {
+        "q": "Un corp merge 3 s cu 6 m/s, apoi frânează uniform până la repaus în următoarele 2 s. Află distanța.",
+        "steps": [
+          "Prima porțiune: dreptunghi, d₁ = 3·6 = 18 m.",
+          "A doua porțiune: triunghi, d₂ = 2·6/2 = 6 m.",
+          "d = 18 + 6 = 24 m."
+        ],
+        "answer": "d = 24 m."
+      }
+    ]
+  },
+  {
+    "id": "verticala",
+    "title": "Căderea liberă și aruncarea verticală",
+    "topic": "Cinematică",
+    "level": "Mediu",
+    "formula": "v = v₀ − gt; y = y₀ + v₀t − gt²/2 (axa pozitivă în sus)",
+    "guide": [
+      "Fixează axa verticală pozitivă în sus.",
+      "Pentru aruncare în sus, folosește a = −g.",
+      "La înălțimea maximă v = 0; la cădere din repaus v₀ = 0."
+    ],
+    "warning": "Semnul lui g din ecuația vectorială depinde de alegerea axei.",
+    "examples": [
+      {
+        "q": "O bilă este lăsată să cadă de la 45 m, cu g = 10 m/s² și rezistența aerului neglijabilă. Găsește timpul și viteza la sol.",
+        "steps": [
+          "h = gt²/2 ⇒ 45 = 5t² ⇒ t² = 9 ⇒ t = 3 s.",
+          "Modulul vitezei la impact: v = gt = 10·3 = 30 m/s."
+        ],
+        "answer": "t = 3 s; |v| = 30 m/s."
+      },
+      {
+        "q": "O bilă este aruncată vertical în sus cu 20 m/s; g = 10 m/s². Determină timpul de urcare și înălțimea maximă.",
+        "steps": [
+          "În vârf v = 0: 0 = 20 − 10t ⇒ t = 2 s.",
+          "hₘₐₓ = 20·2 − 10·2²/2 = 40 − 20 = 20 m."
+        ],
+        "answer": "tᵤ = 2 s; hₘₐₓ = 20 m."
+      }
+    ]
+  },
+  {
+    "id": "orizontal",
+    "title": "Aplicarea legii a II-a Newton pe orizontală",
+    "topic": "Dinamică",
+    "level": "Mediu",
+    "diagram": "forces",
+    "formula": "ΣFₓ = ma; N = mg; Ff = μN (la alunecare)",
+    "guide": [
+      "Desenează toate forțele asupra corpului.",
+      "Pe verticală, dacă nu există accelerație, ΣFᵧ = 0.",
+      "Pe orizontală, scrie ecuația cu semne corecte și calculează a."
+    ],
+    "warning": "Formula Ff = μN se aplică frecării la alunecare; frecarea statică se ajustează până la o valoare maximă.",
+    "examples": [
+      {
+        "q": "Un corp de 4 kg este tras cu 20 N pe orizontală. μ = 0,2 și g = 10 m/s². Determină accelerația (corpul alunecă).",
+        "steps": [
+          "N = mg = 4·10 = 40 N.",
+          "Ff = μN = 0,2·40 = 8 N.",
+          "20 − 8 = 4a ⇒ a = 3 m/s²."
+        ],
+        "answer": "a = 3 m/s²."
+      },
+      {
+        "q": "Un corp de 2 kg alunecă pe orizontală cu a = 2 m/s² sub acțiunea unei forțe orizontale F. μ = 0,3 și g = 10 m/s². Cât este F?",
+        "steps": [
+          "N = 2·10 = 20 N; Ff = 0,3·20 = 6 N.",
+          "F − 6 = 2·2 ⇒ F = 10 N."
+        ],
+        "answer": "F = 10 N."
+      }
+    ]
+  },
+  {
+    "id": "inclinat",
+    "title": "Mișcare pe plan înclinat",
+    "topic": "Dinamică",
+    "level": "Mediu",
+    "diagram": "incline",
+    "formula": "G∥ = mg sinα; N = mg cosα; a = g(sinα − μ cosα) (alunecare în jos)",
+    "guide": [
+      "Alege axa Ox paralelă cu planul și Oy perpendiculară pe plan.",
+      "Descompune doar greutatea G: G∥ = mg sinα în jos pe pantă, G⊥ = mg cosα spre plan. Componentele nu sunt forțe suplimentare.",
+      "Stabilește sensul frecării opus vitezei relative și scrie ΣFₓ = ma."
+    ],
+    "warning": "Formula pentru accelerație presupune alunecare în jos și frecare de alunecare. Forța de frecare Ff nu trebuie confundată cu G∥. La repaus verifică frecarea statică.",
+    "examples": [
+      {
+        "q": "Un corp de 2 kg coboară fără frecare pe un plan la 30°; g = 10 m/s². Află a și N.",
+        "steps": [
+          "Pe direcția pantei: ma = mg sin30° ⇒ a = 10·0,5 = 5 m/s².",
+          "N = mg cos30° = 20·√3/2 = 10√3 N ≈ 17,3 N."
+        ],
+        "answer": "a = 5 m/s²; N = 10√3 N."
+      },
+      {
+        "q": "Un corp alunecă în jos pe un plan la 30°, cu μ = 0,2 și g = 10 m/s². Calculează a (sin30° = 0,5; cos30° ≈ 0,866).",
+        "steps": [
+          "a = g(sinα − μ cosα).",
+          "a = 10·(0,5 − 0,2·0,866) = 10·0,3268 ≈ 3,27 m/s²."
+        ],
+        "answer": "a ≈ 3,27 m/s²."
+      }
+    ]
+  },
+  {
+    "id": "legate",
+    "title": "Sisteme de corpuri legate prin fire",
+    "topic": "Dinamică",
+    "level": "Avansat",
+    "diagram": "atwood",
+    "formula": "ΣFₑₓₜ, pe direcția mișcării = (m₁ + m₂)a",
+    "guide": [
+      "Izolează fiecare corp și desenează forțele sale.",
+      "Scrie câte o ecuație Newton pentru fiecare corp folosind o accelerație comună în modul.",
+      "Adună ecuațiile pentru a elimina tensiunea internă, apoi calculează T."
+    ],
+    "warning": "Tensiunile sunt egale doar pentru fir ideal și scripete ideal, cu ipotezele explicite ale modelului.",
+    "examples": [
+      {
+        "q": "Două corpuri de 2 kg și 3 kg se deplasează împreună pe orizontală fără frecare. Primul (2 kg) este legat de al doilea și sistemul este tras de corpul de 3 kg cu F = 15 N. Află a și T.",
+        "steps": [
+          "Pe întreg sistemul: a = 15/(2 + 3) = 3 m/s².",
+          "Pentru corpul de 2 kg: T = 2·3 = 6 N."
+        ],
+        "answer": "a = 3 m/s²; T = 6 N."
+      },
+      {
+        "q": "Două mase suspendate m₁ = 3 kg și m₂ = 2 kg sunt legate peste un scripete ideal. g = 10 m/s². Află a și T.",
+        "steps": [
+          "Sistem: (m₁ − m₂)g = (m₁ + m₂)a.",
+          "a = (3 − 2)·10/5 = 2 m/s².",
+          "Pe masa de 2 kg, care urcă: T − 20 = 2·2 ⇒ T = 24 N."
+        ],
+        "answer": "a = 2 m/s²; T = 24 N."
+      }
+    ]
+  },
+  {
+    "id": "energie",
+    "title": "Lucrul mecanic și bilanțul de energie",
+    "topic": "Energie",
+    "level": "Mediu",
+    "formula": "ΔEₖ = Lrez;  Eₘ,f − Eₘ,i = Lneconservativ",
+    "guide": [
+      "Alege sistemul și stările inițială/finală.",
+      "Identifică forțele conservative și lucrul frecării.",
+      "Scrie bilanțul de energie și rezolvă ecuația scalară."
+    ],
+    "warning": "Conservarea energiei mecanice nu este valabilă în prezența lucrului neconservativ nenul.",
+    "examples": [
+      {
+        "q": "Un corp de 2 kg cade liber de la 5 m din repaus, fără rezistența aerului; g = 10 m/s². Cu ce viteză ajunge la sol?",
+        "steps": [
+          "mgh = mv²/2; masa se simplifică.",
+          "v = √(2gh) = √(2·10·5) = 10 m/s."
+        ],
+        "answer": "v = 10 m/s."
+      },
+      {
+        "q": "Un corp alunecă pe orizontală cu v₀ = 10 m/s; μ = 0,25 și g = 10 m/s². Calculează drumul de oprire.",
+        "steps": [
+          "Energia cinetică inițială se consumă prin frecare: mv₀²/2 = μmgd.",
+          "d = v₀²/(2μg) = 100/(2·0,25·10) = 20 m."
+        ],
+        "answer": "d = 20 m."
+      }
+    ]
+  },
+  {
+    "id": "impuls",
+    "title": "Impuls și ciocniri",
+    "topic": "Impuls",
+    "level": "Avansat",
+    "diagram": "collision",
+    "formula": "p⃗ = mv⃗; Δp⃗ = F⃗ₘ Δt;  Σp⃗ înainte = Σp⃗ după (sistem izolat)",
+    "guide": [
+      "Alege sensul pozitiv al vitezelor.",
+      "Identifică tipul ciocnirii: perfect inelastică sau elastică.",
+      "Aplică conservarea impulsului; energia cinetică se conservă doar în ciocnirile elastice."
+    ],
+    "warning": "În ciocnirea perfect inelastică corpurile rămân împreună; energia cinetică nu se conservă.",
+    "examples": [
+      {
+        "q": "O minge de 0,2 kg vine cu +10 m/s și ricoșează cu −5 m/s. Determină variația impulsului.",
+        "steps": [
+          "pᵢ = 0,2·10 = +2 kg·m/s; p𝒇 = 0,2·(−5) = −1 kg·m/s.",
+          "Δp = p𝒇 − pᵢ = −1 − 2 = −3 kg·m/s."
+        ],
+        "answer": "Δp = −3 kg·m/s (modul 3 N·s)."
+      },
+      {
+        "q": "Un cărucior de 2 kg la 6 m/s lovește unul de 1 kg în repaus; se cuplează. Găsește viteza comună.",
+        "steps": [
+          "Conservarea impulsului: 2·6 + 1·0 = (2 + 1)v.",
+          "12 = 3v ⇒ v = 4 m/s."
+        ],
+        "answer": "v = 4 m/s."
+      }
+    ]
+  },
+  {
+    "id": "putere",
+    "title": "Putere și randament",
+    "topic": "Energie",
+    "level": "Mediu",
+    "formula": "Pₘ = L/Δt; P = Fv cosα; η = Eutil/Econsumat = Putil/Pabsorbit",
+    "guide": [
+      "Distinge energia utilă de energia absorbită.",
+      "Calculează puterea din lucru și timp, în sistemul SI.",
+      "La randament, folosește raportul util / consumat și exprimă procentul doar la final."
+    ],
+    "warning": "Randamentul nu poate depăși 100% pentru un dispozitiv real analizat corect energetic.",
+    "examples": [
+      {
+        "q": "Un motor efectuează 1000 J de lucru mecanic în 5 s. Care este puterea medie?",
+        "steps": [
+          "P = L/Δt = 1000/5 = 200 W."
+        ],
+        "answer": "P = 200 W."
+      },
+      {
+        "q": "Un dispozitiv ridică 40 kg la 3 m în 6 s, cu randamentul η = 75%. Pentru g = 10 m/s², calculează puterea absorbită.",
+        "steps": [
+          "Lucrul util: mgh = 40·10·3 = 1200 J.",
+          "Puterea utilă: Pᵤ = 1200/6 = 200 W.",
+          "η = Pᵤ/Pₐ ⇒ Pₐ = 200/0,75 ≈ 266,7 W."
+        ],
+        "answer": "Pabsorbită ≈ 267 W."
+      }
+    ]
+  }
+];
+window.FIZICA_DATE.problems.push(...[
+  {
+    "id": "M10",
+    "title": "Viteză medie pe două intervale",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "medie",
+    "question": "Se parcurg 60 km cu 30 km/h, apoi 60 km cu 60 km/h. Viteza medie scalară este:",
+    "options": [
+      "45 km/h",
+      "40 km/h",
+      "50 km/h",
+      "30 km/h"
+    ],
+    "correct": 1,
+    "steps": [
+      "t₁ = 60/30 = 2 h; t₂ = 60/60 = 1 h.",
+      "dₜ = 120 km și tₜ = 3 h.",
+      "vₘ = 120/3 = 40 km/h."
+    ],
+    "mistake": "Nu utiliza media aritmetică a vitezelor.",
+    "hint": "Calculează timpul tuturor etapelor, apoi împarte distanța totală la timpul total."
+  },
+  {
+    "id": "M11",
+    "title": "Viteza medie cu o oprire",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "medie",
+    "question": "Un autocar parcurge 60 km într-o oră, apoi staționează 30 min. Viteza medie pe cele 1,5 h este:",
+    "options": [
+      "60 km/h",
+      "30 km/h",
+      "45 km/h",
+      "40 km/h"
+    ],
+    "correct": 3,
+    "steps": [
+      "Timpul total este 1 + 0,5 = 1,5 h.",
+      "vₘ = 60/1,5 = 40 km/h."
+    ],
+    "mistake": "Oprirea trebuie inclusă în timp.",
+    "hint": "Calculează timpul tuturor etapelor, apoi împarte distanța totală la timpul total."
+  },
+  {
+    "id": "M12",
+    "title": "Timpul de frânare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "mruv",
+    "question": "Un vehicul merge cu 20 m/s și frânează uniform cu accelerație a = −4 m/s². Timpul până la oprire este:",
+    "options": [
+      "4 s",
+      "5 s",
+      "6 s",
+      "8 s"
+    ],
+    "correct": 1,
+    "steps": [
+      "0 = 20 − 4t ⇒ t = 20/4 = 5 s."
+    ],
+    "mistake": "La oprire viteza finală este 0.",
+    "hint": "Alege ecuația v = v₀ + at sau v² − v₀² = 2aΔx."
+  },
+  {
+    "id": "M13",
+    "title": "Distanța de frânare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "mruv",
+    "question": "Un corp are v₀ = 15 m/s și a = −1,5 m/s². Distanța de oprire este:",
+    "options": [
+      "50 m",
+      "75 m",
+      "100 m",
+      "150 m"
+    ],
+    "correct": 1,
+    "steps": [
+      "0² − 15² = 2·(−1,5)·d.",
+      "−225 = −3d ⇒ d = 75 m."
+    ],
+    "mistake": "Accelerația are semn negativ.",
+    "hint": "Alege ecuația v = v₀ + at sau v² − v₀² = 2aΔx."
+  },
+  {
+    "id": "M14",
+    "title": "Aria triunghiului pe grafic",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "grafice",
+    "question": "Viteza crește liniar de la 0 la 10 m/s în 5 s, fără schimbarea sensului. Deplasarea este:",
+    "options": [
+      "10 m",
+      "20 m",
+      "25 m",
+      "50 m"
+    ],
+    "correct": 2,
+    "steps": [
+      "Graficul v(t) delimitează un triunghi cu bază 5 s și înălțime 10 m/s.",
+      "Δx = 5·10/2 = 25 m."
+    ],
+    "mistake": "Nu confunda aria cu panta.",
+    "hint": "Panta graficului v(t) oferă accelerația, iar aria de sub grafic oferă deplasarea."
+  },
+  {
+    "id": "M15",
+    "title": "Aria dreptunghiului",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "grafice",
+    "question": "Un corp se deplasează cu v = 4 m/s constant timp de 5 s. Deplasarea este:",
+    "options": [
+      "9 m",
+      "20 m",
+      "25 m",
+      "40 m"
+    ],
+    "correct": 1,
+    "steps": [
+      "Δx = v·t = 4·5 = 20 m."
+    ],
+    "mistake": "Pe v(t), aria dreptunghiului este deplasarea.",
+    "hint": "Panta graficului v(t) oferă accelerația, iar aria de sub grafic oferă deplasarea."
+  },
+  {
+    "id": "M16",
+    "title": "Viteza descrescătoare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "grafice",
+    "question": "Viteza pozitivă scade liniar de la 12 m/s la 4 m/s în 4 s. Deplasarea este:",
+    "options": [
+      "16 m",
+      "24 m",
+      "32 m",
+      "48 m"
+    ],
+    "correct": 2,
+    "steps": [
+      "Aria trapezului: Δx = (12 + 4)·4/2 = 32 m."
+    ],
+    "mistake": "Într-un grafic v(t) liniar, viteza medie este (v₀ + v)/2.",
+    "hint": "Panta graficului v(t) oferă accelerația, iar aria de sub grafic oferă deplasarea."
+  },
+  {
+    "id": "M17",
+    "title": "Timp de cădere liberă",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "verticala",
+    "question": "Un corp este lăsat să cadă de la 80 m, cu g = 10 m/s². Durata căderii, neglijând aerul, este:",
+    "options": [
+      "2 s",
+      "4 s",
+      "8 s",
+      "16 s"
+    ],
+    "correct": 1,
+    "steps": [
+      "h = gt²/2 ⇒ 80 = 5t² ⇒ t² = 16.",
+      "t = 4 s."
+    ],
+    "mistake": "Păstrează numai timpul pozitiv.",
+    "hint": "Alege axa verticală pozitivă în sus: accelerația este −g."
+  },
+  {
+    "id": "M18",
+    "title": "Înălțimea maximă la aruncarea verticală",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "verticala",
+    "question": "O bilă este aruncată vertical în sus cu 30 m/s. Pentru g = 10 m/s², cât urcă peste punctul de lansare?",
+    "options": [
+      "30 m",
+      "40 m",
+      "45 m",
+      "90 m"
+    ],
+    "correct": 2,
+    "steps": [
+      "La vârf v = 0: 0 = v₀² − 2gh.",
+      "h = 30²/(2·10) = 45 m."
+    ],
+    "mistake": "Nu presupune că accelerația se anulează în vârf.",
+    "hint": "Alege axa verticală pozitivă în sus: accelerația este −g."
+  },
+  {
+    "id": "M19",
+    "title": "Durata completă a zborului vertical",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "verticala",
+    "question": "O bilă este aruncată în sus cu v₀ = 20 m/s și revine la nivelul lansării. Pentru g = 10 m/s², timpul total este:",
+    "options": [
+      "2 s",
+      "3 s",
+      "4 s",
+      "6 s"
+    ],
+    "correct": 2,
+    "steps": [
+      "Timpul de urcare tᵤ = v₀/g = 2 s.",
+      "Timpul total este 2tᵤ = 4 s."
+    ],
+    "mistake": "Simetria se aplică pentru revenirea la același nivel și fără rezistența aerului.",
+    "hint": "Alege axa verticală pozitivă în sus: accelerația este −g."
+  },
+  {
+    "id": "M20",
+    "title": "Accelerație sub acțiunea frecării",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "orizontal",
+    "question": "Un corp de 3 kg este tras orizontal cu 18 N. Forța de frecare la alunecare este 6 N. Accelerația este:",
+    "options": [
+      "2 m/s²",
+      "3 m/s²",
+      "4 m/s²",
+      "6 m/s²"
+    ],
+    "correct": 2,
+    "steps": [
+      "ΣF = 18 − 6 = 12 N.",
+      "a = 12/3 = 4 m/s²."
+    ],
+    "mistake": "Folosește rezultanta, nu forța aplicată separat.",
+    "hint": "Desenează forțele și scrie ΣF pe axa mișcării = ma."
+  },
+  {
+    "id": "M21",
+    "title": "Coeficientul de frecare la alunecare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "orizontal",
+    "question": "Un corp de 4 kg alunecă pe orizontală; forța de frecare este 12 N și g = 10 m/s². Coeficientul μ este:",
+    "options": [
+      "0,2",
+      "0,3",
+      "0,4",
+      "0,5"
+    ],
+    "correct": 1,
+    "steps": [
+      "N = mg = 40 N.",
+      "μ = Ff/N = 12/40 = 0,3."
+    ],
+    "mistake": "N = mg doar în situația verticală dată.",
+    "hint": "Desenează forțele și scrie ΣF pe axa mișcării = ma."
+  },
+  {
+    "id": "M22",
+    "title": "Determinarea frecării din accelerație",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "orizontal",
+    "question": "Un corp de 2 kg este tras orizontal cu 14 N și are accelerația 4 m/s². Frecarea opusă mișcării este:",
+    "options": [
+      "4 N",
+      "6 N",
+      "8 N",
+      "10 N"
+    ],
+    "correct": 1,
+    "steps": [
+      "F − Ff = ma = 2·4 = 8 N.",
+      "Ff = 14 − 8 = 6 N."
+    ],
+    "mistake": "Semnul frecării este opus mișcării.",
+    "hint": "Desenează forțele și scrie ΣF pe axa mișcării = ma."
+  },
+  {
+    "id": "M23",
+    "title": "Accelerația pe plan înclinat fără frecare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "inclinat",
+    "question": "Un corp alunecă fără frecare pe un plan la 30°, g = 10 m/s². Accelerația de coborâre este:",
+    "options": [
+      "2,5 m/s²",
+      "5 m/s²",
+      "8,66 m/s²",
+      "10 m/s²"
+    ],
+    "correct": 1,
+    "steps": [
+      "a = g sin30° = 10·0,5 = 5 m/s²."
+    ],
+    "mistake": "Proiecția paralelă este mg sinα.",
+    "hint": "Proiectează greutatea: mg sinα pe pantă și mg cosα perpendicular pe pantă."
+  },
+  {
+    "id": "M24",
+    "title": "Greutatea paralelă cu planul",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "inclinat",
+    "question": "Pentru m = 6 kg pe un plan înclinat la 30° și g = 10 m/s², componenta greutății pe pantă are modulul:",
+    "options": [
+      "15 N",
+      "30 N",
+      "52 N",
+      "60 N"
+    ],
+    "correct": 1,
+    "steps": [
+      "G∥ = mg sin30° = 6·10·0,5 = 30 N."
+    ],
+    "mistake": "Sinus pentru componenta paralelă cu panta.",
+    "hint": "Proiectează greutatea: mg sinα pe pantă și mg cosα perpendicular pe pantă."
+  },
+  {
+    "id": "M25",
+    "title": "Reacțiunea normală pe pantă",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "inclinat",
+    "question": "Un corp de 4 kg stă pe un plan înclinat la 60°, fără alte forțe cu componentă normală. g = 10 m/s². Reacțiunea normală este:",
+    "options": [
+      "10 N",
+      "20 N",
+      "30 N",
+      "40 N"
+    ],
+    "correct": 1,
+    "steps": [
+      "N = mg cos60° = 4·10·0,5 = 20 N."
+    ],
+    "mistake": "Reacțiunea normală nu este egală cu mg pe pantă.",
+    "hint": "Proiectează greutatea: mg sinα pe pantă și mg cosα perpendicular pe pantă."
+  },
+  {
+    "id": "M26",
+    "title": "Plan înclinat cu frecare",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "inclinat",
+    "question": "Un corp alunecă în jos pe o pantă de 30°, μ = 0,2, g = 10 m/s² (cos30° ≈ 0,866). Accelerația este aproximativ:",
+    "options": [
+      "1,73 m/s²",
+      "3,27 m/s²",
+      "5 m/s²",
+      "6,73 m/s²"
+    ],
+    "correct": 1,
+    "steps": [
+      "a = g(sin30° − μ cos30°).",
+      "a = 10·(0,5 − 0,2·0,866) ≈ 3,27 m/s²."
+    ],
+    "mistake": "Frecarea la coborâre este orientată în sus pe pantă.",
+    "hint": "Proiectează greutatea: mg sinα pe pantă și mg cosα perpendicular pe pantă."
+  },
+  {
+    "id": "M27",
+    "title": "Două corpuri pe orizontală",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "legate",
+    "question": "Două corpuri de 2 kg și 3 kg sunt legate și trase cu 20 N pe orizontală fără frecare. Accelerația comună este:",
+    "options": [
+      "2 m/s²",
+      "3 m/s²",
+      "4 m/s²",
+      "5 m/s²"
+    ],
+    "correct": 2,
+    "steps": [
+      "Pentru întreg sistemul, mₜ = 2 + 3 = 5 kg.",
+      "a = F/mₜ = 20/5 = 4 m/s²."
+    ],
+    "mistake": "Tensiunea firului este internă sistemului.",
+    "hint": "Analizează mai întâi întregul sistem, apoi unul dintre corpuri."
+  },
+  {
+    "id": "M28",
+    "title": "Scripete ideal: accelerație",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "legate",
+    "question": "Într-o mașină Atwood ideală, m₁ = 4 kg, m₂ = 2 kg și g = 10 m/s². Modulul accelerației este:",
+    "options": [
+      "2 m/s²",
+      "3,33 m/s²",
+      "5 m/s²",
+      "10 m/s²"
+    ],
+    "correct": 1,
+    "steps": [
+      "a = (m₁ − m₂)g/(m₁ + m₂).",
+      "a = (4 − 2)·10/6 = 20/6 ≈ 3,33 m/s²."
+    ],
+    "mistake": "Masa totală apare la numitor.",
+    "hint": "Analizează mai întâi întregul sistem, apoi unul dintre corpuri."
+  },
+  {
+    "id": "M29",
+    "title": "Scripete ideal: tensiune",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "legate",
+    "question": "Două mase de 3 kg și 2 kg sunt legate de un fir ideal peste un scripete ideal; g = 10 m/s². Tensiunea firului este:",
+    "options": [
+      "20 N",
+      "22 N",
+      "24 N",
+      "30 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "a = (3 − 2)·10/(3 + 2) = 2 m/s².",
+      "Pe corpul de 2 kg care urcă: T − 20 = 2·2 ⇒ T = 24 N."
+    ],
+    "mistake": "Pentru corpul ușor, tensiunea depășește greutatea lui.",
+    "hint": "Analizează mai întâi întregul sistem, apoi unul dintre corpuri."
+  },
+  {
+    "id": "M30",
+    "title": "Ciocnire perfect inelastică",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "impuls",
+    "question": "Un cărucior de 1 kg cu 10 m/s lovește altul identic, aflat în repaus; se cuplează. Viteza comună este:",
+    "options": [
+      "0 m/s",
+      "2,5 m/s",
+      "5 m/s",
+      "10 m/s"
+    ],
+    "correct": 2,
+    "steps": [
+      "1·10 + 1·0 = (1 + 1)v.",
+      "v = 10/2 = 5 m/s."
+    ],
+    "mistake": "Impulsul se conservă, nu și energia cinetică.",
+    "hint": "Conservă impulsul sistemului și ține cont de semnul vitezei."
+  },
+  {
+    "id": "M31",
+    "title": "Variația impulsului la ricoșeu",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "impuls",
+    "question": "O minge de 0,1 kg are inițial viteza +20 m/s, iar după ricoșeu −10 m/s. Variația impulsului pe direcția aleasă este:",
+    "options": [
+      "−3 kg·m/s",
+      "−1 kg·m/s",
+      "+1 kg·m/s",
+      "+3 kg·m/s"
+    ],
+    "correct": 0,
+    "steps": [
+      "Δp = m(vf − vi) = 0,1·(−10 − 20).",
+      "Δp = −3 kg·m/s."
+    ],
+    "mistake": "Direcția vitezei la ricoșeu schimbă semnul.",
+    "hint": "Conservă impulsul sistemului și ține cont de semnul vitezei."
+  },
+  {
+    "id": "M32",
+    "title": "Ciocnire elastică frontală",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "impuls",
+    "question": "Două corpuri de mase egale se ciocnesc frontal elastic pe aceeași axă. Primul are 4 m/s, al doilea este în repaus. Viteza primului după ciocnire este:",
+    "options": [
+      "0 m/s",
+      "2 m/s",
+      "4 m/s",
+      "−4 m/s"
+    ],
+    "correct": 0,
+    "steps": [
+      "În ciocnirea elastică unidimensională a două mase egale, vitezele se schimbă între corpuri.",
+      "Primul preia viteza inițială a celui de-al doilea, adică 0 m/s."
+    ],
+    "mistake": "Proprietatea schimbului de viteze cere mase egale și ciocnire frontală elastică.",
+    "hint": "Conservă impulsul sistemului și ține cont de semnul vitezei."
+  },
+  {
+    "id": "M33",
+    "title": "Energia potențială gravitațională",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "energie",
+    "question": "Un corp de 4 kg se află la 5 m peste nivelul de referință. Pentru g = 10 m/s², energia potențială este:",
+    "options": [
+      "20 J",
+      "100 J",
+      "200 J",
+      "400 J"
+    ],
+    "correct": 2,
+    "steps": [
+      "Eₚ = mgh = 4·10·5 = 200 J."
+    ],
+    "mistake": "Energia depinde de nivelul de referință.",
+    "hint": "Folosește bilanțul de energie sau lucrul mecanic al rezultantei."
+  },
+  {
+    "id": "M34",
+    "title": "Frânare doar prin frecare",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "energie",
+    "question": "Un corp alunecă pe orizontală cu 10 m/s. μ = 0,2 și g = 10 m/s². Distanța până la oprire este:",
+    "options": [
+      "10 m",
+      "20 m",
+      "25 m",
+      "50 m"
+    ],
+    "correct": 2,
+    "steps": [
+      "mv₀²/2 = μmgd.",
+      "d = v₀²/(2μg) = 100/(2·0,2·10) = 25 m."
+    ],
+    "mistake": "Masa se simplifică din bilanțul energetic.",
+    "hint": "Folosește bilanțul de energie sau lucrul mecanic al rezultantei."
+  },
+  {
+    "id": "M35",
+    "title": "Lucru mecanic al unei forțe oblice",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "energie",
+    "question": "O forță constantă de 10 N formează 60° cu deplasarea de 4 m. Lucrul mecanic este:",
+    "options": [
+      "10 J",
+      "20 J",
+      "40 J",
+      "80 J"
+    ],
+    "correct": 1,
+    "steps": [
+      "L = Fd cosα = 10·4·cos60° = 20 J."
+    ],
+    "mistake": "Proiecția forței pe deplasare determină lucrul.",
+    "hint": "Folosește bilanțul de energie sau lucrul mecanic al rezultantei."
+  },
+  {
+    "id": "M36",
+    "title": "Puterea medie a unui motor",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "putere",
+    "question": "Un motor efectuează 1200 J de lucru în 6 s. Puterea medie este:",
+    "options": [
+      "120 W",
+      "200 W",
+      "600 W",
+      "7200 W"
+    ],
+    "correct": 1,
+    "steps": [
+      "P = L/t = 1200/6 = 200 W."
+    ],
+    "mistake": "W = J/s.",
+    "hint": "Identifică puterea utilă și absorbită; folosește P = L/t sau η = Eutil/Eabsorbită."
+  },
+  {
+    "id": "M37",
+    "title": "Randamentul mecanic",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "putere",
+    "question": "Un dispozitiv primește 500 J și furnizează 400 J utili. Randamentul este:",
+    "options": [
+      "20%",
+      "50%",
+      "80%",
+      "125%"
+    ],
+    "correct": 2,
+    "steps": [
+      "η = Eutil/Eabsorbită = 400/500 = 0,8 = 80%."
+    ],
+    "mistake": "Nu inversa raportul energiilor.",
+    "hint": "Identifică puterea utilă și absorbită; folosește P = L/t sau η = Eutil/Eabsorbită."
+  },
+  {
+    "id": "M38",
+    "title": "Forța unui resort ideal",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "orizontal",
+    "question": "Un resort cu k = 200 N/m este alungit cu 5 cm. Forța elastică are modulul:",
+    "options": [
+      "1 N",
+      "5 N",
+      "10 N",
+      "20 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "x = 5 cm = 0,05 m.",
+      "F = kx = 200·0,05 = 10 N."
+    ],
+    "mistake": "Transformă cm în m.",
+    "hint": "Desenează forțele și scrie ΣF pe axa mișcării = ma."
+  },
+  {
+    "id": "M39",
+    "title": "Energia potențială elastică",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "energie",
+    "question": "Un resort cu k = 100 N/m este alungit cu 0,20 m. Energia sa potențială elastică este:",
+    "options": [
+      "1 J",
+      "2 J",
+      "4 J",
+      "20 J"
+    ],
+    "correct": 1,
+    "steps": [
+      "Eₑₗ = kx²/2 = 100·(0,2)²/2 = 2 J."
+    ],
+    "mistake": "Elongația se ridică la pătrat.",
+    "hint": "Folosește bilanțul de energie sau lucrul mecanic al rezultantei."
+  },
+  {
+    "id": "M40",
+    "title": "Panta graficului v(t)",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "method": "grafice",
+    "question": "Pe un grafic v(t), viteza crește uniform de la 4 m/s la 16 m/s în 6 s. Accelerația este:",
+    "options": [
+      "1 m/s²",
+      "2 m/s²",
+      "3 m/s²",
+      "12 m/s²"
+    ],
+    "correct": 1,
+    "steps": [
+      "a = Δv/Δt = (16 − 4)/6 = 2 m/s²."
+    ],
+    "mistake": "Panta graficului vitezei este accelerația.",
+    "hint": "Panta graficului v(t) oferă accelerația, iar aria de sub grafic oferă deplasarea."
+  }
+]);
+window.FIZICA_DATE.mechanicsTestIds = ["M12", "M14", "M17", "M20", "M23", "M27", "M28", "M30", "M34", "M36", "M38", "M40"];
