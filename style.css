@@ -99,3 +99,21 @@
 .practice-card details[open] summary{margin-bottom:5px}
 @media (max-width:740px){.practice-grid{grid-template-columns:1fr}}
 @media print{.practice-card{break-inside:avoid}.practice-card details{display:block}.practice-card details > *{display:block!important}.practice-grid{grid-template-columns:1fr 1fr}.print-figure{max-width:350px;margin:8pt auto;break-inside:avoid}.print-figure svg{width:100%;height:auto}.chapter-print-sheet .print-figure svg{max-height:210px}}
+
+/* v3.3 – glosar vizual și diagrame din banca de probleme */
+.physics-glossary{border:1px solid #d5e0ec;border-radius:16px;background:#fff;margin:12px 0 22px;scroll-margin-top:85px;overflow:hidden}
+.physics-glossary summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;cursor:pointer;color:#163f65}
+.physics-glossary summary span{color:#64748b;font-size:.88rem;font-weight:400}
+.physics-glossary[open] summary{border-bottom:1px solid #e4ecf4;background:#f8fbff}
+.glossary-grid{display:grid;grid-template-columns:minmax(210px,340px) minmax(0,1fr);gap:20px;padding:20px;align-items:center}
+.glossary-grid svg{max-width:100%;height:auto;max-height:250px}
+.glossary-grid p{line-height:1.55;margin:0 0 12px;color:#33465a}
+.glossary-grid small{font-size:.82rem;color:#596b7c}
+.glossary-action{margin:12px 0 0;font-size:.9rem}
+.glossary-action a{color:#1156a6;text-decoration:underline;text-underline-offset:2px}
+.problem-figure{margin:14px auto 16px;max-width:420px;padding:8px;border:1px solid #e1eaf2;border-radius:11px;background:#fff}
+.problem-figure svg{width:100%;height:auto;max-height:230px}
+.problem-figure figcaption{text-align:center;color:#64748b;font-size:.8rem;margin:6px 0 0}
+@media (max-width:670px){.glossary-grid{grid-template-columns:1fr;padding:12px}.glossary-grid svg{width:min(100%,360px);margin:auto}.physics-glossary summary{padding:14px}}
+@media print{.physics-glossary{display:none!important}.problem-figure{break-inside:avoid}}
+.method-card:has(.method-body){grid-column:1/-1}

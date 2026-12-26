@@ -1,35 +1,32 @@
-# Fizică pentru Bacalaureat și Admitere — versiunea 3.2.0
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.3.0
 
-Site static, gratuit și fără reclame, pentru pregătirea la Bacalaureat și admitere. Repository: https://github.com/iontanasescut-arch/fizicaadmitere
+Platformă statică gratuită fără reclame, pentru Bacalaureat și admitere (pregătire, nu subiecte oficiale).
 
-## Conținut
+## Noutăți față de 3.2
 
-- 4 capitole și 15 subcapitole: Mecanică, Termodinamică, Electricitate, Optică.
-- 27 metode complete de Mecanică, cu câte **2 exemple rezolvate**: 54 exemple.
-- 12 metode de Cinematică și 12 metode de Dinamică, fiecare cu câte **4 exerciții individuale**, adică **96 de exerciții**, cu indicii și soluții la cerere.
-- Alte 3 metode complete în Lucru/Energie și Impuls/Ciocniri; exercițiile individuale pentru acestea vor fi extinse ulterior.
-- 79 probleme originale în banca publică, cu filtre după capitol, subcapitol, dificultate și obiectiv; 2 probleme în afara celor patru capitole rămân arhivate în cod.
-- Teste de antrenament: ATM (9 grile de fizică), Mecanică (12), Cinematică (12), Dinamică (12). Toate sunt originale, nu subiecte oficiale.
-- 91 tipologii de referință; numeroase scheme și grafice vectoriale, inclusiv 9 diagrame noi de Dinamică.
-- Breviare, memoratoare și imprimare/salvare PDF din browser pentru subcapitole.
+- **Energie:** 12 metode complete (2 metode din edițiile anterioare + 10 metode noi), 24 de exemple rezolvate pas cu pas și 48 de exerciții individuale cu indiciu și rezolvare la cerere.
+- 16 probleme-grilă originale suplimentare de Energie în banca publică; test interactiv separat de **12 grile de Energie**.
+- Diagrame originale explicative pentru lucrul mecanic al unei forțe oblice, graficul F(x), planul înclinat, resort, frânare, bilanț energetic și putere. Graficele sunt legate de metodele corespunzătoare.
+- **Notații uniformizate** în toată banca: frecarea la alunecare este reprezentată prin **μ** și **F_f**; pentru frecarea statică se definesc explicit **μ_s** și **F_{f,s}** (indicii s apar ca indici HTML în site). Relația pentru frecarea statică este |F_{f,s}| ≤ μ_s N, cu egalitate numai la limita alunecării.
+- **Scripete ideal:** enunțurile descriu două corpuri suspendate de un fir inextensibil trecut peste scripete ideal; pagina are o definiție ilustrată, accesibilă prin link, a denumirii istorice „mașina Atwood”. Grilele relevante primesc și figură.
+- Notația **ν** (niu) pentru cantitatea de substanță din Termodinamică este păstrată.
 
-## Noutăți în versiunea 3.2 — Dinamică
+## Ce rămâne din versiunile precedente
 
-Nouă metode: vectori și proiecții în legea a II-a Newton, frecare statică, forță oblică, urcare pe plan înclinat, greutate aparentă în ascensor, resort și legea lui Hooke, mașina Atwood, două corpuri în contact și dinamica mișcării circulare. Au fost adăugate 18 exemple și 16 grile, plus 36 de exerciții la metodele noi. Metodele mai vechi de Dinamică primesc alte 12 exerciții, astfel încât toate cele 12 metode ale subcapitolului au câte 4 exerciții.
+- 4 capitole și 15 subcapitole.
+- 12 metode complete în Cinematică, cu 24 de exemple și 48 de exerciții individuale.
+- 12 metode complete în Dinamică, cu 24 de exemple și 48 de exerciții individuale.
+- 1 metodă de Impuls, cu două exemple, care va fi completată în versiunea următoare.
+- Testele anterioare: ATM (9 grile de fizică), Mecanică (12), Cinematică (12), Dinamică (12).
+- 97 probleme în `date.js`, dintre care 95 în banca publică a celor patru capitole și două probleme păstrate ca arhivă.
+- Laboratorul virtual x(t), v(t) și imprimarea subcapitolelor în PDF prin dialogul browserului.
 
-**Convenții didactice:** forțele reale sunt albastre; componentele de forță sunt portocalii; axele și vitezele sunt în culori neutre. Accelerația centripetă este marcată separat și **nu este considerată forță suplimentară**. Frecarea statică respectă |Ff,s| ≤ μsN. La planul înclinat, sensul accelerației este stabilit prin calcul, nu dedus automat din sensul vitezei.
+## Publicare
 
-La Termodinamică, cantitatea de substanță este notată cu **ν** (niu).
+Încarcă cele 5 fișiere (`index.html`, `style.css`, `date.js`, `app.js`, `README.md`) în rădăcina repository-ului GitHub Pages și confirmă suprascrierea lor. Verifică versiunea **3.3.0** în subsol după actualizare (reîmprospătare forțată sau Incognito).
 
-## Cum se actualizează GitHub Pages
+## Atenție pedagogică
 
-1. Dezarhivează pachetul ZIP.
-2. Încarcă cele 5 fișiere (`index.html`, `style.css`, `date.js`, `app.js`, `README.md`) direct în rădăcina repository-ului, înlocuindu-le pe cele vechi.
-3. Apasă **Commit changes**. Nu schimba setările GitHub Pages (`main`, `/(root)`).
-4. Deschide https://iontanasescut-arch.github.io/fizicaadmitere/ și verifică în subsol versiunea **3.2.0**. Pentru cache persistent folosește o fereastră Incognito.
+Convențiile de semn ale lucrului mecanic sunt explicite. Lucrul frecării la alunecare este negativ când se opune deplasării; energia disipată este pozitivă. Energia mecanică nu se conservă în prezența unui lucru neconservativ nenul, dar energia totală a sistemului izolat se conservă. Fiecare problemă și figură trebuie să rămână supusă revizuirii profesorului înainte de utilizarea într-un examen.
 
-## Note
-
-Problemele și soluțiile nou create sunt originale. Culegerile oferite sunt folosite pentru tipologii și pentru comparația nivelului, nu pentru republicarea sistematică a enunțurilor. Marcajele pentru diverse universități au rol de ghidare a pregătirii și nu confirmă programa de concurs pentru toate facultățile.
-
-Imprimarea folosește dialogul browserului; opțiunea „Salvare ca PDF” este disponibilă în acesta. Site-ul este independent de universități.
+Problemele noi sunt originale. Culegerile furnizate sunt folosite exclusiv pentru varietatea tipologiilor și compararea nivelurilor; nu se reproduce sistematic conținutul lor.
