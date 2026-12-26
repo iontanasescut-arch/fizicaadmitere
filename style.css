@@ -136,3 +136,11 @@
 .cal-lab-results strong{font-size:1.03rem;color:#177d73;word-break:normal;font-variant-numeric:tabular-nums}
 .thermo-chart svg{max-height:350px}
 @media (max-width:680px){.cal-lab-results{grid-template-columns:1fr}.cal-lab-results>div{gap:4px}}
+
+/* v3.7: Laborator pentru Principiul I și transformările gazului ideal */
+.thermo-controls .transform-mode {width:100%;margin-top:8px;min-height:42px;padding:8px 12px;border:1px solid #bccddd;border-radius:10px;background:#fff;color:#173451;font:inherit;}
+.thermo-controls input[type="range"]:disabled {opacity:.33;cursor:not-allowed;}
+.transform-graph {max-width:680px;margin:12px auto 16px;}
+.transform-graph svg {display:block;width:100%;height:auto;}
+.cal-lab-results strong {font-variant-numeric:tabular-nums;}
+@media (max-width:650px){.transform-graph {margin-inline:-6px;}}

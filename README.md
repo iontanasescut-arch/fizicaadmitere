@@ -1,30 +1,41 @@
-# Fizică pentru Bacalaureat și Admitere — versiunea 3.6.0
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.7.0
 
-Platformă statică educațională, găzduită gratuit pe GitHub Pages, fără cont obligatoriu și fără reclame adăugate de site.
+Platformă statică educațională în română, proiectată pentru publicare pe GitHub Pages.
 
-## Nou în versiunea 3.6
+## Nou în versiunea 3.7
 
-- Corecție în schema recipientelor comunicante: **se conservă cantitatea totală de substanță** `ν_total = ν₁ + ν₂` în sistemul închis, dacă nu există scurgeri sau reacții. Ipoteza **T constantă** este precizată separat la formula presiunii finale pentru vasele rigide puse în comunicare.
-- În Termodinamică se folosește **μ** (litera grecească miu) pentru **masa molară**, înlocuind `M`; cantitatea de substanță rămâne **ν** (niu): `ν=m/μ`, `pV=νRT`, `ρ=pμ/(RT)`. În Mecanică, `μ` rămâne coeficientul de frecare; sensul e dat de capitol.
-- Graficul izotermelor este trasat folosind formula exactă `p=νRT/V`, în cadranul I, cu **V=0** ca asimptotă verticală și **p=0** ca asimptotă orizontală. Selectarea unei alte temperaturi schimbă izoterma; o transformare izotermă păstrează T constantă.
-- Legendele diagramelor de Termodinamică sunt specifice figurilor, nu mai reciclează explicația pentru graficul cinematic `v(t)`.
-- Subcapitolul **Coeficienți calorici și calorimetrie**: **10 metode**, **20 exemple rezolvate**, **40 exerciții individuale** (indicii + soluții), **16 grile originale**, dintre care 12 într-un test interactiv; două scheme SVG suplimentare.
-- Laborator calorimetric interactiv: amestecul a două cantități de apă, bilanțul Q₁+Q₂=0, temperatura finală și căldurile algebrice.
-- Toate materialele de Mecanică și secțiunea despre gaze ideale sunt păstrate.
+- **Notație unitară pentru căldura latentă specifică**: litera grecească **λ**, nu L. Exemple: `Q_topire = mλ`, `Q_vaporizare = mλ_v`; `λ_v` se afișează cu indice tipografic. Litera **L** rămâne rezervată lucrului mecanic.
+- Extinderea subcapitolului **Termodinamică → Principiul I și transformările gazului ideal** cu **11 metode**, **22 de exemple rezolvate**, **44 de exerciții individuale** (cu indiciu și rezolvare) și **16 grile originale** (12 incluse într-un test nou).
+- Metode noi: convenția de semne a Principiului I, variația energiei interne, izocora, izobara, izoterma, lucrul mecanic în grafice p(V), adiabata reversibilă, recunoașterea diagramelor, ciclurile, transformările succesive și politropa cu exponent β.
+- Desene și grafice SVG scalabile: transformări în p–V, relația p(T), arii ale lucrului mecanic și cicluri.
+- **Laborator interactiv pentru 4 transformări**: alegerea procesului, modificarea parametrilor, graficul p(V) și calculul valorilor p₂, T₂, L, ΔU și Q, cu verificarea ΔU=Q−L. Izoterma este reprezentată prin ramură de hiperbolă și indicarea asimptotelor `V=0` și `p=0`.
+- Conservă conținutul mecanicii, al gazelor ideale și al calorimetriei din edițiile anterioare.
 
-## Convenții și condiții
+## Convenții de notație
 
-- La calorimetrie, `Q>0` când sistemul primește căldură și `Q<0` când cedează; `ΣQ=0` numai pentru **sistemul termic izolat**, ținând seama și de calorimetru.
-- `C` – capacitate calorică totală J/K; `c` – căldură specifică masică J/(kg·K); `C_V` și `C_p` – coeficienți calorici molari, J/(mol·K). Pentru gaz ideal: `C_p−C_V=R`.
-- În Mecanică: `E` energia mecanică, `E_c` cinetică, `E_p` potențială, `E_pg` gravitațională, `E_pe` elastică; `μ` și `F_f` la frecarea de alunecare.
-- Grilele noi sunt **originale**, nu reprezintă subiecte oficiale. Filtrele de admitere sunt orientative.
+- **ν (niu)** — cantitatea de substanță, în mol.
+- **μ (miu)** — masa molară, în g/mol sau kg/mol; `ν=m/μ`.
+- **Q** — căldura transferată, pozitivă când este primită de gaz.
+- **λ**, respectiv **λ_v** — căldură latentă specifică (λ pentru topire, λ_v pentru vaporizare, când se disting cele două).
+- **L** — lucrul mecanic efectuat de gaz; pozitiv la destindere, negativ la comprimare.
+- **U** — energia internă; `ΔU=Q−L`, pentru gaz ideal `ΔU=νC_VΔT`.
+- **E** — energia mecanică, iar în mecanică `E_c`, `E_p`, `E_pg`, `E_pe` sunt notate cu indici inferiori.
+- **μ**, **F_f** în mecanică — coeficient și forță de frecare la alunecare (contextul diferențiază μ față de masa molară).
+
+**Ipoteze fizice:** formula logaritmică a lucrului izoterm presupune proces cvasistatic; `pV^γ=constant` este folosită numai pentru o adiabatică reversibilă a unui gaz ideal cu coeficienți calorici constanți. În laborator, modelul utilizează `γ=1,4`, `p₁=100 kPa`, `V₁=2,0 L`, `T₁=300 K` și cantitatea de substanță dedusă din ecuația gazului ideal.
 
 ## Publicare pe GitHub Pages
 
-Încarcă cele **cinci fișiere** `index.html`, `style.css`, `date.js`, `app.js`, `README.md` direct în rădăcina repository-ului `fizicaadmitere`, înlocuindu-le pe cele existente, apoi confirmă `Commit changes`. GitHub Pages: ramura `main`, folderul `/(root)`.
+1. Dezarhivează arhiva site-ului.
+2. Încarcă **direct în rădăcina** repository-ului `fizicaadmitere` cele cinci fișiere `index.html`, `style.css`, `date.js`, `app.js`, `README.md`, înlocuindu-le pe cele vechi.
+3. Confirmă **Commit changes**. Setările Pages deja activate rămân: branch `main`, folder `/(root)`.
+4. Verifică pe `https://iontanasescut-arch.github.io/fizicaadmitere/` versiunea **3.7.0** în subsol. Pentru cache folosește o filă incognito sau Ctrl+F5.
 
-Pentru cache, toate fișierele CSS/JS din HTML au sufixul `?v=3.6.0`. Versiunea afișată în subsol trebuie să fie `3.6.0`.
+## Verificări
 
-## Continuare
+- Sintaxă JavaScript verificată cu Node.js.
+- Structura datelor: 79 metode, 158 exemple, 161 probleme publicate, fără identificatori dublați și fără referințe la metode inexistente.
+- Testare în Chromium pe desktop și pe mobil: navigare, formulare, diagrame, formule cu indice inferior și testul interactiv nou; fără erori JavaScript și fără overflow orizontal.
+- Verificare a relației `Q=ΔU+L` la cele patru transformări, inclusiv `Q=0` la adiabatica reversibilă.
 
-Următorul pas: Principiul I și transformările simple ale gazului ideal (izocoră, izobară, izotermă, adiabatică) cu diagrame și bilanțuri energetice; apoi motoare termice și celelalte capitole.
+Următoarea etapă recomandată: Principiul al II-lea și motoare termice (Carnot, randament, cicluri termice).
