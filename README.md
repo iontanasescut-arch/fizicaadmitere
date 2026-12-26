@@ -1,25 +1,30 @@
-# Fizică pentru Bacalaureat și Admitere — versiunea 3.5.0
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.6.0
 
-Site educațional static, gratuit, fără cont sau reclame introduse de site. Publicare prin GitHub Pages.
+Platformă statică educațională, găzduită gratuit pe GitHub Pages, fără cont obligatoriu și fără reclame adăugate de site.
 
-## Nou: Termodinamică, noțiuni fundamentale
+## Nou în versiunea 3.6
 
-- 11 metode dezvoltate despre temperatură absolută, cantitate de substanță **ν** (niu), număr de molecule, ecuația gazului ideal, două stări, densitate, amestecuri, presiuni parțiale, recipiente comunicante, teoria cinetico-moleculară și grafice p–V/p–T.
-- 22 exemple rezolvate pas cu pas și 44 exerciții individuale cu indicii și soluții la cerere.
-- 16 probleme grilă originale (12 incluse într-un test interactiv separat „Gaze ideale”).
-- 5 reprezentări SVG pentru gaz, amestecuri, vase comunicante și diagrame; laborator interactiv p(V) cu cursoare pentru V și T la ν fixă.
-- Restul site-ului, inclusiv 47 de metode din Mecanică și testele aferente, este păstrat.
+- Corecție în schema recipientelor comunicante: **se conservă cantitatea totală de substanță** `ν_total = ν₁ + ν₂` în sistemul închis, dacă nu există scurgeri sau reacții. Ipoteza **T constantă** este precizată separat la formula presiunii finale pentru vasele rigide puse în comunicare.
+- În Termodinamică se folosește **μ** (litera grecească miu) pentru **masa molară**, înlocuind `M`; cantitatea de substanță rămâne **ν** (niu): `ν=m/μ`, `pV=νRT`, `ρ=pμ/(RT)`. În Mecanică, `μ` rămâne coeficientul de frecare; sensul e dat de capitol.
+- Graficul izotermelor este trasat folosind formula exactă `p=νRT/V`, în cadranul I, cu **V=0** ca asimptotă verticală și **p=0** ca asimptotă orizontală. Selectarea unei alte temperaturi schimbă izoterma; o transformare izotermă păstrează T constantă.
+- Legendele diagramelor de Termodinamică sunt specifice figurilor, nu mai reciclează explicația pentru graficul cinematic `v(t)`.
+- Subcapitolul **Coeficienți calorici și calorimetrie**: **10 metode**, **20 exemple rezolvate**, **40 exerciții individuale** (indicii + soluții), **16 grile originale**, dintre care 12 într-un test interactiv; două scheme SVG suplimentare.
+- Laborator calorimetric interactiv: amestecul a două cantități de apă, bilanțul Q₁+Q₂=0, temperatura finală și căldurile algebrice.
+- Toate materialele de Mecanică și secțiunea despre gaze ideale sunt păstrate.
 
-## Convenții
+## Convenții și condiții
 
-- **ν** înseamnă cantitate de substanță, în mol; **N** este numărul de particule; **N_A** este constanta lui Avogadro.
-- Pentru gazul ideal folosim R=8,31 J/(mol·K), cu presiunea în pascali, volumul în m³ și temperatura absolută în kelvini; în simulator, p în kPa și V în litri sunt compatibile deoarece 1 kPa·L = 1 J.
-- Pentru Mecanică sunt păstrate notările E, E_c, E_p, E_pg, E_pe; μ și F_f la frecarea de alunecare.
+- La calorimetrie, `Q>0` când sistemul primește căldură și `Q<0` când cedează; `ΣQ=0` numai pentru **sistemul termic izolat**, ținând seama și de calorimetru.
+- `C` – capacitate calorică totală J/K; `c` – căldură specifică masică J/(kg·K); `C_V` și `C_p` – coeficienți calorici molari, J/(mol·K). Pentru gaz ideal: `C_p−C_V=R`.
+- În Mecanică: `E` energia mecanică, `E_c` cinetică, `E_p` potențială, `E_pg` gravitațională, `E_pe` elastică; `μ` și `F_f` la frecarea de alunecare.
+- Grilele noi sunt **originale**, nu reprezintă subiecte oficiale. Filtrele de admitere sunt orientative.
 
-## Încă nefinalizate
+## Publicare pe GitHub Pages
 
-Subcapitolele de calorimetrie, transformări, motoare termice și capitolele de Electricitate/Optică nu sunt dezvoltate integral în această versiune. Tipologiile de referință nu sunt echivalente cu probleme rezolvate. Etichetele facultăților nu atestă proveniență oficială.
+Încarcă cele **cinci fișiere** `index.html`, `style.css`, `date.js`, `app.js`, `README.md` direct în rădăcina repository-ului `fizicaadmitere`, înlocuindu-le pe cele existente, apoi confirmă `Commit changes`. GitHub Pages: ramura `main`, folderul `/(root)`.
 
-## Publicare
+Pentru cache, toate fișierele CSS/JS din HTML au sufixul `?v=3.6.0`. Versiunea afișată în subsol trebuie să fie `3.6.0`.
 
-Încarcă în rădăcina repository-ului `fizicaadmitere` fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md`. Înlocuiește fișierele vechi și confirmă `Commit changes`. GitHub Pages continuă să utilizeze ramura `main`, folderul `/(root)`. În subsol trebuie să apară **3.5.0**.
+## Continuare
+
+Următorul pas: Principiul I și transformările simple ale gazului ideal (izocoră, izobară, izotermă, adiabatică) cu diagrame și bilanțuri energetice; apoi motoare termice și celelalte capitole.

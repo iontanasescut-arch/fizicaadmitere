@@ -128,3 +128,11 @@
 .thermo-result strong{color:#117f72;}
 .thermo-chart svg{width:100%;height:auto;max-height:320px;display:block;}
 @media(max-width:620px){.thermo-controls{grid-template-columns:1fr;}.thermo-lab{padding:12px!important;}}
+
+/* v3.6.0 — Laborator calorimetrie și grafice p(V) corectate */
+.cal-lab-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.cal-lab-results>div{background:white;border:1px solid #dfeaf1;border-radius:11px;padding:13px 10px;display:flex;flex-direction:column;gap:8px}
+.cal-lab-results span{font-size:.77rem;line-height:1.35;color:#556b83}
+.cal-lab-results strong{font-size:1.03rem;color:#177d73;word-break:normal;font-variant-numeric:tabular-nums}
+.thermo-chart svg{max-height:350px}
+@media (max-width:680px){.cal-lab-results{grid-template-columns:1fr}.cal-lab-results>div{gap:4px}}
