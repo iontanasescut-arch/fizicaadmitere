@@ -117,3 +117,14 @@
 @media (max-width:670px){.glossary-grid{grid-template-columns:1fr;padding:12px}.glossary-grid svg{width:min(100%,360px);margin:auto}.physics-glossary summary{padding:14px}}
 @media print{.physics-glossary{display:none!important}.problem-figure{break-inside:avoid}}
 .method-card:has(.method-body){grid-column:1/-1}
+
+/* v3.5 – laborator p(V) responsiv pentru Termodinamică */
+.thermo-lab{border:1px solid #dfeaf1;border-radius:14px;padding:20px!important;background:#f8fbff;}
+.thermo-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:17px 0;}
+.thermo-controls label{font-size:.92rem;font-weight:600;display:flex;flex-direction:column;gap:8px;}
+.thermo-controls strong{color:#176b73;}
+.thermo-controls input{width:100%;accent-color:#008f86;}
+.thermo-result{margin:8px 0 12px;font-size:1.04rem;}
+.thermo-result strong{color:#117f72;}
+.thermo-chart svg{width:100%;height:auto;max-height:320px;display:block;}
+@media(max-width:620px){.thermo-controls{grid-template-columns:1fr;}.thermo-lab{padding:12px!important;}}

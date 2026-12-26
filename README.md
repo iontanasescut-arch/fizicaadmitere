@@ -1,18 +1,25 @@
-# Fizică pentru Bacalaureat și Admitere — versiunea 3.4.0
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.5.0
 
-Site static, fără cont, publicabil pe GitHub Pages. Nou în această versiune:
+Site educațional static, gratuit, fără cont sau reclame introduse de site. Publicare prin GitHub Pages.
 
-- **Notații energetice adoptate unitar:** `E` = energie mecanică; `E_p` = energie potențială generică; `E_pg` = energie potențială gravitațională; `E_pe` = energie potențială elastică; indicii sunt redați cu `<sub>` în interfață, inclusiv în print. `E_c` rămâne energia cinetică. Convenția se aplică materialelor mecanice și se păstrează notația `E` pentru t.e.m. în Electricitate, cu context explicit.
-- **Impuls și ciocniri:** 11 metode (inclusiv cea anterioară), 22 exemple rezolvate, 44 exerciții individuale și 16 grile originale noi.
-- Test interactiv nou cu 12 grile, separat de ATM, Mecanică, Cinematică, Dinamică și Energie.
-- Diagrame originale: impuls vectorial și componente, ciocnire, F(t) și aria algebrică, bilanț energetic la impact, recul și pendul balistic.
-- Rămân cele patru capitole și subcapitolele, metodele, problemele, filtrele, glosarul pentru scripetele ideal și laboratorul virtual.
-- Frecarea la alunecare este notată `μ`, `F_f`; frecarea statică `μ_s`, `F_{f,s}` cu explicație; în Termodinamică cantitatea de substanță se notează `ν`.
+## Nou: Termodinamică, noțiuni fundamentale
+
+- 11 metode dezvoltate despre temperatură absolută, cantitate de substanță **ν** (niu), număr de molecule, ecuația gazului ideal, două stări, densitate, amestecuri, presiuni parțiale, recipiente comunicante, teoria cinetico-moleculară și grafice p–V/p–T.
+- 22 exemple rezolvate pas cu pas și 44 exerciții individuale cu indicii și soluții la cerere.
+- 16 probleme grilă originale (12 incluse într-un test interactiv separat „Gaze ideale”).
+- 5 reprezentări SVG pentru gaz, amestecuri, vase comunicante și diagrame; laborator interactiv p(V) cu cursoare pentru V și T la ν fixă.
+- Restul site-ului, inclusiv 47 de metode din Mecanică și testele aferente, este păstrat.
+
+## Convenții
+
+- **ν** înseamnă cantitate de substanță, în mol; **N** este numărul de particule; **N_A** este constanta lui Avogadro.
+- Pentru gazul ideal folosim R=8,31 J/(mol·K), cu presiunea în pascali, volumul în m³ și temperatura absolută în kelvini; în simulator, p în kPa și V în litri sunt compatibile deoarece 1 kPa·L = 1 J.
+- Pentru Mecanică sunt păstrate notările E, E_c, E_p, E_pg, E_pe; μ și F_f la frecarea de alunecare.
+
+## Încă nefinalizate
+
+Subcapitolele de calorimetrie, transformări, motoare termice și capitolele de Electricitate/Optică nu sunt dezvoltate integral în această versiune. Tipologiile de referință nu sunt echivalente cu probleme rezolvate. Etichetele facultăților nu atestă proveniență oficială.
 
 ## Publicare
 
-Dezarhivează ZIP-ul și încarcă fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md` direct în rădăcina repository-ului `fizicaadmitere` pe ramura `main`, înlocuindu-le pe cele anterioare. `Settings → Pages` rămâne nemodificat. În subsol trebuie să apară versiunea **3.4.0**.
-
-## Precizări
-
-Problemele și desenele noi sunt originale. Etichetele instituțiilor de admitere indică relevanța orientativă și nu atestă proveniența din subiecte oficiale. Pentru ciocniri se presupune impuls exterior neglijabil în timpul impactului. Conservarea energiei cinetice se aplică doar ciocnirilor elastice; pendulul balistic folosește conservarea impulsului în impact și conservarea energiei mecanice în mișcarea ulterioară fără pierderi.
+Încarcă în rădăcina repository-ului `fizicaadmitere` fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md`. Înlocuiește fișierele vechi și confirmă `Commit changes`. GitHub Pages continuă să utilizeze ramura `main`, folderul `/(root)`. În subsol trebuie să apară **3.5.0**.
