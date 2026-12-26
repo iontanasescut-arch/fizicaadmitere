@@ -1,4 +1,4 @@
-/* DATELE SITE-ULUI — ediția 2.2.0. Conținutul este separat de interfață, pentru extindere. */
+/* DATELE SITE-ULUI — ediția 3.0.0. Conținutul este separat de interfață, pentru extindere. */
 window.FIZICA_DATE = {
  version:'2.2.0',
  lessons:[
@@ -1292,3 +1292,987 @@ window.FIZICA_DATE.problems.push(...[
   }
 ]);
 window.FIZICA_DATE.mechanicsTestIds = ["M12", "M14", "M17", "M20", "M23", "M27", "M28", "M30", "M34", "M36", "M38", "M40"];
+
+
+/* v3.0.0 — Organizarea pe domenii, nu pe clase. Catalogul conține numai TIPURI, nu probleme publicate. */
+window.FIZICA_DATE.version = '3.0.0';
+window.FIZICA_DATE.chapters = [
+  {
+    "id": "mecanica",
+    "title": "Mecanică",
+    "icon": "↗",
+    "description": "Cinematică, dinamică, energie, impuls și ciocniri.",
+    "subchapters": [
+      {
+        "id": "cinematica",
+        "title": "Cinematică",
+        "desc": "Vectori, sisteme de referință, mișcare rectilinie, grafice și mișcare în câmp gravitațional.",
+        "points": [
+          "Vectorul de poziție și deplasarea sunt mărimi vectoriale; distanța parcursă este scalară.",
+          "Pentru MRU: v = constantă; pentru MRUV: a = constantă.",
+          "Aria algebrică sub graficul v(t) reprezintă deplasarea, iar aria în modul pe intervale reprezintă distanța."
+        ],
+        "formula": "v = v₀ + at;  x = x₀ + v₀t + at²/2;  v² − v₀² = 2aΔx",
+        "lessons": [
+          "ix-miscare",
+          "ix-medie",
+          "ix-grafice",
+          "ix-verticala"
+        ],
+        "methods": [
+          "mruv",
+          "medie",
+          "grafice",
+          "verticala"
+        ],
+        "memorator": [
+          "Alegerea sensului axei determină semnul vitezei și accelerației.",
+          "Panta graficului x(t) oferă viteza; panta lui v(t) oferă accelerația."
+        ]
+      },
+      {
+        "id": "dinamica",
+        "title": "Dinamică",
+        "desc": "Principiile lui Newton, forțe reale, descompunerea lor, planul înclinat și sisteme de corpuri.",
+        "points": [
+          "Desenăm toate forțele care acționează efectiv asupra corpului.",
+          "Alegem axele și proiectăm separat ΣFₓ = maₓ, ΣFᵧ = maᵧ.",
+          "Pe plan înclinat: G∥ = mg sinα, G⊥ = mg cosα; acestea NU sunt forțe noi."
+        ],
+        "formula": "ΣFₓ = maₓ; ΣFᵧ = maᵧ; Ff = μN; G∥ = mg sinα; G⊥ = mg cosα",
+        "lessons": [
+          "ix-forte",
+          "ix-frecare",
+          "ix-plan",
+          "ix-sisteme"
+        ],
+        "methods": [
+          "orizontal",
+          "inclinat",
+          "legate"
+        ],
+        "memorator": [
+          "Forțele reale: G, N, Ff, T, Fe. Componentele se colorează separat.",
+          "Sensul forței de frecare este opus mișcării relative ori tendinței de alunecare."
+        ]
+      },
+      {
+        "id": "energie",
+        "title": "Lucru mecanic și energie",
+        "desc": "Lucru, putere, energia cinetică, energia potențială, frecări și randament.",
+        "points": [
+          "Teorema variației energiei cinetice: ΔE_c = L_rez.",
+          "Energia mecanică E_m = E_c + E_p este constantă dacă lucrul forțelor neconservative este nul.",
+          "Dacă notăm cu E_disipată energia pierdută prin frecare, ΔE_m = −E_disipată."
+        ],
+        "formula": "L = Fd cosα; E_c = mv²/2; E_p = mgh; ΔE_c = L_rez; P = L/Δt",
+        "lessons": [
+          "ix-energie",
+          "ix-putere"
+        ],
+        "methods": [
+          "energie",
+          "putere"
+        ],
+        "memorator": [
+          "Nu confunda lucrul algebric al frecării (negativ) cu energia disipată (pozitivă).",
+          "Folosim un singur sistem de referință pentru nivelurile energiilor potențiale."
+        ]
+      },
+      {
+        "id": "impuls",
+        "title": "Impuls și ciocniri",
+        "desc": "Impuls, variația impulsului, conservare, ciocniri elastice și plastice.",
+        "points": [
+          "Impulsul mecanic este p = mv, cu orientare vectorială.",
+          "În sistem izolat, suma vectorială a impulsurilor se conservă.",
+          "În ciocniri perfect elastice se conservă și energia cinetică totală; în cele plastice, nu."
+        ],
+        "formula": "p = mv; Δp = F_rez Δt; Σp_inițial = Σp_final",
+        "lessons": [
+          "ix-impuls"
+        ],
+        "methods": [
+          "impuls"
+        ],
+        "memorator": [
+          "Scriem impulsul cu semne, pe o axă orientată.",
+          "La ciocnire plastică, corpurile rămân împreună după impact."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "termodinamica",
+    "title": "Termodinamică",
+    "icon": "◉",
+    "description": "Gaz ideal, calorimetrie, transformări, principii și motoare termice.",
+    "subchapters": [
+      {
+        "id": "notiuni",
+        "title": "Noțiuni fundamentale",
+        "desc": "Echilibru termic, parametri de stare, gaz ideal, teoria cinetico-moleculară.",
+        "points": [
+          "Cantitatea de substanță se notează ν (niu) și se măsoară în mol.",
+          "Temperatura din ecuația termică de stare se exprimă în kelvini.",
+          "Modelul gazului ideal descrie stările prin p, V, T și ν."
+        ],
+        "formula": "pV = νRT; ν = m/M; T(K) = t(°C) + 273,15",
+        "lessons": [
+          "x-termica"
+        ],
+        "methods": [],
+        "memorator": [
+          "ν, nu n, este simbolul folosit aici pentru cantitatea de substanță.",
+          "Dacă ν este constantă, pV/T este constant pentru două stări."
+        ]
+      },
+      {
+        "id": "calorimetrie",
+        "title": "Coeficienți calorici și calorimetrie",
+        "desc": "Căldura schimbată, capacitate calorică, căldură specifică, bilanț calorimetric.",
+        "points": [
+          "Căldura Q este energie transferată prin diferență de temperatură.",
+          "Capacitatea calorică C = Q/ΔT în condițiile procesului analizat.",
+          "La sistem calorimetric izolat, suma algebrică a căldurilor schimbate este zero."
+        ],
+        "formula": "Q = mcΔT; C = mc; ΣQ = 0 (sistem izolat)",
+        "lessons": [],
+        "methods": [],
+        "memorator": [
+          "Stabilește cine cedează și cine primește căldură; ține cont de eventuale schimbări de fază."
+        ]
+      },
+      {
+        "id": "transformari",
+        "title": "Principiul I și transformările gazului ideal",
+        "desc": "Izocoră, izobară, izotermă, adiabatică, politropă și diagrame p–V.",
+        "points": [
+          "Cu L lucrul efectuat de gaz: ΔU = Q − L.",
+          "La izocoră L = 0; la izobară L = pΔV; la izotermă ideală ΔU = 0.",
+          "În diagrama p–V, aria algebrică de sub curbă reprezintă lucrul efectuat de gaz."
+        ],
+        "formula": "ΔU = Q − L; pV = νRT; L_izobar = p(V₂−V₁); pV^γ = constant (adiabatică reversibilă)",
+        "lessons": [
+          "x-energie",
+          "x-termica"
+        ],
+        "methods": [],
+        "memorator": [
+          "Folosim ν pentru numărul de moli.",
+          "La adiabatică Q = 0; politropa cere precizarea exponentului și a ipotezelor."
+        ]
+      },
+      {
+        "id": "motoare",
+        "title": "Principiul II și motoare termice",
+        "desc": "Randament, ciclul Carnot și ciclurile Otto și Diesel.",
+        "points": [
+          "O mașină termică primește căldură de la sursa caldă și cedează o parte sursei reci.",
+          "Randamentul este raportul dintre lucrul util și căldura absorbită.",
+          "Randamentul Carnot depinde de temperaturile absolute ale surselor."
+        ],
+        "formula": "η = L_util/Q_primit = 1 − |Q_cedat|/Q_primit; η_Carnot = 1 − T_rece/T_cald",
+        "lessons": [],
+        "methods": [],
+        "memorator": [
+          "În cicluri, ΔU = 0, astfel L_ciclu = Q_net.",
+          "Ciclurile Otto și Diesel sunt modele idealizate; trebuie precizate procesele."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "electricitate",
+    "title": "Electricitate",
+    "icon": "ϟ",
+    "description": "Curent continuu, legea lui Ohm, rețele, surse și energie electrică.",
+    "subchapters": [
+      {
+        "id": "ohm",
+        "title": "Curent electric și legea lui Ohm",
+        "desc": "Intensitate, rezistență, rezistivitate, tensiune la borne și sursă reală.",
+        "points": [
+          "Intensitatea I reprezintă sarcina transferată printr-o secțiune în unitatea de timp.",
+          "Pentru rezistor ohmic: U = RI.",
+          "Pentru un generator care debitează: I = E/(R+r), U = E − Ir."
+        ],
+        "formula": "I = Δq/Δt; R = ρl/S; U = RI; I = E/(R+r)",
+        "lessons": [
+          "x-electric"
+        ],
+        "methods": [],
+        "memorator": [
+          "Rezistivitatea ρ depinde de material și temperatură.",
+          "Tensiunea electromotoare E nu este în general egală cu tensiunea U la borne în sarcină."
+        ]
+      },
+      {
+        "id": "retele",
+        "title": "Rețele electrice și legile lui Kirchhoff",
+        "desc": "Rezistoare și generatoare în serie, paralel și mixt; noduri, ochiuri și instrumente.",
+        "points": [
+          "La serie, aceeași intensitate străbate componentele; la paralel, tensiunile pe ramuri sunt egale.",
+          "Legea I Kirchhoff: suma algebrică a intensităților într-un nod este zero.",
+          "Legea II Kirchhoff se aplică pe ochiuri cu semne dependente de sensul ales."
+        ],
+        "formula": "R_serie = ΣRᵢ; 1/R_paralel = Σ(1/Rᵢ); ΣI_nod = 0; ΣΔU_ochi = 0",
+        "lessons": [
+          "x-electric"
+        ],
+        "methods": [],
+        "memorator": [
+          "Marchează sensurile de referință pe schemele circuitelor.",
+          "Rezultatele negative ale curenților indică sens opus celui presupus."
+        ]
+      },
+      {
+        "id": "putere",
+        "title": "Energie și putere electrică",
+        "desc": "Efectul Joule, putere, randamentul sursei și transferul optim de putere.",
+        "points": [
+          "Puterea pe un rezistor este P = UI = I²R = U²/R.",
+          "Energia electrică transferată în timp t este W = Pt când P este constantă.",
+          "Într-o sursă reală o parte din energie se disipă pe rezistența internă."
+        ],
+        "formula": "P = UI = I²R = U²/R; Q_Joule = I²Rt; η_sursă = U/E",
+        "lessons": [
+          "x-electric"
+        ],
+        "methods": [],
+        "memorator": [
+          "Relația P = U²/R se aplică rezistorului pentru care U este tensiunea la borne.",
+          "Puterea maximă pe rezistența exterioară apare pentru R = r, în circuitul simplu idealizat."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "optica",
+    "title": "Optică",
+    "icon": "◈",
+    "description": "Reflexie, refracție, lentile și fenomene ondulatorii.",
+    "subchapters": [
+      {
+        "id": "reflexie",
+        "title": "Reflexia și refracția luminii",
+        "desc": "Legi, indice de refracție, reflexie totală, unghi limită, prismă optică.",
+        "points": [
+          "Unghiurile de incidență și reflexie se măsoară față de normală și sunt egale.",
+          "La refracție: n₁sin i = n₂sin r.",
+          "Reflexia totală este posibilă la trecerea dintr-un mediu cu indice mai mare spre unul cu indice mai mic."
+        ],
+        "formula": "i = r_reflexie; n₁ sin i = n₂ sin r; sin i_lim = n₂/n₁ (n₁>n₂)",
+        "lessons": [],
+        "methods": [],
+        "memorator": [
+          "Desenează normala la interfață, apoi raza incidentă și cea refractată.",
+          "Indicele absolut n = c/v."
+        ]
+      },
+      {
+        "id": "lentile",
+        "title": "Lentile și instrumente optice",
+        "desc": "Lentile convergente și divergente, imagine, mărire, convergență, microscop.",
+        "points": [
+          "Folosește consecvent convenția de semne a formulei lentilelor subțiri.",
+          "Construcția imaginii se face folosind raze principale.",
+          "Convergența unei lentile se exprimă în dioptrii, ca inversul distanței focale (în metri)."
+        ],
+        "formula": "1/f = 1/d_o + 1/d_i (convenție cu distanțe algebrice); |m| = |d_i/d_o|; C = 1/f",
+        "lessons": [],
+        "methods": [],
+        "memorator": [
+          "Stabilește natura imaginii: reală/virtuală, dreaptă/răsturnată.",
+          "Desenează întotdeauna axa optică și focarele."
+        ]
+      },
+      {
+        "id": "interferenta",
+        "title": "Dispersia și interferența luminii",
+        "desc": "Dispersie, suprapunere, dispozitivul Young și interferență localizată.",
+        "points": [
+          "În mediu dispersiv, indicele de refracție poate depinde de lungimea de undă.",
+          "Pentru două surse coerente, diferența de drum determină maximele și minimele.",
+          "În aproximația unghiurilor mici, interfranja Young este i = λD/a."
+        ],
+        "formula": "δ = kλ (maxime); δ = (k+1/2)λ (minime); i = λD/a",
+        "lessons": [
+          "xi-opt"
+        ],
+        "methods": [],
+        "memorator": [
+          "Precizează lungimea de undă în mediul de propagare.",
+          "Nu confunda diferența de drum cu diferența de fază."
+        ]
+      },
+      {
+        "id": "difractie",
+        "title": "Difracția și polarizarea",
+        "desc": "Difracția prin fantă, rețele de difracție și noțiuni de polarizare.",
+        "points": [
+          "Difracția este importantă când deschiderea are dimensiuni comparabile cu lungimea de undă.",
+          "La difracția Fraunhofer pe o fantă, minimele respectă aproximativ a sinθ = kλ, k nenul.",
+          "Polarizarea caracterizează direcția oscilației câmpului electric al luminii."
+        ],
+        "formula": "a sinθ = kλ (minime, fantă unică, k = 1, 2, …)",
+        "lessons": [
+          "xi-opt"
+        ],
+        "methods": [],
+        "memorator": [
+          "Acest subcapitol se afișează ca aprofundare; relevanța pentru un examen se verifică în programa lui."
+        ]
+      }
+    ]
+  }
+];
+window.FIZICA_DATE.typeCatalog = [
+  {
+    "id": "FIZ-T001",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Compunerea a doi vectori sub un unghi",
+    "reference": "ARS-IX, POLI"
+  },
+  {
+    "id": "FIZ-T002",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Determinarea unghiului dintre vectori din rezultantă",
+    "reference": "ARS-IX, POLI"
+  },
+  {
+    "id": "FIZ-T003",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Proiecții vectoriale pe axe",
+    "reference": "ARS-IX, POLI"
+  },
+  {
+    "id": "FIZ-T004",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Rezultanta unui sistem de forțe concurente",
+    "reference": "ARS-IX, POLI"
+  },
+  {
+    "id": "FIZ-T005",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Reconstrucția vectorilor din sumă și diferență",
+    "reference": "ARS-IX, POLI"
+  },
+  {
+    "id": "FIZ-T006",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Viteză medie pe intervale de timp diferite",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T007",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Viteză medie pe porțiuni de drum diferite",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T008",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Mișcarea a două mobile și întâlnirea",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T009",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Urmărire cu plecări decalate",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T010",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Mișcare rectilinie uniform variată din condiții inițiale",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T011",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Interpretarea graficului x(t)",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T012",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Interpretarea graficului v(t) prin pante și arii",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T013",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Reconstrucția graficului accelerației a(t)",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T014",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Frânare uniformă și distanță de oprire",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T015",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Cădere liberă și aruncare verticală",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T016",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Aruncare oblică și proiecții",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T017",
+    "chapter": "mecanica",
+    "subchapter": "cinematica",
+    "title": "Mișcare relativă între mobile sau pe apă",
+    "reference": "ARS-IX, HUM-F1, POLI, POM"
+  },
+  {
+    "id": "FIZ-T018",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Corp pe plan orizontal cu frecare",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T019",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Corp pe plan înclinat cu frecare",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T020",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Forță aplicată sub un unghi pe un plan rugos",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T021",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Sisteme de corpuri legate prin fir și scripete",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T022",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Mișcarea corpurilor în ascensor",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T023",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Determinarea coeficientului de frecare din mișcare",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T024",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Frecare statică și condiția de pornire",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T025",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Dinamica mișcării circulare",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T026",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Forța elastică și resorturi serie/paralel",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T027",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Condiții de echilibru static",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T028",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "title": "Forțe și tensiuni în sisteme cu mai multe corpuri",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T029",
+    "chapter": "mecanica",
+    "subchapter": "energie",
+    "title": "Lucru mecanic al unei forțe variabile din grafic F(x)",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T030",
+    "chapter": "mecanica",
+    "subchapter": "energie",
+    "title": "Teorema variației energiei cinetice",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T031",
+    "chapter": "mecanica",
+    "subchapter": "energie",
+    "title": "Conservarea energiei mecanice",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T032",
+    "chapter": "mecanica",
+    "subchapter": "energie",
+    "title": "Energie disipată prin frecare",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T033",
+    "chapter": "mecanica",
+    "subchapter": "energie",
+    "title": "Randament și putere mecanică",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T034",
+    "chapter": "mecanica",
+    "subchapter": "impuls",
+    "title": "Teorema variației impulsului",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T035",
+    "chapter": "mecanica",
+    "subchapter": "impuls",
+    "title": "Ciocnire perfect elastică",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T036",
+    "chapter": "mecanica",
+    "subchapter": "impuls",
+    "title": "Ciocnire perfect plastică",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T037",
+    "chapter": "mecanica",
+    "subchapter": "impuls",
+    "title": "Ciocniri și pendul balistic",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T038",
+    "chapter": "mecanica",
+    "subchapter": "energie",
+    "title": "Corp lansat pe plan și întoarcere după frecare",
+    "reference": "ARS-IX, HUM-F1, POM, POLI"
+  },
+  {
+    "id": "FIZ-T039",
+    "chapter": "optica",
+    "subchapter": "reflexie",
+    "title": "Reflexia pe oglindă plană",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T040",
+    "chapter": "optica",
+    "subchapter": "lentile",
+    "title": "Oglinzi sferice și imagini",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T041",
+    "chapter": "optica",
+    "subchapter": "reflexie",
+    "title": "Refracția și legea Snell",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T042",
+    "chapter": "optica",
+    "subchapter": "reflexie",
+    "title": "Reflexie totală și unghi limită",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T043",
+    "chapter": "optica",
+    "subchapter": "reflexie",
+    "title": "Prisme optice și deviație",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T044",
+    "chapter": "optica",
+    "subchapter": "lentile",
+    "title": "Lentile subțiri și construcția imaginii",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T045",
+    "chapter": "optica",
+    "subchapter": "lentile",
+    "title": "Sisteme de lentile și mărirea",
+    "reference": "ARS-IX, POLI, MED"
+  },
+  {
+    "id": "FIZ-T046",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Mol, masă molară și număr de molecule",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T047",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Amestecuri de gaze și masă molară medie",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T048",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Disociere moleculară și grad de disociere",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T049",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Ecuația de stare a gazului ideal",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T050",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Concentrație și densitate moleculară",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T051",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Presiuni parțiale în amestecuri",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T052",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Energie internă a unui gaz ideal",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T053",
+    "chapter": "termodinamica",
+    "subchapter": "notiuni",
+    "title": "Călduri molare și relația Mayer",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T054",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformare izocoră",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T055",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformare izobară",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T056",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformare izotermă",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T057",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformare adiabatică",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T058",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformări descrise de p(V) liniară",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T059",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformări cu lege parametrică p(V)",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T060",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Determinarea lucrului mecanic din aria sub curba p(V)",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T061",
+    "chapter": "termodinamica",
+    "subchapter": "motoare",
+    "title": "Transformări ciclice și aria ciclului",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T062",
+    "chapter": "termodinamica",
+    "subchapter": "motoare",
+    "title": "Randamentul unui motor termic",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T063",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Transformări cu piston și resort",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T064",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Două recipiente puse în comunicare",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T065",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Termometre și tuburi cu lichid sau mercur",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T066",
+    "chapter": "termodinamica",
+    "subchapter": "transformari",
+    "title": "Procese cu schimb de căldură și bilanț energetic",
+    "reference": "GUG-T, POLI, POM, MED"
+  },
+  {
+    "id": "FIZ-T067",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Intensitate și sarcină din grafic I(t)",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T068",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Legea lui Ohm pe o porțiune de circuit",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T069",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Circuit cu sursă reală și rezistență internă",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T070",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Rezistivitate și dependență de temperatură",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T071",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Rezistoare grupate serie/paralel",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T072",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Baterii grupate serie/paralel",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T073",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Randamentul circuitului cu sursă reală",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T074",
+    "chapter": "electricitate",
+    "subchapter": "ohm",
+    "title": "Putere maximă transferată consumatorului",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T075",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Prima lege Kirchhoff – noduri",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T076",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "A doua lege Kirchhoff – ochiuri",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T077",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Rețele cu surse electromotoare opuse",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T078",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Rețele cu simetrii și punți",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T079",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Rezistența echivalentă a unui cub sau rețele",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T080",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Divizoare de tensiune și de curent",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T081",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Șuntul ampermetrului",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T082",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Rezistență adițională pentru voltmetru",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T083",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Eroarea introdusă de aparatele de măsură",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T084",
+    "chapter": "electricitate",
+    "subchapter": "putere",
+    "title": "Puterea și energia disipată Joule-Lenz",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T085",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Determinarea rezistenței interne a unei baterii din măsurători",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T086",
+    "chapter": "electricitate",
+    "subchapter": "retele",
+    "title": "Interpretarea schemelor electrice cu întrerupătoare",
+    "reference": "GUG-E, MED, POLI, POM"
+  },
+  {
+    "id": "FIZ-T115",
+    "chapter": "optica",
+    "subchapter": "interferenta",
+    "title": "Dispozitivul Young și interfranja",
+    "reference": "ARS-XII, VLAD"
+  },
+  {
+    "id": "FIZ-T116",
+    "chapter": "optica",
+    "subchapter": "interferenta",
+    "title": "Diferență de drum și ordine de interferență",
+    "reference": "ARS-XII, VLAD"
+  },
+  {
+    "id": "FIZ-T117",
+    "chapter": "optica",
+    "subchapter": "interferenta",
+    "title": "Dispozitive interferențiale",
+    "reference": "ARS-XII, VLAD"
+  },
+  {
+    "id": "FIZ-T118",
+    "chapter": "optica",
+    "subchapter": "difractie",
+    "title": "Difracția prin fantă sau rețea",
+    "reference": "ARS-XII, VLAD"
+  },
+  {
+    "id": "FIZ-T119",
+    "chapter": "optica",
+    "subchapter": "difractie",
+    "title": "Polarizarea luminii și legea Malus",
+    "reference": "ARS-XII, VLAD"
+  }
+];
+window.FIZICA_DATE.mechanicsMethods.forEach(method => {method.chapter='mecanica';method.subchapter={"mruv": "cinematica", "medie": "cinematica", "grafice": "cinematica", "verticala": "cinematica", "orizontal": "dinamica", "inclinat": "dinamica", "legate": "dinamica", "energie": "energie", "putere": "energie", "impuls": "impuls"}[method.id] || 'dinamica';});
+window.FIZICA_DATE.problems.forEach(problem => {
+ if(problem.topic==='Mecanică') {problem.chapter='mecanica'; problem.subchapter={"M01": "cinematica", "M02": "cinematica", "M03": "dinamica", "M04": "dinamica", "M05": "cinematica", "M06": "dinamica", "M07": "energie", "M08": "energie", "M09": "energie"}[problem.id] || {"mruv": "cinematica", "medie": "cinematica", "grafice": "cinematica", "verticala": "cinematica", "orizontal": "dinamica", "inclinat": "dinamica", "legate": "dinamica", "energie": "energie", "putere": "energie", "impuls": "impuls"}[problem.method] || 'cinematica';}
+ else if(problem.topic==='Electricitate') {problem.chapter='electricitate'; problem.subchapter={"E01": "ohm", "E02": "retele", "E03": "retele", "E04": "putere", "E05": "ohm", "E06": "putere", "E07": "ohm", "E08": "retele"}[problem.id] || 'ohm';}
+ else if(problem.topic==='Termodinamică') {problem.chapter='termodinamica'; problem.subchapter={"T01": "transformari", "T02": "transformari"}[problem.id] || 'transformari';}
+ else if(problem.topic==='Optică') {problem.chapter='optica'; problem.subchapter={"O01": "lentile"}[problem.id] || 'lentile';}
+ else {problem.chapter='arhiva'; problem.subchapter='arhiva';}
+ if(problem.chapter==='electricitate'||problem.chapter==='termodinamica'||problem.chapter==='optica') {problem.goals=[...new Set([...problem.goals,'umf'])];}
+ if(problem.chapter==='mecanica'||problem.chapter==='electricitate'||problem.chapter==='termodinamica') {problem.goals=[...new Set([...problem.goals,'pompieri'])];}
+});

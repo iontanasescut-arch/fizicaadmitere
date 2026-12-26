@@ -1,61 +1,41 @@
-# Fizică pentru Bacalaureat și Admitere — 2027
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.0.0
 
-Site educațional static, gratuit, fără reclame și fără necesitatea unui cont. **Versiunea 2.2.0 – 24 decembrie 2026.**
+Platformă educațională statică, gratuită, fără reclame și fără necesitatea unui cont.
 
-## Actualizare v2.2.0 — corecturi de fizică și grafică (după observațiile profesorului)
+## Noua structură (26 decembrie 2026)
 
-- Notația energiei cinetice este `E_c`, nu `E_k`, iar teorema se numește *Teorema variației energiei cinetice*: `ΔE_c = L_rez`.
-- Bilanțul energetic distinge `ΔE_m = L_nc` (lucru mecanic **algebric**) și `ΔE_m = −E_disipată` (energie disipată pozitivă). Pentru un sistem izolat, `ΔE_tot = 0`.
-- Au fost eliminate caracterele de săgeată vectorială combinată care apăreau ca dreptunghiuri. Proiecțiile pe axe sunt scrise explicit (`ΣFₓ = maₓ` și `ΣFᵧ = maᵧ`).
-- Am introdus **câte un grafic numeric v(t)** la ambele exemple rezolvate ale metodei de interpretare grafică, cu aria triunghiului/dreptunghiului indicată.
-- La planul înclinat, pentru coborâre, axa `Ox` este orientată **în jos pe plan**, în sensul accelerației.
-- Se păstrează culorile forțelor reale (albastru) și ale componentelor (portocaliu), precum și notația `ν` pentru cantitatea de substanță.
+Organizare pe **patru capitole**: Mecanică, Termodinamică, Electricitate, Optică. Fără navigare după clase. Fiecare capitol este împărțit în subcapitole și include în aceeași pagină un breviar teoretic, linkuri către metode rezolvate, tipologii de probleme, exerciții publicate și memorator.
 
-## Anterior, în v2.1 — schema corectă pentru planul înclinat
+- 15 subcapitole, fiecare cu formule și notații esențiale.
+- 91 tipologii de referință din catalogul de 142 (numai cele aferente celor patru capitole). **Tipologie nu înseamnă problemă rezolvată/publicată.**
+- 10 metode de Mecanică cu 20 exemple pas cu pas, preluate din versiunea 2.2 fără eliminări.
+- 51 probleme originale publicate în cele patru capitole (celelalte două probleme din versiunea veche, despre oscilații și relativitate, rămân arhivate în `date.js`, dar nu apar în navigarea site-ului dedicat Bacalaureatului/admiterei).
+- Test ATM de antrenament cu 9 grile de fizică și test Mecanică cu 12 grile, ambele originale, neoficiale.
+- Laborator virtual pentru mișcarea uniform variată.
+- Fiecare capitol poate fi **imprimat sau salvat ca PDF** folosind dialogul de imprimare al browserului. PDF-urile nu sunt încă fișiere individuale descărcabile automat.
 
-- Corpul este desenat **deasupra suprafeței** și sprijinit pe plan, nu în interiorul lui.
-- Toate **forțele reale** sunt albastre: greutatea `G`, reacțiunea `N` și frecarea `Ff`.
-- Componentele greutății sunt portocalii: `G∥ = mg sinα`, `G⊥ = mg cosα`; paralelogramul descompunerii este marcat cu linii portocalii întrerupte.
-- Axele locale x și y sunt gri. Legenda și explicația arată că proiecțiile nu reprezintă forțe suplimentare.
-- Sensul frecării din schemă corespunde **tendinței de alunecare în jos**; pentru suprafață netedă `Ff = 0`.
-- Este păstrată notația **ν (niu)** pentru cantitatea de substanță din Termodinamică.
+## Admitere și surse
 
-## Nou în versiunea 2 — Mecanică
+Filtre pedagogice pentru Bacalaureat, POLITEHNICA București, Academia Tehnică Militară, Medicină–UMF și Pompieri. Etichetele UMF/Pompieri sunt orientative, fiind inspirate din tipologii de grile istorice: nu certifică actualitatea examenului sau cerințele unei universități. Consultați întotdeauna regula și programa oficială din anul concursului.
 
-- 10 metode de rezolvare, **20 de exemple rezolvate pas cu pas** (câte două la fiecare metodă).
-- 8 lecții noi la clasa a IX-a: viteza medie, grafice, mișcare verticală, frecare/elasticitate, plan înclinat, sisteme cuplate, impuls/ciocniri, putere/randament.
-- 31 de probleme noi, originale, cu variante A–D, rezolvări argumentate și referință la metoda aferentă.
-- 53 de probleme în total (22 din v1 + 31 noi), 19 lecții de teorie în total (11 din v1 + 8 noi).
-- Filtre după obiectiv (Bacalaureat, POLITEHNICA, ATM), capitol și nivel; butoane pentru indicii, soluții și metode.
-- Desene explicative la planul înclinat, sistem cu scripete, diagrame de forțe, v(t) și ciocnire.
-- Test ATM de antrenament (9 grile: 5 mecanică + 4 electricitate), plus test nou de Mecanică (12 grile). **Niciunul nu este subiect oficial sau examenul complet.**
-- Corecție de notație pentru Termodinamică: cantitatea de substanță este **ν (niu)**, nu n, inclusiv `pV = νRT` și `ν = m/M`.
-- Cache busting: fișiere încărcate cu `?v=2.2.0`.
+## Convenții științifice
 
-## Publicarea actualizării pe GitHub Pages
+- Cantitatea de substanță se notează **ν** (niu), nu `n`: `pV = νRT`, `ν=m/M`.
+- Forțe reale în albastru și componentele lor în portocaliu în diagramele de Mecanică.
+- Energia cinetică este **E_c**, iar relația corectă este `ΔE_c = L_rez`.
+- Pentru energia mecanică, `ΔE_m = L_nc` dacă L_nc este lucrul algebric al forțelor neconservative; `ΔE_m = −E_disipată` dacă energia disipată este o mărime pozitivă.
 
-Repository-ul existent: `https://github.com/iontanasescut-arch/fizicaadmitere`
+## Publicare pe GitHub Pages
 
-1. Dezarhivează arhiva v2.1.
-2. În repository, încarcă prin **Add file → Upload files** fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md` la rădăcină.
-3. GitHub va recunoaște fișiere cu aceleași nume și le va **suprascrie printr-un nou commit** după apăsarea `Commit changes` (nu șterge repository-ul).
-4. Nu schimba **Settings → Pages**: `main`, `/(root)` rămân corecte.
-5. Accesează `https://iontanasescut-arch.github.io/fizicaadmitere/` și verifică în subsol `Versiunea 2.2.0`. Dacă se afișează versiunea 1, încearcă fereastră Incognito sau Ctrl+F5.
+Repository: https://github.com/iontanasescut-arch/fizicaadmitere
 
-## Arhitectura datelor
+1. Dezarhivați ZIP-ul.
+2. În repository, încărcați cele **cinci fișiere** `index.html`, `style.css`, `date.js`, `app.js`, `README.md` la rădăcină (înlocuiți versiunile existente).
+3. Apăsați **Commit changes**. Nu este necesar să modificați din nou **Settings → Pages**, dacă este configurat `main / (root)`.
+4. Deschideți https://iontanasescut-arch.github.io/fizicaadmitere/ și verificați în subsol versiunea **3.0.0**. Dacă este încă afișată versiunea veche, încercați în fereastră Incognito.
 
-- `index.html`: secțiunile, navigarea și testele.
-- `style.css`: stiluri responsive.
-- `app.js`: logică pentru lecții, metode, filtre, soluții, teste și simularea de cinematică.
-- `date.js`: toate lecțiile, metodele și problemele. Metodele sunt în `window.FIZICA_DATE.mechanicsMethods` și sunt legate prin `method` de lecții și probleme.
-- `README.md`: documentația vizibilă pe GitHub (nu elevilor pe site).
+Codul poate fi extins completând `chapters` și `typeCatalog` din `date.js` și problemele originale din `problems`.
 
-Salvarea problemelor favorite rămâne locală în browser, fără creare de cont.
+## Limitări ale versiunii 3.0
 
-## Condițiile de admitere
-
-- ATM 2027–2028: regulament și calendar: https://mta.ro/admitere; regulament: https://mta.ro/wp-content/uploads/2026/12/Regulament_Admitere_ATM_2027-site.pdf
-- ATM: test comun cu 27 de itemi — 9 Matematică, 9 Informatică, 9 Fizică (5 mecanică, 4 curent continuu), 180 min. Testele noastre acoperă **numai fizica** sau **numai mecanica**.
-- POLITEHNICA: https://admitere.pub.ro/; regulile 2027 diferă posibil de cele din 2026 și trebuie verificate pentru fiecare facultate/program înainte de înscriere.
-
-Materialele de aici sunt originale și nu reproduc subiectele instituțiilor. Se vor adăuga treptat variante din arhive oficiale, citate și tratate conform drepturilor aplicabile.
+Reorganizarea pe capitole și breviarele sunt funcționale; nu toate subcapitolele au încă metode, exemple și probleme proprii. Un subcapitol fără conținut complet este marcat transparent ca „în pregătire”. Nu toate traseele sunt programe oficiale de admitere pentru 2027.
