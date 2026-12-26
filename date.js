@@ -342,7 +342,7 @@ window.FIZICA_DATE.mechanicsMethods = [
     "diagram": "incline",
     "formula": "G∥ = mg sinα; G⊥ = mg cosα; ΣFₓ = maₓ = G∥ − Ff; ΣFᵧ = maᵧ = 0; a = g(sinα − μ cosα) (alunecare în jos)",
     "guide": [
-      "Pentru alunecarea în jos, alege Ox în jos pe pantă (în sensul accelerației) și Oy perpendiculară pe plan, spre exterior.",
+      "Pentru alunecarea în jos, alege Ox în jos pe pantă (în sensul vitezei de coborâre; accelerația poate avea alt sens) și Oy perpendiculară pe plan, spre exterior.",
       "Descompune doar greutatea G: G∥ = mg sinα în jos pe pantă, G⊥ = mg cosα spre plan. Componentele nu sunt forțe suplimentare.",
       "Stabilește sensul frecării opus alunecării și scrie G∥ − Ff = maₓ, respectiv N − G⊥ = maᵧ = 0."
     ],
@@ -3372,3 +3372,1234 @@ window.FIZICA_DATE.problems.forEach(problem => {
 ]);
  d.kinematicsTestIds=["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"];
 })();
+
+/* DINAMICĂ — completări originale, versiunea 3.2.0. */
+(()=>{
+ const d=window.FIZICA_DATE;
+ d.version='3.2.0';
+ const newMethods = [
+  {
+    "id": "newton-vectorial",
+    "title": "Principiul al II-lea: rezultanta și proiecțiile",
+    "level": "Fundamental",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Desenează numai forțele reale exercitate asupra corpului ales și indică punctele de aplicare, dacă sunt relevante.",
+      "Alege axele și proiectează fiecare forță cu semn; componentele vectorilor nu sunt forțe suplimentare.",
+      "Calculează ΣFₓ și ΣFᵧ și scrie ΣFₓ=maₓ, ΣFᵧ=maᵧ.",
+      "Stabilește modulul și sensul accelerației; dacă mișcarea este pe Ox, aᵧ=0."
+    ],
+    "formula": "ΣF = ma (relație vectorială); ΣFₓ=maₓ; ΣFᵧ=maᵧ; |a|=√(aₓ²+aᵧ²)",
+    "warning": "Nu însuma modulele unor forțe orientate în sensuri opuse; forța rezultantă este suma vectorială.",
+    "examples": [
+      {
+        "q": "Un corp de 4 kg este supus pe Ox la F₁=18 N spre dreapta și F₂=6 N spre stânga. Determină accelerația.",
+        "steps": [
+          "Alegem Ox spre dreapta: F₁ₓ=+18 N; F₂ₓ=−6 N.",
+          "ΣFₓ=18−6=12 N.",
+          "Din ΣFₓ=maₓ rezultă aₓ=12/4=3 m/s².",
+          "Sensul este spre dreapta."
+        ],
+        "answer": "a=3 m/s², spre dreapta."
+      },
+      {
+        "q": "Pe un corp de 2 kg acționează două forțe perpendiculare, de 6 N spre est și 8 N spre nord. Determină accelerația.",
+        "steps": [
+          "Alegem Ox spre est și Oy spre nord. Fₓ=6 N, Fᵧ=8 N.",
+          "aₓ=6/2=3 m/s²; aᵧ=8/2=4 m/s².",
+          "Modulul accelerației este √(3²+4²)=5 m/s².",
+          "Sensul este orientat în primul cadran; tanθ=4/3."
+        ],
+        "answer": "a=(3;4) m/s², |a|=5 m/s²."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Un corp de 5 kg este tras cu 30 N spre dreapta, opus de o forță de 10 N. Află accelerația.",
+        "hint": "Proiectează forțele cu semne.",
+        "steps": [
+          "ΣFₓ=30−10=20 N.",
+          "a=20/5=4 m/s² spre dreapta."
+        ],
+        "answer": "4 m/s²."
+      },
+      {
+        "q": "Asupra unui corp de 2 kg acționează Fₓ=−6 N și Fᵧ=+8 N. Află modulul accelerației.",
+        "hint": "Întâi calculează modulul rezultantei.",
+        "steps": [
+          "|Frez|=√(36+64)=10 N.",
+          "a=10/2=5 m/s²."
+        ],
+        "answer": "5 m/s²."
+      },
+      {
+        "q": "Un corp de 3 kg se mișcă cu accelerația aₓ=−2 m/s². Care este rezultanta pe Ox?",
+        "hint": "Aplică ΣFₓ=maₓ.",
+        "steps": [
+          "ΣFₓ=3·(−2)=−6 N."
+        ],
+        "answer": "−6 N."
+      },
+      {
+        "q": "Două forțe de 12 N și 5 N sunt perpendiculare și acționează asupra unui corp de 13 kg. Află |a|.",
+        "hint": "Folosește triunghiul 5–12–13.",
+        "steps": [
+          "|Frez|=√(12²+5²)=13 N.",
+          "a=13/13=1 m/s²."
+        ],
+        "answer": "1 m/s²."
+      }
+    ],
+    "diagram": "newton32"
+  },
+  {
+    "id": "frecare-statica",
+    "title": "Frecarea statică: pragul de alunecare",
+    "level": "Mediu",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Stabilește dacă există repaus relativ la suprafață sau alunecare.",
+      "Pentru contact static: |Ff,s|≤μsN; frecarea își adaptează modulul la echilibru, până la limită.",
+      "Determină N din echilibrul perpendicular pe plan; compară forța care tinde să producă alunecarea cu μsN.",
+      "Dacă pragul este depășit, aplică modelul de alunecare Ff,k=μkN, cu μk indicat."
+    ],
+    "formula": "0≤|Ff,s|≤μsN; Ff,s,max=μsN; la alunecare |Ff,k|=μkN",
+    "warning": "Ff,s=μsN doar la limita alunecării, nu în orice problemă cu repaus.",
+    "examples": [
+      {
+        "q": "Pe o masă orizontală stă un corp de 5 kg (g=10 m/s², μs=0,4). Îl împingem orizontal cu 12 N. Se mișcă?",
+        "steps": [
+          "Reacțiunea este N=mg=50 N.",
+          "Frecarea statică maximă: Ff,s,max=μsN=0,4·50=20 N.",
+          "Fiindcă 12 N<20 N, corpul rămâne în repaus.",
+          "Frecarea statică efectivă este 12 N, opusă împingerii."
+        ],
+        "answer": "Nu; Ff,s=12 N; a=0."
+      },
+      {
+        "q": "Un corp de 2 kg stă pe un plan la 30° (g=10 m/s², μs=0,6). Va aluneca fără altă forță?",
+        "steps": [
+          "Componenta greutății de-a lungul planului: G∥=mg sin30°=10 N.",
+          "Normala: N=mg cos30°≈17,32 N.",
+          "Frecarea statică maximă este μsN≈10,39 N.",
+          "Deoarece 10 N≤10,39 N, corpul poate rămâne în repaus; frecarea efectivă este 10 N în sus pe pantă."
+        ],
+        "answer": "Nu alunecă; Ff,s=10 N în sus pe plan."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Un corp de 4 kg se află pe plan orizontal, μs=0,3, g=10 m/s². Ce forță orizontală maximă poate fi compensată de frecare?",
+        "hint": "Pragul este μsN.",
+        "steps": [
+          "N=40 N.",
+          "Fmax=0,3·40=12 N."
+        ],
+        "answer": "12 N."
+      },
+      {
+        "q": "Pe un corp în repaus, cu Ff,s,max=15 N, acționează o forță tangențială de 7 N. Ce modul are frecarea statică?",
+        "hint": "Frecarea statică se adaptează.",
+        "steps": [
+          "7 N este sub pragul 15 N.",
+          "La echilibru |Ff,s|=7 N."
+        ],
+        "answer": "7 N."
+      },
+      {
+        "q": "Un plan are μs=0,5. Care este cel mai mare unghi α al planului pentru menținerea repausului, fără alte forțe?",
+        "hint": "La prag: mg sinα=μs mg cosα.",
+        "steps": [
+          "tanα=μs=0,5.",
+          "α=arctan(0,5)≈26,6°."
+        ],
+        "answer": "α≈26,6°."
+      },
+      {
+        "q": "Un corp de 3 kg stă pe orizontală cu μs=0,2, g=10 m/s². Poate sta în repaus sub o forță orizontală de 8 N?",
+        "hint": "Compară 8 N cu μs mg.",
+        "steps": [
+          "Fmax=0,2·3·10=6 N.",
+          "8 N>6 N, deci echilibrul static nu este posibil."
+        ],
+        "answer": "Nu."
+      }
+    ],
+    "diagram": "static32"
+  },
+  {
+    "id": "forta-oblica",
+    "title": "Forță oblică: descompunere și normala",
+    "level": "Mediu",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Alege Ox orizontal spre deplasare și Oy vertical în sus.",
+      "Pentru o forță F aplicată sub α deasupra orizontalei: Fₓ=F cosα, Fᵧ=F sinα.",
+      "Scrie ΣFᵧ=0 pentru un corp fără accelerație verticală: N+F sinα−mg=0.",
+      "Pentru alunecare, Ff,k=μkN și ma=F cosα−Ff,k."
+    ],
+    "formula": "N=mg−F sinα; a=[F cosα−μk(mg−F sinα)]/m",
+    "warning": "Nu lua N=mg când forța aplicată are componentă verticală; verifică N≥0 ca să existe contact.",
+    "examples": [
+      {
+        "q": "Un corp de 4 kg este tras cu F=20 N la 30° deasupra orizontalei. μk=0,25, g=10; cos30°≈0,866. Află a.",
+        "steps": [
+          "Descompunem: Fₓ=20·0,866=17,32 N, Fᵧ=20·0,5=10 N.",
+          "Pe verticală: N=mg−Fᵧ=40−10=30 N.",
+          "Frecarea cinetică: Ff=0,25·30=7,5 N.",
+          "Pe orizontală: ma=17,32−7,5=9,82 N; a=9,82/4≈2,455 m/s²."
+        ],
+        "answer": "a≈2,46 m/s²; N=30 N."
+      },
+      {
+        "q": "Același corp de 4 kg este împins cu F=20 N la 30° sub orizontală, cu μk=0,25. Află a (g=10).",
+        "steps": [
+          "Componenta verticală a împingerii este orientată în jos: |Fᵧ|=20·sin30°=10 N.",
+          "Normala: N=mg+|Fᵧ|=40+10=50 N.",
+          "Ff=0,25·50=12,5 N; Fₓ=20·0,866=17,32 N.",
+          "a=(17,32−12,5)/4≈1,205 m/s²."
+        ],
+        "answer": "a≈1,21 m/s²; N=50 N."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Un corp de 6 kg este tras cu F=30 N la 30° deasupra orizontalei. g=10. Află N.",
+        "hint": "N=mg−F sin30°.",
+        "steps": [
+          "N=60−15=45 N."
+        ],
+        "answer": "45 N."
+      },
+      {
+        "q": "Același corp de 6 kg este împins cu F=30 N la 30° sub orizontală. Află N.",
+        "hint": "Componenta verticală crește normala.",
+        "steps": [
+          "N=60+15=75 N."
+        ],
+        "answer": "75 N."
+      },
+      {
+        "q": "Un corp de 2 kg este tras cu F=10 N orizontal pe un plan cu μk=0,2; g=10. Află a.",
+        "hint": "Orizontal: N=mg, ma=F−μN.",
+        "steps": [
+          "N=20 N, Ff=4 N.",
+          "a=(10−4)/2=3 m/s²."
+        ],
+        "answer": "3 m/s²."
+      },
+      {
+        "q": "Un corp de 5 kg este tras cu 30 N la 30° deasupra orizontalei. Cât este Fₓ? (cos30°≈0,866)",
+        "hint": "Fₓ=F cosα.",
+        "steps": [
+          "Fₓ=30·0,866=25,98 N."
+        ],
+        "answer": "≈25,98 N."
+      }
+    ],
+    "diagram": "oblica32"
+  },
+  {
+    "id": "plan-urcare",
+    "title": "Urcarea pe plan înclinat cu frecare",
+    "level": "Mediu",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Fixează Ox în sus pe plan, orientat ca viteza inițială; Oy perpendicular spre exterior.",
+      "Greutatea paralelă cu planul și frecarea cinetică sunt ambele orientate în jos pe pantă.",
+      "Fără altă forță, ΣFₓ=−mg sinα−μkmg cosα=maₓ; accelerația este negativă pe Ox.",
+      "Folosește ecuațiile de cinematică pentru timpul și distanța până la oprire; după oprire, sensul frecării trebuie reevaluat."
+    ],
+    "formula": "aₓ=−g(sinα+μk cosα); t_opr=v₀/|aₓ|; d_opr=v₀²/(2|aₓ|)",
+    "warning": "Nu orienta frecarea în sus pe plan când corpul urcă; frecarea se opune alunecării.",
+    "examples": [
+      {
+        "q": "Un corp pornește în sus pe planul de 30° cu v₀=10 m/s, μk=0,2, g=10; cos30°≈0,866. Află timpul până la oprire.",
+        "steps": [
+          "Alegem Ox în sus pe plan. Greutatea paralelă și frecarea sunt în jos.",
+          "aₓ=−10(0,5+0,2·0,866)=−6,732 m/s².",
+          "Din v=v₀+aₓt=0, t=10/6,732≈1,485 s."
+        ],
+        "answer": "t_opr≈1,49 s."
+      },
+      {
+        "q": "Un corp este lansat în sus pe un plan la 30°, fără frecare, cu v₀=10 m/s; g=10. Află drumul parcurs până la oprire.",
+        "steps": [
+          "aₓ=−g sin30°=−5 m/s².",
+          "Din 0=v₀²+2aₓd: 0=100−10d.",
+          "d=10 m."
+        ],
+        "answer": "10 m."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Un corp urcă fără frecare un plan de 30° cu v₀=8 m/s (g=10). Află timpul de oprire.",
+        "hint": "Decelerația este g sin30°.",
+        "steps": [
+          "|a|=5 m/s².",
+          "t=8/5=1,6 s."
+        ],
+        "answer": "1,6 s."
+      },
+      {
+        "q": "Un corp urcă fără frecare un plan de 30° cu v₀=10 m/s; g=10. Află distanța de oprire.",
+        "hint": "d=v₀²/(2g sinα).",
+        "steps": [
+          "d=100/(2·10·0,5)=10 m."
+        ],
+        "answer": "10 m."
+      },
+      {
+        "q": "Un corp urcă pe un plan la 30°, cu μk=0,2 și g=10. Află modulul accelerației. (cos30°≈0,866)",
+        "hint": "Atât greutatea paralelă, cât și frecarea încetinesc urcarea.",
+        "steps": [
+          "|a|=10(0,5+0,2·0,866)=6,732 m/s²."
+        ],
+        "answer": "≈6,73 m/s²."
+      },
+      {
+        "q": "Un corp de 2 kg urcă un plan la 30°, μk=0,1, g=10, cos30°≈0,866. Află modulul forței de frecare.",
+        "hint": "N=mg cosα.",
+        "steps": [
+          "N≈2·10·0,866=17,32 N.",
+          "Ff≈0,1·17,32=1,732 N."
+        ],
+        "answer": "≈1,73 N."
+      }
+    ],
+    "diagram": "urcare32"
+  },
+  {
+    "id": "ascensor-dinamic",
+    "title": "Ascensorul și greutatea aparentă",
+    "level": "Mediu",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Identifică accelerația cabinei, nu doar sensul vitezei.",
+      "Asupra persoanei acționează greutatea G=mg în jos și reacțiunea N a podelei în sus.",
+      "Alege Oy în sus. Ecuația este N−mg=maᵧ.",
+      "Cântarul indică modulul reacțiunii N (în newtoni) sau masa echivalentă N/g."
+    ],
+    "formula": "N=m(g+aᵧ); la accelerație în jos de modul a: N=m(g−a)",
+    "warning": "Când ascensorul urcă dar frânează, accelerația poate fi în jos, iar indicația cântarului scade.",
+    "examples": [
+      {
+        "q": "O persoană de 60 kg se află într-un ascensor care accelerează în sus cu 2 m/s². g=10. Află indicația unui cântar calibrat în newtoni.",
+        "steps": [
+          "Ox vertical în sus: N−mg=ma.",
+          "N=m(g+a)=60(10+2)=720 N."
+        ],
+        "answer": "720 N."
+      },
+      {
+        "q": "Aceeași persoană de 60 kg se află într-un ascensor care urcă, dar încetinește cu 3 m/s². g=10. Află N.",
+        "steps": [
+          "Urcarea încetinită înseamnă accelerație în jos: aᵧ=−3 m/s².",
+          "N=60(10−3)=420 N.",
+          "Cântarul indică 420 N, deși viteza cabinei este încă în sus."
+        ],
+        "answer": "420 N."
+      }
+    ],
+    "practice": [
+      {
+        "q": "O persoană de 50 kg accelerează în sus cu 2 m/s², g=10. Află N.",
+        "hint": "N=m(g+a).",
+        "steps": [
+          "N=50(10+2)=600 N."
+        ],
+        "answer": "600 N."
+      },
+      {
+        "q": "Un ascensor coboară uniform. Ce indică un cântar pentru o persoană de 70 kg, g=10?",
+        "hint": "Mișcarea uniformă are a=0.",
+        "steps": [
+          "N=mg=70·10=700 N."
+        ],
+        "answer": "700 N."
+      },
+      {
+        "q": "Un ascensor accelerează în jos cu 2 m/s². Ce indică cântarul pentru m=80 kg, g=10?",
+        "hint": "N=m(g−a).",
+        "steps": [
+          "N=80(10−2)=640 N."
+        ],
+        "answer": "640 N."
+      },
+      {
+        "q": "Un corp de 20 kg apasă pe cântar cu 240 N, g=10. Care este accelerația verticală a ascensorului?",
+        "hint": "Din N−mg=maᵧ.",
+        "steps": [
+          "aᵧ=(240−200)/20=+2 m/s²."
+        ],
+        "answer": "2 m/s² în sus."
+      }
+    ],
+    "diagram": "ascensor32"
+  },
+  {
+    "id": "resort-dinamica",
+    "title": "Resortul: legea lui Hooke și echilibrul",
+    "level": "Fundamental",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Definește deformarea x față de lungimea nedeformată (x pozitiv la alungire, în convenția aleasă).",
+      "Forța elastică este orientată spre poziția de echilibru și are proiecția F_el,x=−kx.",
+      "Pentru echilibru static, scrie ΣF=0 pe direcția relevantă.",
+      "Pentru două resorturi ideale: k_eq=k₁+k₂ în paralel, iar 1/k_eq=1/k₁+1/k₂ în serie."
+    ],
+    "formula": "F_el,x=−kx; |F_el|=k|x|; la echilibru vertical kΔl=mg",
+    "warning": "x este deformația față de lungimea nedeformată; nu confunda forța elastică cu energia elastică.",
+    "examples": [
+      {
+        "q": "Un resort se alungește cu 4 cm sub o forță de 12 N. Află constanta elastică.",
+        "steps": [
+          "În SI, Δl=0,04 m.",
+          "Din k=F/Δl rezultă k=12/0,04=300 N/m."
+        ],
+        "answer": "k=300 N/m."
+      },
+      {
+        "q": "Un corp de 0,5 kg stă suspendat în echilibru de un resort cu k=100 N/m. g=10. Află alungirea.",
+        "steps": [
+          "Pe verticală, la echilibru: kΔl=mg.",
+          "Δl=mg/k=(0,5·10)/100=0,05 m=5 cm."
+        ],
+        "answer": "Δl=5 cm."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Forța elastică are modulul 15 N la o alungire de 3 cm. Află k.",
+        "hint": "Transformă centimetrii în metri.",
+        "steps": [
+          "k=15/0,03=500 N/m."
+        ],
+        "answer": "500 N/m."
+      },
+      {
+        "q": "Un resort cu k=200 N/m se comprimă 2 cm. Află modulul forței elastice.",
+        "hint": "|F|=k|x|.",
+        "steps": [
+          "|F|=200·0,02=4 N."
+        ],
+        "answer": "4 N."
+      },
+      {
+        "q": "Un corp de 2 kg atârnă în repaus de un resort cu k=400 N/m. g=10. Află Δl.",
+        "hint": "kΔl=mg.",
+        "steps": [
+          "Δl=20/400=0,05 m=5 cm."
+        ],
+        "answer": "5 cm."
+      },
+      {
+        "q": "Două resorturi cu k₁=100 N/m și k₂=300 N/m sunt legate în paralel. Află k_eq.",
+        "hint": "În paralel, deformările sunt aceleași.",
+        "steps": [
+          "k_eq=k₁+k₂=400 N/m."
+        ],
+        "answer": "400 N/m."
+      }
+    ],
+    "diagram": "resort32"
+  },
+  {
+    "id": "atwood-extins",
+    "title": "Mașina Atwood: două mase suspendate",
+    "level": "Mediu",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Izolează fiecare masă într-o diagramă cu greutatea Gᵢ în jos și tensiunea T în sus.",
+      "Alege pentru masa mai grea axa în jos, iar pentru masa mai ușoară axa în sus: modulele accelerațiilor sunt egale.",
+      "Scrie m₂g−T=m₂a și T−m₁g=m₁a, pentru m₂>m₁.",
+      "Adună ecuațiile pentru a obține a, apoi înlocuiește pentru T. Valabil pentru fir și scripete ideale."
+    ],
+    "formula": "a=(m₂−m₁)g/(m₁+m₂); T=2m₁m₂g/(m₁+m₂) (m₂>m₁)",
+    "warning": "Tensiunea nu este egală cu mᵢg când corpurile accelerează; ipoteza de scripete ideal trebuie menționată.",
+    "examples": [
+      {
+        "q": "Două mase m₁=2 kg, m₂=3 kg sunt legate peste un scripete ideal, din repaus; g=10. Află a și T.",
+        "steps": [
+          "Pentru masa de 3 kg: 30−T=3a; pentru masa de 2 kg: T−20=2a.",
+          "Adunând: 10=5a ⇒ a=2 m/s².",
+          "Din T−20=2·2 ⇒ T=24 N."
+        ],
+        "answer": "a=2 m/s²; T=24 N."
+      },
+      {
+        "q": "Pentru două mase m₁=1 kg și m₂=4 kg (scripete ideal), determină a și T; g=10.",
+        "steps": [
+          "Ecuțiile sunt 40−T=4a și T−10=a.",
+          "Adunând: 30=5a ⇒ a=6 m/s².",
+          "T=10+1·6=16 N."
+        ],
+        "answer": "a=6 m/s²; T=16 N."
+      }
+    ],
+    "practice": [
+      {
+        "q": "m₁=3 kg, m₂=5 kg, g=10: află accelerația Atwood.",
+        "hint": "a=(m₂−m₁)g/(m₁+m₂).",
+        "steps": [
+          "a=2·10/8=2,5 m/s²."
+        ],
+        "answer": "2,5 m/s²."
+      },
+      {
+        "q": "m₁=2 kg, m₂=6 kg, g=10: află T în sistem ideal.",
+        "hint": "T=2m₁m₂g/(m₁+m₂).",
+        "steps": [
+          "T=2·2·6·10/8=30 N."
+        ],
+        "answer": "30 N."
+      },
+      {
+        "q": "m₁=m₂ într-o mașină Atwood ideală, eliberată din repaus. Află a.",
+        "hint": "Diferența greutăților este zero.",
+        "steps": [
+          "a=(m−m)g/(2m)=0."
+        ],
+        "answer": "0 m/s²."
+      },
+      {
+        "q": "La Atwood ideal, m₁=1 kg, m₂=3 kg; g=10. Determină a și T.",
+        "hint": "Aplică Newton celor două mase.",
+        "steps": [
+          "a=(3−1)·10/4=5 m/s².",
+          "T=m₁(g+a)=1(10+5)=15 N."
+        ],
+        "answer": "a=5 m/s²; T=15 N."
+      }
+    ],
+    "diagram": "atwood32"
+  },
+  {
+    "id": "corpuri-contact",
+    "title": "Două corpuri în contact pe plan orizontal",
+    "level": "Mediu",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Desenează sistemul complet pentru calculul accelerației; forțele interne de contact se compensează.",
+      "Pentru plan neted și forță F aplicată unuia dintre corpuri: a=F/(m₁+m₂).",
+      "Izolează apoi un singur corp pentru a găsi modulul forței de contact.",
+      "Sensurile forțelor de contact sunt opuse pe cele două corpuri, potrivit principiului acțiunii și reacțiunii."
+    ],
+    "formula": "a=F/(m₁+m₂); forță contact asupra corpului 2: F_c=m₂a (dacă F acționează asupra corpului 1)",
+    "warning": "Forța de contact depinde de corpul asupra căruia aplicăm F; nu o confunda cu forța exterioară totală.",
+    "examples": [
+      {
+        "q": "Pe plan neted, un corp de 2 kg împinge alt corp de 3 kg. O forță orizontală F=20 N acționează asupra celui de 2 kg. Află a și forța de contact.",
+        "steps": [
+          "Pentru sistem: a=F/(2+3)=20/5=4 m/s².",
+          "Pentru corpul de 3 kg, singura forță orizontală este contactul: F_c=3·4=12 N.",
+          "Corpul de 2 kg simte o forță de reacțiune de 12 N spre stânga."
+        ],
+        "answer": "a=4 m/s²; |F_c|=12 N."
+      },
+      {
+        "q": "Două corpuri de 1 kg și 4 kg se mișcă pe plan neted sub F=15 N aplicată corpului de 4 kg, care îl împinge pe cel de 1 kg. Află contactul.",
+        "steps": [
+          "Accelerația comună: a=15/(1+4)=3 m/s².",
+          "Pentru corpul de 1 kg, contactul este unica forță orizontală.",
+          "F_c=1·3=3 N."
+        ],
+        "answer": "a=3 m/s²; |F_c|=3 N."
+      }
+    ],
+    "practice": [
+      {
+        "q": "m₁=2 kg, m₂=4 kg, F=18 N pe primul corp, fără frecare. Află a.",
+        "hint": "Consideră sistemul celor două corpuri.",
+        "steps": [
+          "a=18/(2+4)=3 m/s²."
+        ],
+        "answer": "3 m/s²."
+      },
+      {
+        "q": "În problema precedentă, află contactul asupra corpului 2.",
+        "hint": "Singura forță orizontală pe m₂ este contactul.",
+        "steps": [
+          "F_c=m₂a=4·3=12 N."
+        ],
+        "answer": "12 N."
+      },
+      {
+        "q": "m₁=3 kg, m₂=2 kg, F=10 N pe corpul 1, fără frecare. Află contactul.",
+        "hint": "Calculează a, apoi F_c=m₂a.",
+        "steps": [
+          "a=10/5=2 m/s².",
+          "F_c=2·2=4 N."
+        ],
+        "answer": "4 N."
+      },
+      {
+        "q": "m₁=1 kg, m₂=2 kg, F=9 N pe corpul de 2 kg, care îl împinge pe cel de 1 kg. Află contactul.",
+        "hint": "Forța de contact accelerează masa de 1 kg.",
+        "steps": [
+          "a=9/3=3 m/s².",
+          "F_c=1·3=3 N."
+        ],
+        "answer": "3 N."
+      }
+    ],
+    "diagram": "contact32"
+  },
+  {
+    "id": "miscare-circulara",
+    "title": "Dinamică în mișcarea circulară uniformă",
+    "level": "Avansat",
+    "topic": "Dinamică",
+    "chapter": "mecanica",
+    "subchapter": "dinamica",
+    "guide": [
+      "Identifică raza R și viteza v a mișcării circulare (modul constant).",
+      "Accelerația centripetă este a_c=v²/R=ω²R, orientată spre centrul traiectoriei.",
+      "Proiectează forțele reale pe direcția radială spre centru: ΣF_rad=m v²/R.",
+      "Nu adăuga o nouă forță „centripetă”: acesta este numele rezultantei radiale, nu un agent distinct."
+    ],
+    "formula": "a_c=v²/R=ω²R; ΣF_rad=m v²/R",
+    "warning": "Forța centripetă nu este o forță suplimentară; poate fi furnizată de tensiune, frecare, gravitație etc.",
+    "examples": [
+      {
+        "q": "Un corp de 2 kg se mișcă pe un cerc orizontal de rază R=4 m cu v=6 m/s, ținut de un fir ideal. Află tensiunea dacă firul asigură singur forța radială.",
+        "steps": [
+          "Accelerația centripetă este a_c=v²/R=36/4=9 m/s².",
+          "Tensiunea radială este T=ma_c=2·9=18 N."
+        ],
+        "answer": "T=18 N."
+      },
+      {
+        "q": "Un autoturism de 1000 kg ia o curbă orizontală de rază 50 m cu v=10 m/s. Care este coeficientul minim de frecare statică pentru a nu derapa, cu g=10?",
+        "steps": [
+          "Frecarea statică trebuie să poată furniza m v²/R.",
+          "Limita maximă este Ff,s,max=μsN=μsmg.",
+          "La prag: μsmg=mv²/R ⇒ μs=v²/(gR)=100/500=0,2."
+        ],
+        "answer": "μs,min=0,2."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Un corp se mișcă pe cerc cu R=2 m și v=4 m/s. Află a_c.",
+        "hint": "a_c=v²/R.",
+        "steps": [
+          "a_c=16/2=8 m/s²."
+        ],
+        "answer": "8 m/s²."
+      },
+      {
+        "q": "m=0,5 kg, R=1 m, v=2 m/s. Află forța radială rezultantă.",
+        "hint": "F_rad=mv²/R.",
+        "steps": [
+          "F_rad=0,5·4/1=2 N."
+        ],
+        "answer": "2 N."
+      },
+      {
+        "q": "R=5 m, ω=2 rad/s. Află a_c.",
+        "hint": "a_c=ω²R.",
+        "steps": [
+          "a_c=4·5=20 m/s²."
+        ],
+        "answer": "20 m/s²."
+      },
+      {
+        "q": "O mașină ia un viraj plan cu R=40 m, v=8 m/s, g=10. Află μs,min.",
+        "hint": "μs,min=v²/(gR).",
+        "steps": [
+          "μs=64/(10·40)=0,16."
+        ],
+        "answer": "0,16."
+      }
+    ],
+    "diagram": "cerc32"
+  }
+];
+ const newProblems = [
+  {
+    "id": "D01",
+    "title": "Accelerația din rezultantă",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp de 4 kg este acționat orizontal de două forțe opuse, 18 N și 6 N. Care este modulul accelerației?",
+    "options": [
+      "2 m/s²",
+      "3 m/s²",
+      "4 m/s²",
+      "6 m/s²"
+    ],
+    "correct": 1,
+    "steps": [
+      "Frez=18−6=12 N.",
+      "a=12/4=3 m/s²."
+    ],
+    "mistake": "Nu aduna modulele forțelor opuse.",
+    "hint": "Frez=18−6=12 N.",
+    "method": "newton-vectorial",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D02",
+    "title": "Rezultanta vectorială",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Două forțe perpendiculare, de 6 N și 8 N, acționează asupra unui corp de 2 kg. Care este modulul accelerației?",
+    "options": [
+      "3 m/s²",
+      "4 m/s²",
+      "5 m/s²",
+      "7 m/s²"
+    ],
+    "correct": 2,
+    "steps": [
+      "|Frez|=√(6²+8²)=10 N.",
+      "a=10/2=5 m/s²."
+    ],
+    "mistake": "Forțele perpendiculare nu se adună scalar.",
+    "hint": "|Frez|=√(6²+8²)=10 N.",
+    "method": "newton-vectorial",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D03",
+    "title": "Frecarea statică efectivă",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp rămâne în repaus pe orizontală. Este împins cu 8 N, iar forța maximă de frecare statică este 20 N. Cât este frecarea efectivă?",
+    "options": [
+      "0 N",
+      "8 N",
+      "12 N",
+      "20 N"
+    ],
+    "correct": 1,
+    "steps": [
+      "Pentru repaus, forțele orizontale se compensează.",
+      "Ff,s=8 N < 20 N."
+    ],
+    "mistake": "Frecarea statică nu este automat maximă.",
+    "hint": "Pentru repaus, forțele orizontale se compensează.",
+    "method": "frecare-statica",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D04",
+    "title": "Pragul de alunecare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp de 5 kg stă pe orizontală, μs=0,4, g=10. Care este forța orizontală maximă compatibilă cu repausul?",
+    "options": [
+      "10 N",
+      "15 N",
+      "20 N",
+      "50 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "N=mg=50 N.",
+      "Ff,s,max=μsN=0,4·50=20 N."
+    ],
+    "mistake": "Nu confunda frecarea maximă cu cea efectivă.",
+    "hint": "N=mg=50 N.",
+    "method": "frecare-statica",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D05",
+    "title": "Forță aplicată în sus față de orizontală",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp de 4 kg este tras cu 20 N la 30° deasupra orizontalei. Cu g=10 și fără accelerație verticală, cât este N?",
+    "options": [
+      "20 N",
+      "25 N",
+      "30 N",
+      "50 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "Fᵧ=20 sin30°=10 N în sus.",
+      "N=mg−Fᵧ=40−10=30 N."
+    ],
+    "mistake": "Tracțiunea oblică reduce reacțiunea normală.",
+    "hint": "Fᵧ=20 sin30°=10 N în sus.",
+    "method": "forta-oblica",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D06",
+    "title": "Forță aplicată sub orizontală",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp de 4 kg este împins cu 20 N la 30° sub orizontală. Cu g=10, cât este N?",
+    "options": [
+      "20 N",
+      "30 N",
+      "40 N",
+      "50 N"
+    ],
+    "correct": 3,
+    "steps": [
+      "Componenta verticală în jos este 10 N.",
+      "N=mg+10=50 N."
+    ],
+    "mistake": "Împingerea oblică în jos crește normala.",
+    "hint": "Componenta verticală în jos este 10 N.",
+    "method": "forta-oblica",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D07",
+    "title": "Urcare pe plan fără frecare",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp urcă pe un plan de 30° fără frecare cu v₀=10 m/s. Dacă g=10 m/s², ce distanță parcurge până la oprire?",
+    "options": [
+      "5 m",
+      "10 m",
+      "15 m",
+      "20 m"
+    ],
+    "correct": 1,
+    "steps": [
+      "aₓ=−g sin30°=−5 m/s².",
+      "0=10²+2·(−5)·d ⇒ d=10 m."
+    ],
+    "mistake": "Frecarea este zero, dar gravitația încă frânează urcarea.",
+    "hint": "aₓ=−g sin30°=−5 m/s².",
+    "method": "plan-urcare",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D08",
+    "title": "Sensul frecării la urcare",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp alunecă în sus pe un plan înclinat rugos. În ce sens acționează forța de frecare?",
+    "options": [
+      "În sus pe plan",
+      "În jos pe plan",
+      "Perpendicular pe plan",
+      "Vertical în jos"
+    ],
+    "correct": 1,
+    "steps": [
+      "Frecarea cinetică se opune alunecării relative.",
+      "Deoarece corpul urcă, Ff este în jos pe plan."
+    ],
+    "mistake": "Nu confunda direcția frecării cu direcția accelerației.",
+    "hint": "Frecarea cinetică se opune alunecării relative.",
+    "method": "plan-urcare",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D09",
+    "title": "Indicația cântarului în ascensor",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "O persoană de 60 kg se află într-un ascensor care accelerează în sus cu 2 m/s², g=10. Cât este N?",
+    "options": [
+      "480 N",
+      "600 N",
+      "720 N",
+      "840 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "N−mg=ma.",
+      "N=60(10+2)=720 N."
+    ],
+    "mistake": "Greutatea mg rămâne 600 N; cântarul indică N.",
+    "hint": "N−mg=ma.",
+    "method": "ascensor-dinamic",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D10",
+    "title": "Constanta resortului",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un resort este alungit cu 4 cm de o forță de 12 N. Ce constantă elastică are?",
+    "options": [
+      "48 N/m",
+      "75 N/m",
+      "300 N/m",
+      "480 N/m"
+    ],
+    "correct": 2,
+    "steps": [
+      "Δl=0,04 m.",
+      "k=12/0,04=300 N/m."
+    ],
+    "mistake": "Transformă centimetrul în metru.",
+    "hint": "Δl=0,04 m.",
+    "method": "resort-dinamica",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D11",
+    "title": "Mașina Atwood – accelerație",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Masele de 2 kg și 3 kg sunt suspendate de un fir pe un scripete ideal. g=10. Cât este a?",
+    "options": [
+      "1 m/s²",
+      "2 m/s²",
+      "3 m/s²",
+      "5 m/s²"
+    ],
+    "correct": 1,
+    "steps": [
+      "a=(3−2)·10/(3+2)=2 m/s²."
+    ],
+    "mistake": "Nu folosi suma maselor la numărător.",
+    "hint": "a=(3−2)·10/(3+2)=2 m/s².",
+    "method": "atwood-extins",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D12",
+    "title": "Contactul dintre două corpuri",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Pe plan neted, corpurile de 2 kg și 3 kg sunt în contact. O forță de 20 N împinge corpul de 2 kg spre cel de 3 kg. Forța de contact asupra masei de 3 kg este:",
+    "options": [
+      "8 N",
+      "10 N",
+      "12 N",
+      "20 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "a=20/(2+3)=4 m/s².",
+      "Contactul accelerează masa de 3 kg: F_c=3·4=12 N."
+    ],
+    "mistake": "Nu folosi masa totală pentru calcularea contactului.",
+    "hint": "a=20/(2+3)=4 m/s².",
+    "method": "corpuri-contact",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D13",
+    "title": "Accelerația centripetă",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp se mișcă circular cu v=6 m/s pe un cerc de rază R=4 m. Cât este a_c?",
+    "options": [
+      "1,5 m/s²",
+      "6 m/s²",
+      "9 m/s²",
+      "24 m/s²"
+    ],
+    "correct": 2,
+    "steps": [
+      "a_c=v²/R=36/4=9 m/s²."
+    ],
+    "mistake": "a_c are direcție spre centru, chiar dacă modulul vitezei este constant.",
+    "hint": "a_c=v²/R=36/4=9 m/s².",
+    "method": "miscare-circulara",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D14",
+    "title": "Coeficientul minim de frecare într-o curbă",
+    "topic": "Mecanică",
+    "level": "Avansat",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Pentru un viraj orizontal cu R=50 m, v=10 m/s și g=10, care este μs,min?",
+    "options": [
+      "0,10",
+      "0,20",
+      "0,50",
+      "1,00"
+    ],
+    "correct": 1,
+    "steps": [
+      "μs mg≥mv²/R.",
+      "μs,min=v²/(gR)=100/500=0,20."
+    ],
+    "mistake": "Frecarea statică poate furniza forța radială.",
+    "hint": "μs mg≥mv²/R.",
+    "method": "miscare-circulara",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D15",
+    "title": "Tensiune în Atwood",
+    "topic": "Mecanică",
+    "level": "Mediu",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Masele 1 kg și 4 kg sunt legate de un scripete ideal, g=10. Tensiunea firului este:",
+    "options": [
+      "10 N",
+      "12 N",
+      "16 N",
+      "20 N"
+    ],
+    "correct": 2,
+    "steps": [
+      "a=(4−1)·10/(4+1)=6 m/s².",
+      "T=1·(10+6)=16 N."
+    ],
+    "mistake": "Tensiunea nu este egală cu greutatea când accelerația este nenulă.",
+    "hint": "a=(4−1)·10/(4+1)=6 m/s².",
+    "method": "atwood-extins",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  },
+  {
+    "id": "D16",
+    "title": "Alungirea verticală",
+    "topic": "Mecanică",
+    "level": "Fundamental",
+    "goals": [
+      "bac",
+      "poli",
+      "atm"
+    ],
+    "question": "Un corp de 0,5 kg este suspendat în repaus de un resort k=100 N/m; g=10. Alungirea este:",
+    "options": [
+      "1 cm",
+      "2 cm",
+      "5 cm",
+      "10 cm"
+    ],
+    "correct": 2,
+    "steps": [
+      "kΔl=mg=5 N.",
+      "Δl=5/100=0,05 m=5 cm."
+    ],
+    "mistake": "Forța elastică este în sus, greutatea în jos.",
+    "hint": "kΔl=mg=5 N.",
+    "method": "resort-dinamica",
+    "chapter": "mecanica",
+    "subchapter": "dinamica"
+  }
+];
+ d.mechanicsMethods.push(...newMethods);
+ d.problems.push(...newProblems);
+ const dyn=d.chapters.find(c=>c.id==='mecanica').subchapters.find(s=>s.id==='dinamica');
+ dyn.methods=[...dyn.methods,...newMethods.map(x=>x.id)];
+ dyn.points.push('Frecarea statică se adaptează până la pragul μsN; la alunecare folosim μkN.');
+ dyn.points.push('Reacțiunea N se determină din proiecția perpendiculară pe suprafață, nu se presupune automat mg.');
+ dyn.memorator.push('Pentru forța oblică: Fx=F cosα, Fy=F sinα; precizează convenția semnelor.');
+ dyn.memorator.push('În ascensor, N=mg+maᵧ pentru Oy în sus; semnul accelerației contează.');
+ dyn.memorator.push('Frecarea statică: |Ff,s|≤μsN; la alunecare |Ff,k|=μkN.');
+ dyn.memorator.push('Mișcare circulară uniformă: ΣF_rad=m v²/R; nu adăuga forță centripetă separată.');
+ d.dynamicsTestIds=newProblems.slice(0,12).map(x=>x.id);
+})();
+
+/* Exerciții individuale aferente metodelor de Dinamică din versiunea 3.0. */
+(()=>{const d=window.FIZICA_DATE;const supplemental={
+  "orizontal": [
+    {
+      "q": "Un corp de 3 kg alunecă pe orizontală. O forță de 18 N îl trage înainte; μk=0,2 și g=10. Află accelerația.",
+      "hint": "N=mg; Ff=μkN.",
+      "steps": [
+        "N=3·10=30 N; Ff=0,2·30=6 N.",
+        "a=(18−6)/3=4 m/s²."
+      ],
+      "answer": "4 m/s²."
+    },
+    {
+      "q": "Un corp de 5 kg alunecă pe orizontală cu μk=0,1. Ce forță orizontală asigură mișcare uniformă, g=10?",
+      "hint": "La mișcare uniformă, ΣFₓ=0.",
+      "steps": [
+        "N=50 N, Ff=0,1·50=5 N.",
+        "F=Ff=5 N."
+      ],
+      "answer": "5 N."
+    },
+    {
+      "q": "Un corp de 2 kg se deplasează pe orizontală cu F=14 N, a=4 m/s², g=10. Află coeficientul de frecare la alunecare.",
+      "hint": "Din F−μkmg=ma.",
+      "steps": [
+        "μk=(F−ma)/(mg)=(14−8)/20.",
+        "μk=0,3."
+      ],
+      "answer": "0,3."
+    },
+    {
+      "q": "Un corp de 4 kg alunecă pe orizontală sub o forță de 12 N. Accelerația este 1 m/s²; g=10. Ce modul are frecarea?",
+      "hint": "Newton: F−Ff=ma.",
+      "steps": [
+        "Ff=F−ma=12−4·1=8 N."
+      ],
+      "answer": "8 N."
+    }
+  ],
+  "inclinat": [
+    {
+      "q": "Un corp coboară fără frecare pe un plan la 30° (g=10). Află a.",
+      "hint": "Componenta paralelă: mg sinα.",
+      "steps": [
+        "a=g sin30°=10·0,5=5 m/s²."
+      ],
+      "answer": "5 m/s²."
+    },
+    {
+      "q": "Pentru un corp de 4 kg pe plan la 60°, g=10, cât este N dacă nu există alte forțe normale?",
+      "hint": "N=mg cosα.",
+      "steps": [
+        "N=4·10·cos60°=40·0,5=20 N."
+      ],
+      "answer": "20 N."
+    },
+    {
+      "q": "Un corp alunecă în jos pe un plan la 30° cu μk=0,2; g=10, cos30°≈0,866. Află a.",
+      "hint": "Axa Ox în jos: a=g(sinα−μk cosα).",
+      "steps": [
+        "a=10(0,5−0,2·0,866)=3,268 m/s²."
+      ],
+      "answer": "≈3,27 m/s² în jos pe plan."
+    },
+    {
+      "q": "Un corp de 2 kg alunecă în jos pe un plan de 30°, cu μk=0,1; g=10, cos30°≈0,866. Cât este forța de frecare?",
+      "hint": "Ff=μkmg cosα.",
+      "steps": [
+        "Ff=0,1·2·10·0,866≈1,732 N."
+      ],
+      "answer": "≈1,73 N, în sus pe plan."
+    }
+  ],
+  "legate": [
+    {
+      "q": "Două corpuri de 2 kg și 4 kg sunt legate pe plan orizontal neted; o forță de 18 N trage corpul de 4 kg. Află a.",
+      "hint": "Consideră sistemul total.",
+      "steps": [
+        "a=18/(2+4)=3 m/s²."
+      ],
+      "answer": "3 m/s²."
+    },
+    {
+      "q": "În problema precedentă, află T în fir.",
+      "hint": "T este singura forță orizontală asupra masei de 2 kg.",
+      "steps": [
+        "T=2·3=6 N."
+      ],
+      "answer": "6 N."
+    },
+    {
+      "q": "În Atwood ideal m₁=2 kg, m₂=3 kg, g=10. Află accelerația.",
+      "hint": "a=(m₂−m₁)g/(m₁+m₂).",
+      "steps": [
+        "a=(3−2)·10/5=2 m/s²."
+      ],
+      "answer": "2 m/s²."
+    },
+    {
+      "q": "În Atwood ideal m₁=2 kg, m₂=3 kg, g=10. Află tensiunea.",
+      "hint": "Pentru masa mai ușoară, T−m₁g=m₁a.",
+      "steps": [
+        "a=2 m/s².",
+        "T=2(10+2)=24 N."
+      ],
+      "answer": "24 N."
+    }
+  ]
+};d.mechanicsMethods.forEach(m=>{if(supplemental[m.id])m.practice=supplemental[m.id]});})();
