@@ -1,6 +1,6 @@
-/* DATELE SITE-ULUI — ediția 3.0.0. Conținutul este separat de interfață, pentru extindere. */
+/* DATELE SITE-ULUI — ediția 3.1.0. Conținutul este separat de interfață, pentru extindere. */
 window.FIZICA_DATE = {
- version:'2.2.0',
+ version:'3.1.0',
  lessons:[
   {id:'ix-miscare',grade:'IX',title:'Mișcarea rectilinie',subtitle:'Poziție, viteză și accelerație',summary:'Descriem mișcarea unui corp printr-un sistem de referință, coordonate, timp, viteză și accelerație.',points:['Viteza medie este raportul dintre distanța totală parcursă și durata totală, pentru rapiditatea medie.','În MRU, viteza este constantă; în MRUV, accelerația este constantă.','Graficul x(t) este o dreaptă pentru MRU și o parabolă pentru MRUV.'],formula:'v = v₀ + at;  x = x₀ + v₀t + at²/2',example:'Un corp pornește cu v₀ = 2 m/s și accelerația a = 1 m/s². După 4 s: v = 6 m/s, iar deplasarea este 2·4 + 4²/2 = 16 m.',mistake:'Nu confunda distanța parcursă cu deplasarea atunci când mișcarea își schimbă sensul.'},
   {id:'ix-forte',grade:'IX',title:'Principiile dinamicii',subtitle:'Forțe și legea a II-a Newton',summary:'Forța rezultantă determină accelerația, nu viteza în sine.',points:['Construim diagrama tuturor forțelor asupra unui singur corp.','Alegem axele în raport cu direcția mișcării sau cu planul înclinat.','Scriem proiecțiile ecuației vectoriale ΣF = ma pe axe.'],formula:'ΣFₓ = maₓ; ΣFᵧ = maᵧ; Ff = μN',example:'Pe un plan orizontal, un corp de 2 kg este tras cu 10 N, iar forța de frecare este 4 N. Rezultanta este 6 N, deci a = 3 m/s².',mistake:'Reacțiunea normală N nu este în orice situație egală cu mg.'},
@@ -2276,3 +2276,1099 @@ window.FIZICA_DATE.problems.forEach(problem => {
  if(problem.chapter==='electricitate'||problem.chapter==='termodinamica'||problem.chapter==='optica') {problem.goals=[...new Set([...problem.goals,'umf'])];}
  if(problem.chapter==='mecanica'||problem.chapter==='electricitate'||problem.chapter==='termodinamica') {problem.goals=[...new Set([...problem.goals,'pompieri'])];}
 });
+
+/* V3.1: extinderea Cinematicii. Toate exemplele și exercițiile sunt originale. */
+(()=>{
+ const d=window.FIZICA_DATE;
+ d.version='3.1.0';
+ const c=d.chapters.find(c=>c.id==='mecanica').subchapters.find(s=>s.id==='cinematica');
+ const newMethods = [
+ {
+  "id": "vectori",
+  "title": "Vectorul deplasare și viteza medie vectorială",
+  "topic": "Cinematică",
+  "level": "Fundamental",
+  "guide": [
+   "Stabilește coordonatele inițiale A(x₁, y₁) și finale B(x₂, y₂) și sensurile axelor.",
+   "Determină deplasarea vectorială: Δr = (x₂ − x₁, y₂ − y₁).",
+   "Calculează modulul |Δr| prin teorema lui Pitagora și, dacă se cere, viteza medie vectorială Δr/Δt.",
+   "Nu confunda distanța efectiv parcursă cu modulul deplasării."
+  ],
+  "formula": "Δr = (Δx, Δy); |Δr| = √(Δx² + Δy²); v̄ = Δr/Δt",
+  "warning": "Distanța totală este egală cu |Δr| numai când traiectoria este rectilinie, fără schimbarea sensului.",
+  "examples": [
+   {
+    "q": "Mobilul trece din A(2 m, −1 m) în B(8 m, 7 m) în 5 s. Află deplasarea și modulul vitezei medii.",
+    "steps": [
+     "Δx = 8 − 2 = 6 m; Δy = 7 − (−1) = 8 m.",
+     "|Δr| = √(6² + 8²) = 10 m.",
+     "v̄ = (6/5, 8/5) = (1,2; 1,6) m/s; |v̄| = 10/5 = 2 m/s."
+    ],
+    "answer": "Δr = (6; 8) m; |v̄| = 2 m/s."
+   },
+   {
+    "q": "Un punct se deplasează din A(−4 m, 3 m) în B(1 m, −9 m) în 2 s. Calculează deplasarea vectorială și modulul vitezei medii.",
+    "steps": [
+     "Δr = (1 − (−4), −9 − 3) = (5, −12) m.",
+     "|Δr| = √(5² + 12²) = 13 m.",
+     "|v̄| = 13/2 = 6,5 m/s."
+    ],
+    "answer": "Δr = (5; −12) m; |v̄| = 6,5 m/s."
+   }
+  ],
+  "practice": [
+   {
+    "q": "Din A(1, 2) în B(4, 6), în metri: află Δr și |Δr|.",
+    "hint": "Scade coordonatele și folosește triunghiul 3–4–5.",
+    "steps": [
+     "Δx=3 m; Δy=4 m.",
+     "|Δr|=√(9+16)=5 m."
+    ],
+    "answer": "Δr=(3;4) m; |Δr|=5 m."
+   },
+   {
+    "q": "Din O(0,0) în B(−6,8) m, în 5 s: calculează viteza medie vectorială și modulul ei.",
+    "hint": "Împarte fiecare coordonată a deplasării la 5 s.",
+    "steps": [
+     "v̄ = (−6/5; 8/5) m/s.",
+     "|v̄|=√(1,44+2,56)=2 m/s."
+    ],
+    "answer": "v̄=(−1,2;1,6) m/s; |v̄|=2 m/s."
+   },
+   {
+    "q": "Din A(3,−2) în B(−1,1) m: găsește modulul deplasării.",
+    "hint": "Δx și Δy pot avea semne diferite.",
+    "steps": [
+     "Δx=−4 m, Δy=3 m.",
+     "|Δr|=√(16+9)=5 m."
+    ],
+    "answer": "5 m."
+   },
+   {
+    "q": "Un copil merge 120 m spre est și apoi 50 m spre vest. Calculează distanța și deplasarea.",
+    "hint": "Distanța se adună; deplasarea are semn.",
+    "steps": [
+     "Distanța este 120+50=170 m.",
+     "Deplasarea: 120−50=70 m spre est."
+    ],
+    "answer": "Distanță 170 m; deplasare 70 m spre est."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "vectori"
+ },
+ {
+  "id": "intalnire",
+  "title": "Întâlnirea și urmărirea a două mobile (MRU)",
+  "topic": "Cinematică",
+  "level": "Mediu",
+  "guide": [
+   "Alege aceeași axă Ox, aceeași origine a timpului și scrie pozițiile inițiale.",
+   "Pentru fiecare mobil cu v constantă scrie x₁(t)=x₀₁+v₁t și x₂(t)=x₀₂+v₂t.",
+   "Impunem întâlnirea x₁(t)=x₂(t); verificăm că t≥0 și că mobilele se află în mișcare în intervalul găsit.",
+   "Calculează poziția întâlnirii cu oricare dintre ecuații."
+  ],
+  "formula": "x₁=x₀₁+v₁t; x₂=x₀₂+v₂t; la întâlnire x₁=x₂",
+  "warning": "În aceeași axă, viteza are semn. A scrie ambele viteze pozitive când corpurile merg în sensuri opuse poate da rezultat greșit.",
+  "examples": [
+   {
+    "q": "Două mobile pornesc simultan din x₁(0)=0 și x₂(0)=300 m, unul spre celălalt, cu viteze de 15 și 10 m/s. Când și unde se întâlnesc?",
+    "steps": [
+     "Alegem Ox spre dreapta. x₁(t)=15t, x₂(t)=300−10t.",
+     "15t=300−10t, deci 25t=300 și t=12 s.",
+     "x=15·12=180 m de primul punct de plecare."
+    ],
+    "answer": "t=12 s; x=180 m."
+   },
+   {
+    "q": "Un alergător aflat la x=0 se deplasează cu 4 m/s. Un altul pleacă simultan cu 20 m în urma lui, cu 6 m/s. Când îl ajunge?",
+    "steps": [
+     "x₁(t)=4t și x₂(t)=−20+6t.",
+     "Condiția întâlnirii: 4t=−20+6t, de unde 2t=20.",
+     "t=10 s și x=40 m."
+    ],
+    "answer": "t=10 s; x=40 m."
+   }
+  ],
+  "practice": [
+   {
+    "q": "Doi cicliști sunt la 200 m unul de altul și se îndreaptă unul spre altul cu 8 m/s și 12 m/s. Determină timpul întâlnirii.",
+    "hint": "Viteza de apropiere este suma modulelor.",
+    "steps": [
+     "t=200/(8+12)=10 s."
+    ],
+    "answer": "10 s."
+   },
+   {
+    "q": "Primul alergător pleacă din x=0 cu 5 m/s; al doilea din x=−30 m cu 8 m/s. Când se întâlnesc?",
+    "hint": "Egalizează x₁=5t și x₂=−30+8t.",
+    "steps": [
+     "5t=−30+8t.",
+     "t=10 s; x=50 m."
+    ],
+    "answer": "t=10 s; x=50 m."
+   },
+   {
+    "q": "Două poziții sunt x₁=20+3t și x₂=100−5t (SI). Determină întâlnirea.",
+    "hint": "Egalizează funcțiile poziției.",
+    "steps": [
+     "20+3t=100−5t ⇒ t=10 s.",
+     "x=20+30=50 m."
+    ],
+    "answer": "t=10 s; x=50 m."
+   },
+   {
+    "q": "x₁=−40+6t și x₂=10+t (SI). Determină momentul și locul întâlnirii.",
+    "hint": "Termenul liber este poziția inițială.",
+    "steps": [
+     "−40+6t=10+t ⇒ 5t=50 ⇒ t=10 s.",
+     "x=−40+60=20 m."
+    ],
+    "answer": "t=10 s; x=20 m."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "intalnire"
+ },
+ {
+  "id": "relativa",
+  "title": "Viteza relativă și mișcarea pe râu",
+  "topic": "Cinematică",
+  "level": "Mediu",
+  "guide": [
+   "Precizează sistemul de referință: față de sol, apă sau alt mobil.",
+   "Pentru viteze coliniare, v_A/B = v_A/sol − v_B/sol, cu semne.",
+   "La curenții de apă coliniari, viteza bărcii față de mal este suma vectorială dintre viteza față de apă și viteza apei.",
+   "Transformă vitezele în aceeași unitate înainte de comparații."
+  ],
+  "formula": "v_A/B = v_A/sol − v_B/sol; v_barca/mal = v_barca/apă + v_apă/mal",
+  "warning": "În aval vitezele se adună ca module, iar în amonte se scad doar când barca se deplasează efectiv împotriva curentului.",
+  "examples": [
+   {
+    "q": "Un tren merge cu 25 m/s și urmărește un alt tren care se deplasează în același sens cu 20 m/s. Distanța inițială este 200 m. Cât durează apropierea?",
+    "steps": [
+     "Viteza relativă de apropiere este 25−20=5 m/s.",
+     "Timpul până la ajungere este 200/5=40 s."
+    ],
+    "answer": "40 s."
+   },
+   {
+    "q": "O barcă se mișcă față de apă cu 6 m/s, iar râul curge cu 2 m/s. Parcurge 800 m în amonte și 800 m în aval. Care este viteza medie scalară pe întregul traseu?",
+    "steps": [
+     "Față de mal: în amonte 6−2=4 m/s, în aval 6+2=8 m/s.",
+     "Timpii sunt t_sus=800/4=200 s și t_jos=800/8=100 s.",
+     "Viteza medie scalară este 1600/(200+100)=16/3 ≈ 5,33 m/s."
+    ],
+    "answer": "v_medie ≈ 5,33 m/s."
+   }
+  ],
+  "practice": [
+   {
+    "q": "Două trenuri merg în același sens cu 72 km/h și 54 km/h. Determină viteza relativă în m/s.",
+    "hint": "Diferența vitezelor este 18 km/h.",
+    "steps": [
+     "18/3,6 = 5 m/s."
+    ],
+    "answer": "5 m/s."
+   },
+   {
+    "q": "O barcă are 5 m/s față de apă; râul curge cu 2 m/s. Care sunt vitezele față de mal în aval și amonte?",
+    "hint": "Adună, respectiv scade, modulele coliniare.",
+    "steps": [
+     "v_aval=5+2=7 m/s.",
+     "v_amonte=5−2=3 m/s."
+    ],
+    "answer": "7 m/s în aval; 3 m/s în amonte."
+   },
+   {
+    "q": "Doi alergători se apropie din sensuri opuse cu 4 și 6 m/s, de la 300 m. După cât timp se întâlnesc?",
+    "hint": "Rata de apropiere este 10 m/s.",
+    "steps": [
+     "t=300/(4+6)=30 s."
+    ],
+    "answer": "30 s."
+   },
+   {
+    "q": "O barcă urcă râul cu 3 m/s față de mal; curentul este de 1 m/s. Cu cât se deplasează barca față de apă?",
+    "hint": "În amonte: v_mal=v_apă−v_curent.",
+    "steps": [
+     "v_apă=3+1=4 m/s."
+    ],
+    "answer": "4 m/s."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "relativa"
+ },
+ {
+  "id": "galilei",
+  "title": "Relația lui Galilei: viteză și deplasare fără timp",
+  "topic": "Cinematică",
+  "level": "Mediu",
+  "guide": [
+   "Verifică dacă accelerația este constantă și fixează sensul axei.",
+   "Folosește v²−v₀²=2aΔx atunci când timpul nu este cunoscut sau nu este cerut.",
+   "La frânare în sens pozitiv, a este negativă și Δx pozitivă până la oprire.",
+   "Dacă rezultă v², alegerea semnului lui v trebuie justificată prin sensul mișcării."
+  ],
+  "formula": "v² = v₀² + 2aΔx; la oprire d = v₀²/(2|a|)",
+  "warning": "Relația implică viteza algebrică pătrată; ea singură nu stabilește sensul vitezei la final.",
+  "examples": [
+   {
+    "q": "Un corp are v₀=3 m/s, accelerația a=2 m/s² și se deplasează 10 m. Află viteza finală.",
+    "steps": [
+     "v²=3²+2·2·10=9+40=49 (m/s)².",
+     "Corpul accelerează în sensul pozitiv fără inversare: v=+7 m/s."
+    ],
+    "answer": "7 m/s."
+   },
+   {
+    "q": "Un automobil cu v₀=25 m/s frânează uniform cu accelerația a=−5 m/s². Cât parcurge până la oprire?",
+    "steps": [
+     "La oprire v=0. Din 0²=25²+2·(−5)·d rezultă 10d=625.",
+     "d=62,5 m."
+    ],
+    "answer": "62,5 m."
+   }
+  ],
+  "practice": [
+   {
+    "q": "v₀=4 m/s, a=3 m/s², Δx=8 m. Află viteza finală.",
+    "hint": "v²=16+2·3·8.",
+    "steps": [
+     "v²=64; v=8 m/s, sens pozitiv."
+    ],
+    "answer": "8 m/s."
+   },
+   {
+    "q": "Un corp cu 20 m/s frânează cu a=−4 m/s². Află distanța de oprire.",
+    "hint": "Pune v=0.",
+    "steps": [
+     "d=20²/(2·4)=50 m."
+    ],
+    "answer": "50 m."
+   },
+   {
+    "q": "Din repaus, cu a=2 m/s², mobilul parcurge 25 m. Află viteza finală.",
+    "hint": "v²=2aΔx.",
+    "steps": [
+     "v²=2·2·25=100 ⇒ v=10 m/s."
+    ],
+    "answer": "10 m/s."
+   },
+   {
+    "q": "Viteza scade de la 12 la 6 m/s pe 18 m. Află accelerația constantă.",
+    "hint": "a=(v²−v₀²)/(2Δx).",
+    "steps": [
+     "a=(36−144)/36=−3 m/s²."
+    ],
+    "answer": "−3 m/s²."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "galilei"
+ },
+ {
+  "id": "xt",
+  "title": "Graficul poziției x(t): panta, repausul și întoarcerea",
+  "topic": "Cinematică",
+  "level": "Mediu",
+  "guide": [
+   "Citește timpii pe axa orizontală și pozițiile pe axa verticală, inclusiv semnele lor.",
+   "Pe un segment drept, viteza algebrică este panta: v=(x₂−x₁)/(t₂−t₁).",
+   "Segmentul orizontal indică repausul; panta negativă indică mișcare în sensul negativ.",
+   "Pentru distanță, adună modulele variațiilor de poziție pe fiecare segment."
+  ],
+  "formula": "v = Δx/Δt (pe un segment); d_total = Σ|Δx_i|",
+  "warning": "Aria de sub x(t) NU reprezintă distanța; pentru aceasta folosim variațiile de poziție.",
+  "examples": [
+   {
+    "q": "Graficul x(t) este o dreaptă de la (t=0 s, x=2 m) la (t=4 s, x=18 m). Determină viteza și ecuația mișcării.",
+    "steps": [
+     "Panta graficului este v=(18−2)/(4−0)=4 m/s.",
+     "Poziția inițială este x₀=2 m, deci x(t)=2+4t (SI)."
+    ],
+    "answer": "v=4 m/s; x(t)=2+4t.",
+    "graph": "xt-ex1"
+   },
+   {
+    "q": "În grafic: x(0)=0, x(3 s)=12 m, x(5 s)=12 m și x(7 s)=4 m; segmentele sunt drepte. Determină vitezele pe etape, deplasarea și distanța.",
+    "steps": [
+     "Etapa 1: v₁=(12−0)/3=4 m/s; etapa 2: v₂=(12−12)/2=0.",
+     "Etapa 3: v₃=(4−12)/(7−5)=−4 m/s.",
+     "Deplasarea totală este 4−0=4 m; distanța totală este 12+0+8=20 m."
+    ],
+    "answer": "v₁=4, v₂=0, v₃=−4 m/s; Δx=4 m; d=20 m.",
+    "graph": "xt-ex2"
+   }
+  ],
+  "practice": [
+   {
+    "q": "Pe un grafic x(t), poziția crește liniar de la 3 la 18 m în 5 s. Află viteza.",
+    "hint": "Panta segmentului este Δx/Δt.",
+    "steps": [
+     "v=(18−3)/5=3 m/s."
+    ],
+    "answer": "3 m/s."
+   },
+   {
+    "q": "Un mobil trece liniar de la x=10 m la x=−2 m în 4 s. Află viteza algebrică.",
+    "hint": "Δx este negativ.",
+    "steps": [
+     "v=(−2−10)/4=−3 m/s."
+    ],
+    "answer": "−3 m/s."
+   },
+   {
+    "q": "Grafic în segmente: x(0)=0, x(2)=6 m, x(5)=6 m, x(7)=0. Află d și Δx.",
+    "hint": "Adună modulele diferențelor pe segmente.",
+    "steps": [
+     "d=6+0+6=12 m.",
+     "Δx=0−0=0."
+    ],
+    "answer": "d=12 m; Δx=0."
+   },
+   {
+    "q": "x(t)=12−2t (SI). Când ajunge în origine și ce viteză are?",
+    "hint": "x=0 și viteza este coeficientul lui t.",
+    "steps": [
+     "12−2t=0 ⇒ t=6 s.",
+     "v=−2 m/s."
+    ],
+    "answer": "t=6 s; v=−2 m/s."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "xt"
+ },
+ {
+  "id": "at",
+  "title": "Graficul accelerației a(t): variația vitezei",
+  "topic": "Cinematică",
+  "level": "Mediu",
+  "guide": [
+   "Identifică nivelul accelerației și intervalul fiecărui segment.",
+   "Calculează variația vitezei ca arie algebrică: Δv=∫a(t)dt; pentru dreptunghi, a·Δt.",
+   "Adună ariile cu semn; obține v_final=v_inițial+ΣΔv.",
+   "Pentru distanță sau deplasare trebuie să determini v(t); aria sub a(t) nu este distanța."
+  ],
+  "formula": "Δv = aria algebrică de sub a(t); v_f = v₀ + Σa_iΔt_i",
+  "warning": "Când a<0, viteza algebrică scade, însă corpul poate să se deplaseze încă în sensul pozitiv.",
+  "examples": [
+   {
+    "q": "Un mobil are v₀=1 m/s; accelerația este 2 m/s² în primele 3 s, apoi −1 m/s² în următoarele 2 s. Află viteza finală.",
+    "steps": [
+     "În prima etapă Δv₁=2·3=+6 m/s.",
+     "În etapa a doua Δv₂=(−1)·2=−2 m/s.",
+     "v_f=1+6−2=5 m/s."
+    ],
+    "answer": "5 m/s.",
+    "graph": "at-ex1"
+   },
+   {
+    "q": "Un corp are v₀=10 m/s și accelerație constantă a=−2 m/s², timp de 4 s. Determină viteza finală și deplasarea.",
+    "steps": [
+     "Aria sub a(t) oferă Δv=(−2)·4=−8 m/s; v_f=10−8=2 m/s.",
+     "Pentru deplasare folosim viteza medie (accelerație constantă): Δx=(10+2)/2·4=24 m."
+    ],
+    "answer": "v_f=2 m/s; Δx=24 m.",
+    "graph": "at-ex2"
+   }
+  ],
+  "practice": [
+   {
+    "q": "a=3 m/s² timp de 4 s, iar v₀=2 m/s. Află v_f.",
+    "hint": "Δv=aΔt.",
+    "steps": [
+     "v_f=2+3·4=14 m/s."
+    ],
+    "answer": "14 m/s."
+   },
+   {
+    "q": "a=−2 m/s² timp de 3 s, v₀=8 m/s. Află v_f.",
+    "hint": "Scade 6 m/s din viteza inițială.",
+    "steps": [
+     "v_f=8−6=2 m/s."
+    ],
+    "answer": "2 m/s."
+   },
+   {
+    "q": "a=+2 m/s² timp de 2 s, apoi a=−1 m/s² timp de 4 s; v₀=0. Află v_f.",
+    "hint": "Adună ariile cu semn.",
+    "steps": [
+     "Δv=2·2−1·4=0.",
+     "v_f=0 m/s."
+    ],
+    "answer": "0 m/s."
+   },
+   {
+    "q": "Un mobil are v₀=−3 m/s și a=0 timp de 5 s. Află viteza finală și deplasarea.",
+    "hint": "Accelerația nulă înseamnă v constantă.",
+    "steps": [
+     "v_f=−3 m/s.",
+     "Δx=(−3)·5=−15 m."
+    ],
+    "answer": "v_f=−3 m/s; Δx=−15 m."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "at"
+ },
+ {
+  "id": "franare",
+  "title": "Frânarea: distanță de reacție și distanță de oprire",
+  "topic": "Cinematică",
+  "level": "Mediu",
+  "guide": [
+   "Transformă viteza inițială în m/s și precizează timpul de reacție t_r.",
+   "În intervalul de reacție presupunem mișcare uniformă: d_r=v₀t_r.",
+   "În timpul frânării uniforme, cu decelerație de modul b>0: d_f=v₀²/(2b).",
+   "Distanța totală de oprire este d=d_r+d_f; nu uita că depinde de pătratul vitezei la frânare."
+  ],
+  "formula": "d_total = v₀t_r + v₀²/(2b), cu b=|a_frânare|",
+  "warning": "Formula presupune viteză aproximativ constantă în timpul reacției, urmată de frânare cu decelerație constantă; nu este o predicție exactă a accidentelor reale.",
+  "examples": [
+   {
+    "q": "Un automobil circulă cu 72 km/h; timpul de reacție este 0,75 s, iar decelerația frânării 5 m/s². Calculează distanța de oprire.",
+    "steps": [
+     "72 km/h = 20 m/s.",
+     "d_reacție=20·0,75=15 m.",
+     "d_frânare=20²/(2·5)=40 m.",
+     "d_total=15+40=55 m."
+    ],
+    "answer": "55 m."
+   },
+   {
+    "q": "O mașină merge cu 90 km/h; reacția durează 1 s, iar decelerația frânării are modulul 5 m/s². Determină distanța de oprire.",
+    "steps": [
+     "90 km/h = 25 m/s.",
+     "d_reacție=25·1=25 m.",
+     "d_frânare=25²/(2·5)=62,5 m.",
+     "d_total=25+62,5=87,5 m."
+    ],
+    "answer": "87,5 m."
+   }
+  ],
+  "practice": [
+   {
+    "q": "v₀=10 m/s, t_r=1 s, b=5 m/s². Află distanța totală de oprire.",
+    "hint": "Adună d_r și d_f.",
+    "steps": [
+     "d_r=10 m; d_f=100/10=10 m.",
+     "d=20 m."
+    ],
+    "answer": "20 m."
+   },
+   {
+    "q": "v₀=20 m/s, t_r=0,5 s, b=4 m/s². Află d_total.",
+    "hint": "d_f=400/(2·4).",
+    "steps": [
+     "d_r=10 m; d_f=50 m.",
+     "d=60 m."
+    ],
+    "answer": "60 m."
+   },
+   {
+    "q": "v₀=15 m/s, t_r=1,2 s, b=3 m/s². Află d_total.",
+    "hint": "Distanța de frânare este 225/6.",
+    "steps": [
+     "d_r=18 m; d_f=37,5 m.",
+     "d=55,5 m."
+    ],
+    "answer": "55,5 m."
+   },
+   {
+    "q": "v₀=30 m/s, t_r=0,8 s, b=6 m/s². Află d_total.",
+    "hint": "Distanța de frânare crește cu pătratul vitezei.",
+    "steps": [
+     "d_r=24 m; d_f=900/12=75 m.",
+     "d=99 m."
+    ],
+    "answer": "99 m."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "franare"
+ },
+ {
+  "id": "orizontal-proiectil",
+  "title": "Aruncarea orizontală: independența mișcărilor",
+  "topic": "Cinematică",
+  "level": "Avansat",
+  "guide": [
+   "Alege Ox orizontal și Oy vertical în jos, cu originea în punctul de lansare.",
+   "Pe Ox mișcarea este uniformă: x=v₀t. Pe Oy, din repaus vertical: y=gt²/2.",
+   "La sol y=h; determină t=√(2h/g) și bătaia orizontală R=v₀t.",
+   "La impact, vₓ=v₀ și vᵧ=gt; modulul vitezei este √(vₓ²+vᵧ²)."
+  ],
+  "formula": "t=√(2h/g); R=v₀√(2h/g); |v_impact|=√(v₀²+2gh)",
+  "warning": "Relațiile sunt valabile în câmp gravitațional uniform, fără rezistența aerului și pentru lansare inițial orizontală.",
+  "examples": [
+   {
+    "q": "O bilă este lansată orizontal cu 15 m/s de la înălțimea de 20 m. Pentru g=10 m/s², află timpul, bătaia și modulul vitezei la impact.",
+    "steps": [
+     "Timpul: t=√(2·20/10)=2 s.",
+     "Bătaia: R=15·2=30 m.",
+     "vᵧ=gt=20 m/s; |v|=√(15²+20²)=25 m/s."
+    ],
+    "answer": "t=2 s; R=30 m; |v_impact|=25 m/s."
+   },
+   {
+    "q": "O bilă este lansată orizontal cu 40 m/s de la h=45 m. Pentru g=10 m/s², determină timpul, bătaia și viteza la sol.",
+    "steps": [
+     "t=√(2·45/10)=3 s.",
+     "R=40·3=120 m.",
+     "vᵧ=10·3=30 m/s, deci |v|=√(40²+30²)=50 m/s."
+    ],
+    "answer": "t=3 s; R=120 m; |v_impact|=50 m/s."
+   }
+  ],
+  "practice": [
+   {
+    "q": "Lansare orizontală cu 10 m/s de la h=5 m; g=10 m/s². Află bătaia.",
+    "hint": "Mai întâi calculează timpul de cădere.",
+    "steps": [
+     "t=√(10/10)=1 s.",
+     "R=10·1=10 m."
+    ],
+    "answer": "10 m."
+   },
+   {
+    "q": "Lansare orizontală cu 5 m/s de la h=80 m; g=10. Află bătaia.",
+    "hint": "t=√(2h/g).",
+    "steps": [
+     "t=√(160/10)=4 s.",
+     "R=5·4=20 m."
+    ],
+    "answer": "20 m."
+   },
+   {
+    "q": "Lansare orizontală cu 6 m/s de la h=20 m; g=10. Află timpul, bătaia și viteza verticală la impact.",
+    "hint": "Viteza verticală inițială este zero.",
+    "steps": [
+     "t=√(40/10)=2 s.",
+     "R=6·2=12 m; vᵧ=10·2=20 m/s."
+    ],
+    "answer": "t=2 s; R=12 m; vᵧ=20 m/s."
+   },
+   {
+    "q": "Lansare orizontală cu 10 m/s de la h=45 m; g=10. Află bătaia și modulul vitezei la impact.",
+    "hint": "La impact, componentele sunt perpendiculare.",
+    "steps": [
+     "t=√(90/10)=3 s; R=30 m.",
+     "vᵧ=30 m/s; |v|=√(10²+30²)=10√10≈31,6 m/s."
+    ],
+    "answer": "R=30 m; |v_impact|≈31,6 m/s."
+   }
+  ],
+  "chapter": "mecanica",
+  "subchapter": "cinematica",
+  "diagram": "proiectil"
+ }
+];
+ const exercisesForExisting = {
+ "mruv": [
+  {
+   "q": "v₀=2 m/s, a=3 m/s², t=4 s. Află v și Δx.",
+   "hint": "Folosește v=v₀+at și Δx=v₀t+at²/2.",
+   "steps": [
+    "v=2+3·4=14 m/s.",
+    "Δx=2·4+3·16/2=32 m."
+   ],
+   "answer": "v=14 m/s; Δx=32 m."
+  },
+  {
+   "q": "Un mobil are v₀=20 m/s, a=−2 m/s², t=5 s. Află v și Δx.",
+   "hint": "Accelerația este opusă vitezei.",
+   "steps": [
+    "v=20−10=10 m/s.",
+    "Δx=20·5−2·25/2=75 m."
+   ],
+   "answer": "v=10 m/s; Δx=75 m."
+  },
+  {
+   "q": "Din repaus, a=4 m/s² timp de 3 s. Află v și Δx.",
+   "hint": "v₀=0.",
+   "steps": [
+    "v=4·3=12 m/s.",
+    "Δx=4·9/2=18 m."
+   ],
+   "answer": "v=12 m/s; Δx=18 m."
+  },
+  {
+   "q": "v₀=12 m/s și a=−3 m/s². Află momentul opririi și deplasarea până la oprire.",
+   "hint": "La oprire, v=0.",
+   "steps": [
+    "t=12/3=4 s.",
+    "Δx=12·4−3·16/2=24 m."
+   ],
+   "answer": "t=4 s; d=24 m."
+  }
+ ],
+ "medie": [
+  {
+   "q": "Un automobil parcurge 50 km cu 25 km/h și încă 50 km cu 50 km/h. Află viteza medie.",
+   "hint": "Adună timpii, nu vitezele.",
+   "steps": [
+    "t₁=2 h; t₂=1 h.",
+    "v_med=100/3≈33,33 km/h."
+   ],
+   "answer": "≈33,33 km/h."
+  },
+  {
+   "q": "Un biciclist merge 4 minute cu 3 m/s și stă pe loc 1 minut. Află viteza medie scalară.",
+   "hint": "Oprirea intră în timpul total.",
+   "steps": [
+    "d=3·240=720 m.",
+    "t=240+60=300 s; v_med=720/300=2,4 m/s."
+   ],
+   "answer": "2,4 m/s."
+  },
+  {
+   "q": "Un tren merge 2 h cu 60 km/h și 3 h cu 40 km/h. Află viteza medie.",
+   "hint": "Calculează distanțele pe etape.",
+   "steps": [
+    "d=2·60+3·40=240 km.",
+    "t=5 h; v_med=240/5=48 km/h."
+   ],
+   "answer": "48 km/h."
+  },
+  {
+   "q": "Un mobil parcurge două intervale de timp egale cu viteze de 10 și 20 m/s. Află viteza medie scalară.",
+   "hint": "Aici timpii sunt egali.",
+   "steps": [
+    "d=(10+20)t; t_total=2t.",
+    "v_med=30t/(2t)=15 m/s."
+   ],
+   "answer": "15 m/s."
+  }
+ ],
+ "grafice": [
+  {
+   "q": "Viteza crește liniar de la 0 la 8 m/s în 4 s. Află accelerația și deplasarea.",
+   "hint": "Panta și aria triunghiului.",
+   "steps": [
+    "a=8/4=2 m/s².",
+    "Δx=4·8/2=16 m."
+   ],
+   "answer": "a=2 m/s²; Δx=16 m."
+  },
+  {
+   "q": "Viteza este 5 m/s timp de 6 s. Ce deplasare reprezintă aria graficului v(t)?",
+   "hint": "Aria unui dreptunghi.",
+   "steps": [
+    "Δx=5·6=30 m."
+   ],
+   "answer": "30 m."
+  },
+  {
+   "q": "v(t) scade liniar de la +4 m/s la −2 m/s în 3 s. Află deplasarea și distanța.",
+   "hint": "Axa vitezei se intersectează la t=2 s.",
+   "steps": [
+    "a=(−2−4)/3=−2 m/s²; v=0 la 2 s.",
+    "Aria pozitivă: 2·4/2=4 m; negativă: 1·2/2=1 m.",
+    "Δx=4−1=3 m; d=4+1=5 m."
+   ],
+   "answer": "Δx=3 m; d=5 m."
+  },
+  {
+   "q": "Viteza scade liniar de la 6 m/s la 0 în 3 s; apoi rămâne zero 2 s. Află deplasarea totală.",
+   "hint": "Aria sub grafic în intervalul de frânare.",
+   "steps": [
+    "Δx=3·6/2+0·2=9 m."
+   ],
+   "answer": "9 m."
+  }
+ ],
+ "verticala": [
+  {
+   "q": "Un obiect este lăsat să cadă de la 80 m; g=10 m/s². Află timpul și viteza la sol.",
+   "hint": "h=gt²/2; v=gt.",
+   "steps": [
+    "t=√(160/10)=4 s; v=10·4=40 m/s, în jos."
+   ],
+   "answer": "t=4 s; |v|=40 m/s."
+  },
+  {
+   "q": "Un corp este aruncat vertical în sus cu 30 m/s; g=10. Află timpul urcării și înălțimea maximă.",
+   "hint": "În vârf v=0.",
+   "steps": [
+    "t=30/10=3 s.",
+    "h_max=30²/(2·10)=45 m."
+   ],
+   "answer": "t=3 s; h_max=45 m."
+  },
+  {
+   "q": "Un obiect este lansat vertical în sus cu 20 m/s de la sol; g=10. Când revine la sol?",
+   "hint": "Urcarea și coborârea au aceeași durată în modelul ideal.",
+   "steps": [
+    "t_urcare=20/10=2 s.",
+    "t_total=4 s."
+   ],
+   "answer": "4 s."
+  },
+  {
+   "q": "Un corp este aruncat vertical în jos cu 5 m/s de la h=60 m; g=10. Află timpul și viteza la impact.",
+   "hint": "Alege Oy în jos: 60=5t+5t².",
+   "steps": [
+    "t²+t−12=0 ⇒ (t+4)(t−3)=0; t=3 s.",
+    "v=5+10·3=35 m/s, în jos."
+   ],
+   "answer": "t=3 s; |v|=35 m/s."
+  }
+ ]
+};
+ for(const m of d.mechanicsMethods){if(exercisesForExisting[m.id])m.practice=exercisesForExisting[m.id];}
+ d.mechanicsMethods.push(...newMethods);
+ c.methods=[...c.methods,...newMethods.map(m=>m.id)];
+ c.points.push('În mișcarea relativă se folosesc viteze algebrice față de aceeași axă; la aruncarea orizontală mișcările pe Ox și Oy sunt independente.');
+ c.memorator.push('Pentru MRU: x=x₀+vt; întâlnire când x₁(t)=x₂(t).');
+ c.memorator.push('Pentru grafice: panta lui x(t) este v; aria cu semn sub a(t) este Δv; aria cu semn sub v(t) este Δx.');
+ c.memorator.push('Distanța de oprire (model ideal): d=v₀t_r+v₀²/(2b), unde b>0 este modulul decelerației.');
+ c.memorator.push('Aruncare orizontală fără aer: t=√(2h/g), R=v₀t, v_y=gt.');
+ d.problems.push(...[
+ {
+  "id": "C01",
+  "title": "Deplasarea în coordonate",
+  "topic": "Mecanică",
+  "level": "Fundamental",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un mobil trece din A(1 m, 1 m) în B(7 m, 9 m). Modulul deplasării este:",
+  "options": [
+   "8 m",
+   "10 m",
+   "12 m",
+   "14 m"
+  ],
+  "correct": 1,
+  "method": "vectori",
+  "steps": [
+   "Δx=6 m și Δy=8 m.",
+   "|Δr|=√(6²+8²)=10 m."
+  ],
+  "mistake": "Nu confunda modulul deplasării cu suma modulelor componentelor.",
+  "hint": "Folosește teorema lui Pitagora.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C02",
+  "title": "Distanță și deplasare",
+  "topic": "Mecanică",
+  "level": "Fundamental",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un copil merge 30 m spre est, apoi 12 m spre vest. Cât este distanța totală parcursă?",
+  "options": [
+   "18 m",
+   "24 m",
+   "30 m",
+   "42 m"
+  ],
+  "correct": 3,
+  "method": "vectori",
+  "steps": [
+   "Distanța adună lungimile traseului: 30+12=42 m.",
+   "Deplasarea ar fi 18 m spre est, dar nu aceasta se cere."
+  ],
+  "mistake": "Distanța nu este totuna cu deplasarea.",
+  "hint": "Adună lungimile ambelor etape.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C03",
+  "title": "Întâlnire din sensuri opuse",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Două mobile pornesc simultan din puncte aflate la 100 m, unul spre celălalt, cu 6 m/s și 4 m/s. După cât timp se întâlnesc?",
+  "options": [
+   "5 s",
+   "10 s",
+   "16 s",
+   "25 s"
+  ],
+  "correct": 1,
+  "method": "intalnire",
+  "steps": [
+   "Viteza de apropiere este 6+4=10 m/s.",
+   "t=100/10=10 s."
+  ],
+  "mistake": "Când se apropie din sensuri opuse, modulele vitezelor se adună.",
+  "hint": "Scrie x₁=6t și x₂=100−4t.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C04",
+  "title": "Urmărire pe direcție comună",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un mobil se deplasează cu 5 m/s din x=0. Un al doilea pleacă simultan din x=−24 m, cu 8 m/s, în același sens. Cât durează până îl ajunge?",
+  "options": [
+   "3 s",
+   "6 s",
+   "8 s",
+   "12 s"
+  ],
+  "correct": 2,
+  "method": "intalnire",
+  "steps": [
+   "x₁=5t; x₂=−24+8t.",
+   "5t=−24+8t ⇒ 3t=24 ⇒ t=8 s."
+  ],
+  "mistake": "Nu folosi suma vitezelor când mobilele merg în același sens.",
+  "hint": "Folosește viteza relativă 8−5=3 m/s.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C05",
+  "title": "Barcă în amonte",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "O barcă are viteza de 7 m/s față de apă, iar râul curge cu 2 m/s. Viteza bărcii față de mal în amonte este:",
+  "options": [
+   "2 m/s",
+   "5 m/s",
+   "7 m/s",
+   "9 m/s"
+  ],
+  "correct": 1,
+  "method": "relativa",
+  "steps": [
+   "Sensul amonte este opus curgerii.",
+   "v_mal=7−2=5 m/s."
+  ],
+  "mistake": "Adunarea vectorială ține seama de sens, nu doar de module.",
+  "hint": "În amonte, scazi viteza apei.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C06",
+  "title": "Ecuația lui Galilei",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un corp se deplasează inițial cu 4 m/s și accelerează uniform cu 2 m/s² pe distanța de 12 m. Ce viteză finală are?",
+  "options": [
+   "6 m/s",
+   "8 m/s",
+   "10 m/s",
+   "12 m/s"
+  ],
+  "correct": 1,
+  "method": "galilei",
+  "steps": [
+   "v²=4²+2·2·12=16+48=64.",
+   "v=8 m/s (sens pozitiv)."
+  ],
+  "mistake": "Nu confunda v² cu v.",
+  "hint": "Timpul nu este necesar.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C07",
+  "title": "Distanța de frânare fără reacție",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un mobil cu 16 m/s frânează uniform cu decelerația de 4 m/s². Distanța de frânare este:",
+  "options": [
+   "16 m",
+   "24 m",
+   "32 m",
+   "64 m"
+  ],
+  "correct": 2,
+  "method": "galilei",
+  "steps": [
+   "d=v₀²/(2b)=16²/(2·4).",
+   "d=256/8=32 m."
+  ],
+  "mistake": "Decelerația se folosește în modul în formula distanței de frânare.",
+  "hint": "v_final=0, deci aplică relația lui Galilei.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C08",
+  "title": "Panta graficului poziției",
+  "topic": "Mecanică",
+  "level": "Fundamental",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Mișcarea este descrisă prin x(t)=−2+3t (m, s). Ce viteză algebrică are mobilul?",
+  "options": [
+   "−2 m/s",
+   "2 m/s",
+   "3 m/s",
+   "5 m/s"
+  ],
+  "correct": 2,
+  "method": "xt",
+  "steps": [
+   "La MRU, x(t)=x₀+vt.",
+   "Coeficientul lui t este v=+3 m/s."
+  ],
+  "mistake": "Termenul liber este poziția inițială, nu viteza.",
+  "hint": "Compară expresia cu x=x₀+vt.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C09",
+  "title": "Aria de sub graficul accelerației",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un mobil pornește cu v₀=0. Are a=+2 m/s² în primele 3 s și a=−1 m/s² în următoarele 2 s. Viteza finală este:",
+  "options": [
+   "2 m/s",
+   "4 m/s",
+   "6 m/s",
+   "8 m/s"
+  ],
+  "correct": 1,
+  "method": "at",
+  "steps": [
+   "Δv=2·3−1·2=6−2=4 m/s.",
+   "v_final=0+4=4 m/s."
+  ],
+  "mistake": "Aria negativă se scade din variația algebrică a vitezei.",
+  "hint": "Adună ariile cu semn: a·Δt.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C10",
+  "title": "Distanța totală de oprire",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli",
+   "atm"
+  ],
+  "question": "Un autoturism merge cu 20 m/s. Timpul de reacție este 1 s, iar decelerația la frânare are modulul de 4 m/s². Care este distanța totală de oprire, în modelul ideal?",
+  "options": [
+   "50 m",
+   "60 m",
+   "70 m",
+   "90 m"
+  ],
+  "correct": 2,
+  "method": "franare",
+  "steps": [
+   "d_r=20·1=20 m.",
+   "d_f=20²/(2·4)=50 m.",
+   "d_total=20+50=70 m."
+  ],
+  "mistake": "Nu omite distanța parcursă înainte de începerea frânării.",
+  "hint": "d_total=v₀t_r+v₀²/(2b).",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C11",
+  "title": "Bătaia la aruncarea orizontală",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli"
+  ],
+  "question": "O bilă este lansată orizontal cu 10 m/s de la h=20 m. Neglijând aerul și luând g=10 m/s², bătaia este:",
+  "options": [
+   "10 m",
+   "15 m",
+   "20 m",
+   "40 m"
+  ],
+  "correct": 2,
+  "method": "orizontal-proiectil",
+  "steps": [
+   "t=√(2h/g)=√(40/10)=2 s.",
+   "R=v₀t=10·2=20 m."
+  ],
+  "mistake": "Timpul de cădere nu depinde de viteza orizontală inițială.",
+  "hint": "Calculează întâi t din mișcarea verticală.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ },
+ {
+  "id": "C12",
+  "title": "Viteza verticală la impact",
+  "topic": "Mecanică",
+  "level": "Mediu",
+  "goals": [
+   "bac",
+   "poli"
+  ],
+  "question": "O bilă este lansată orizontal de la h=45 m. Pentru g=10 m/s² și fără aer, modulul componentei verticale a vitezei la impact este:",
+  "options": [
+   "15 m/s",
+   "20 m/s",
+   "30 m/s",
+   "45 m/s"
+  ],
+  "correct": 2,
+  "method": "orizontal-proiectil",
+  "steps": [
+   "t=√(2·45/10)=3 s.",
+   "v_y=gt=10·3=30 m/s, în jos."
+  ],
+  "mistake": "Componenta verticală este independentă de viteza orizontală inițială.",
+  "hint": "Din y=gt²/2 află t.",
+  "chapter": "mecanica",
+  "subchapter": "cinematica"
+ }
+]);
+ d.kinematicsTestIds=["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"];
+})();

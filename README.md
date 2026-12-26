@@ -1,41 +1,55 @@
-# Fizică pentru Bacalaureat și Admitere — versiunea 3.0.0
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.1.0
 
 Platformă educațională statică, gratuită, fără reclame și fără necesitatea unui cont.
 
-## Noua structură (26 decembrie 2026)
+## Nou în versiunea 3.1 (26 decembrie 2026)
 
-Organizare pe **patru capitole**: Mecanică, Termodinamică, Electricitate, Optică. Fără navigare după clase. Fiecare capitol este împărțit în subcapitole și include în aceeași pagină un breviar teoretic, linkuri către metode rezolvate, tipologii de probleme, exerciții publicate și memorator.
+**Cinematica — completare de metode și exerciții** în structura site-ului 3.0.
 
-- 15 subcapitole, fiecare cu formule și notații esențiale.
-- 91 tipologii de referință din catalogul de 142 (numai cele aferente celor patru capitole). **Tipologie nu înseamnă problemă rezolvată/publicată.**
-- 10 metode de Mecanică cu 20 exemple pas cu pas, preluate din versiunea 2.2 fără eliminări.
-- 51 probleme originale publicate în cele patru capitole (celelalte două probleme din versiunea veche, despre oscilații și relativitate, rămân arhivate în `date.js`, dar nu apar în navigarea site-ului dedicat Bacalaureatului/admiterei).
-- Test ATM de antrenament cu 9 grile de fizică și test Mecanică cu 12 grile, ambele originale, neoficiale.
-- Laborator virtual pentru mișcarea uniform variată.
-- Fiecare capitol poate fi **imprimat sau salvat ca PDF** folosind dialogul de imprimare al browserului. PDF-urile nu sunt încă fișiere individuale descărcabile automat.
+- 12 metode complete în Cinematică (4 existente și 8 noi), cu câte **două exemple rezolvate** pentru fiecare metodă: 24 exemple.
+- 4 **exerciții individuale pentru fiecare metodă**, în total 48, fiecare cu indiciu și rezolvare pas cu pas afișate la cerere.
+- 12 noi grile originale de Cinematică, toate cu 4 variante și o singură opțiune corectă, în banca de probleme.
+- Un test nou de antrenament **Cinematică – 12 grile**, separat de testele anterioare ATM și Mecanică.
+- Grafice originale x(t) și a(t) pentru exemplele rezolvate, scheme vectoriale și reprezentarea mișcării în câmp gravitațional.
+- Breviarul și memoratorul pentru Cinematică au fost completate; secțiunea „Imprimă / Salvează PDF” din fiecare capitol include și noile metode, exerciții și grafice.
 
-## Admitere și surse
+**Conținut păstrat din 3.0:** cele patru capitole principale, 15 subcapitole, 91 tipologii de referință; metodele din Dinamică/Energie/Impuls, 51 probleme anterioare publicate, testele ATM și Mecanică, laboratorul virtual.
 
-Filtre pedagogice pentru Bacalaureat, POLITEHNICA București, Academia Tehnică Militară, Medicină–UMF și Pompieri. Etichetele UMF/Pompieri sunt orientative, fiind inspirate din tipologii de grile istorice: nu certifică actualitatea examenului sau cerințele unei universități. Consultați întotdeauna regula și programa oficială din anul concursului.
+**Total actual:** 18 metode publicate de Mecanică (12 Cinematică și 6 din alte subcapitole), 36 exemple rezolvate, 48 exerciții individuale de Cinematică, **63 probleme originale** disponibile în banca principală. Cele 2 probleme arhivate despre oscilații și relativitate rămân în `date.js` fără a fi afișate, ca în versiunea 3.0.
 
-## Convenții științifice
+## Metodele de Cinematică
 
-- Cantitatea de substanță se notează **ν** (niu), nu `n`: `pV = νRT`, `ν=m/M`.
-- Forțe reale în albastru și componentele lor în portocaliu în diagramele de Mecanică.
-- Energia cinetică este **E_c**, iar relația corectă este `ΔE_c = L_rez`.
-- Pentru energia mecanică, `ΔE_m = L_nc` dacă L_nc este lucrul algebric al forțelor neconservative; `ΔE_m = −E_disipată` dacă energia disipată este o mărime pozitivă.
+1. Ecuațiile MRUV
+2. Viteza medie scalară
+3. Graficele v(t)
+4. Cădere liberă și aruncare verticală
+5. Vectorul deplasare și viteza medie vectorială
+6. Întâlnirea și urmărirea mobilelor
+7. Viteza relativă și barca pe râu
+8. Relația lui Galilei
+9. Graficul x(t)
+10. Graficul a(t)
+11. Frânarea cu timp de reacție
+12. Aruncarea orizontală
 
-## Publicare pe GitHub Pages
+## Atenție pedagogică și științifică
+
+- Problemele și rezolvările noi sunt **originale**; sursele încărcate de utilizator sunt folosite pentru tipologii și niveluri de dificultate, nu pentru reproducerea sistematică a enunțurilor.
+- În grafice, **panta x(t) = v**, **aria algebrică de sub v(t) = Δx** și **aria algebrică de sub a(t) = Δv**.
+- Distanța de frânare cu timp de reacție și aruncarea orizontală folosesc modele idealizate, ale căror ipoteze sunt menționate.
+- La termodinamică rămâne notația **ν (niu)** pentru cantitatea de substanță.
+- Schema planului înclinat păstrează forțele reale în albastru și componentele greutății în portocaliu.
+- Etichetele Bacalaureat/POLITEHNICA/ATM sunt direcții pedagogice; nu pretind că noile grile sunt subiecte oficiale sau că fiecare temă intră în toate examenele.
+
+## Actualizare prin GitHub Pages
 
 Repository: https://github.com/iontanasescut-arch/fizicaadmitere
 
-1. Dezarhivați ZIP-ul.
-2. În repository, încărcați cele **cinci fișiere** `index.html`, `style.css`, `date.js`, `app.js`, `README.md` la rădăcină (înlocuiți versiunile existente).
-3. Apăsați **Commit changes**. Nu este necesar să modificați din nou **Settings → Pages**, dacă este configurat `main / (root)`.
-4. Deschideți https://iontanasescut-arch.github.io/fizicaadmitere/ și verificați în subsol versiunea **3.0.0**. Dacă este încă afișată versiunea veche, încercați în fereastră Incognito.
+1. Descărcați arhiva versiunii **3.1.0** și dezarhivați-o.
+2. Încarcați direct la rădăcina repository-ului fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md`, înlocuind versiunile existente.
+3. Apăsați **Commit changes**. Păstrați setarea Pages `main / (root)`.
+4. Verificați pe https://iontanasescut-arch.github.io/fizicaadmitere/ versiunea **3.1.0**. Pentru actualizări cu cache persistent, încărcați în fereastră Incognito.
 
-Codul poate fi extins completând `chapters` și `typeCatalog` din `date.js` și problemele originale din `problems`.
+## Limite
 
-## Limitări ale versiunii 3.0
-
-Reorganizarea pe capitole și breviarele sunt funcționale; nu toate subcapitolele au încă metode, exemple și probleme proprii. Un subcapitol fără conținut complet este marcat transparent ca „în pregătire”. Nu toate traseele sunt programe oficiale de admitere pentru 2027.
+Conținut complet cu exerciții individuale există acum doar pentru Cinematică. Celelalte subcapitole vor fi extinse pe rând. Funcția „Imprimă / Salvează PDF” folosește browserul, nu generează direct fișiere PDF pe server. Simulările și grilele sunt independente de instituțiile de admitere.

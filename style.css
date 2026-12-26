@@ -79,3 +79,23 @@
 @media(max-width:740px){.chapter-workbench-head{padding:17px;align-items:flex-start;flex-direction:column}.chapter-study-grid{display:block}.subchapter-menu{border-right:0;border-bottom:1px solid #e1e9f3;display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px;gap:7px}.subchapter-tab{min-width:205px;scroll-snap-align:start}.subchapter-arrow{display:none}.chapter-study{padding:20px 17px}.additional-universities{grid-template-columns:1fr}.chapter-card{min-height:166px;padding:15px}}
 @media(max-width:430px){.chapter-cards{grid-template-columns:1fr 1fr;gap:9px}.chapter-card{padding:13px;min-height:164px}.chapter-card strong{font-size:15px}.chapter-card small{font-size:11px}.chapter-card-foot{font-size:9px}.chapter-card-icon{height:28px;width:28px;font-size:18px}.chapter-study-intro h3{font-size:20px}}
 @media print{body.print-chapter-mode .topbar,body.print-chapter-mode #principal,body.print-chapter-mode .footer{display:none!important}body.print-chapter-mode .chapter-print-sheet{display:block!important;font-family:Georgia,'Times New Roman',serif;color:#111;line-height:1.48;padding:0 1.5mm}body.print-chapter-mode .chapter-print-sheet h1{font-size:23pt}body.print-chapter-mode .chapter-print-sheet h2{font-size:18pt;border-bottom:1px solid #aaa;margin-top:24pt}body.print-chapter-mode .chapter-print-sheet h3{font-size:13pt}body.print-chapter-mode .chapter-print-sheet h4{font-size:11pt}body.print-chapter-mode .chapter-print-sheet p,body.print-chapter-mode .chapter-print-sheet li{font-size:10pt}body.print-chapter-mode .chapter-print-sheet .print-section{break-before:page}body.print-chapter-mode .chapter-print-sheet .print-section:first-of-type{break-before:auto}body.print-chapter-mode .chapter-print-sheet .print-problem{break-inside:avoid;padding:6pt 0;border-bottom:1px solid #ddd}@page{size:A4;margin:16mm}}
+
+/* Versiunea 3.1 — exerciții individuale pentru toate metodele de Cinematică. */
+.practice-set{margin:17px 0 15px;border-top:1px solid #e1eaf2;padding-top:15px}
+.practice-head{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.practice-head h4{font-size:16px;margin:0;color:#153a61}
+.practice-head span{font-size:12px;color:#60758b}
+.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.practice-card{background:#f9fbfe;border:1px solid #dae7f0;border-radius:12px;padding:13px 15px;min-width:0}
+.practice-card-kicker{font-size:10px;font-weight:850;letter-spacing:1px;color:#4b78aa}
+.practice-question{font-size:13px;line-height:1.55;margin:6px 0 11px;font-weight:650}
+.practice-card details{border-top:1px solid #e1e8f0;padding-top:7px;margin-top:7px}
+.practice-card summary{color:#2469a0;font-size:12px;font-weight:800;cursor:pointer;list-style-position:inside}
+.practice-card details p{font-size:12px;color:#425870;margin:7px 0}
+.practice-card details li{font-size:12px;color:#425870;margin:5px 0}
+.practice-card details ol{padding-left:20px;margin:8px 0}
+.practice-card .practice-solution{background:#edf8f4;border-radius:8px;padding:8px 9px;border-top:none}
+.practice-solution summary{color:#0e6a52!important}
+.practice-card details[open] summary{margin-bottom:5px}
+@media (max-width:740px){.practice-grid{grid-template-columns:1fr}}
+@media print{.practice-card{break-inside:avoid}.practice-card details{display:block}.practice-card details > *{display:block!important}.practice-grid{grid-template-columns:1fr 1fr}.print-figure{max-width:350px;margin:8pt auto;break-inside:avoid}.print-figure svg{width:100%;height:auto}.chapter-print-sheet .print-figure svg{max-height:210px}}
