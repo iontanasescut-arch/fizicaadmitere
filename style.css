@@ -147,3 +147,7 @@
 
 /* 3.9: simulatorul electric și schema rezistorului */
 #ohmGraph39{max-width:640px;margin:12px auto}#ohmGraph39 svg{max-width:100%;height:auto;display:block}.thermo-lab .lab-formula strong{color:#08766f}
+
+/* Figuri lizibile pentru ediția 3.10, inclusiv pe telefon */
+.worked-graph .method-figure{width:min(100%,500px)}
+.method-intro .method-figure{width:min(100%,460px)}
