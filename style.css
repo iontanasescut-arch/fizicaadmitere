@@ -144,3 +144,6 @@
 .transform-graph svg {display:block;width:100%;height:auto;}
 .cal-lab-results strong {font-variant-numeric:tabular-nums;}
 @media (max-width:650px){.transform-graph {margin-inline:-6px;}}
+
+/* 3.9: simulatorul electric și schema rezistorului */
+#ohmGraph39{max-width:640px;margin:12px auto}#ohmGraph39 svg{max-width:100%;height:auto;display:block}.thermo-lab .lab-formula strong{color:#08766f}
