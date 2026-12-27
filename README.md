@@ -1,26 +1,27 @@
-# Fizică pentru Bacalaureat și Admitere – versiunea 3.12.0
+# Fizică pentru Bacalaureat și Admitere — versiunea 3.13.0
 
-Platformă educațională statică, gratuită, fără reclame și fără cont, publicabilă pe GitHub Pages.
+Platformă educațională statică, gratuită, fără reclame, pentru GitHub Pages.
 
-## Nou în 3.12 – Optică: reflexia și refracția luminii
+## Nou în 3.13 — Optică: lentile și instrumente optice
 
-- 8 metode originale, 16 exemple explicate pas cu pas, 32 de exerciții individuale cu indicii și soluții, 16 grile originale de antrenament.
-- Metode: reflexia pe oglindă plană; imaginea în oglindă; legea Snell–Descartes; indicele optic, viteza și lungimea de undă; unghiul limită și reflexia totală; lama cu fețe plan-paralele; prisma optică; adâncimea aparentă.
-- Desene SVG cu interfața optică, normale, raze incidente, reflectate și refractate, marcate în mod distinct. Al doilea exemplu Snell ilustrează explicit cazul în care raza refractată se îndepărtează de normală.
-- Laborator nou cu glisoare pentru n₁, n₂ și unghiul de incidență: se calculează unghiul refractat sau, când este cazul, se identifică reflexia totală.
-- Test nou de 12 grile în secțiunea „Teste” → „Optică”.
-- Actualizarea păstrează Mecanică, Termodinamică și Electricitate, cu metodele, problemele și testele din 3.11.
+- **10 metode originale**, cu **20 de exemple rezolvate**, **40 de exerciții individuale** (indicii + soluții) și **16 grile originale**.
+- Lentile convergente: imagini reale și virtuale, raze principale, criterii după poziția obiectului.
+- Lentile divergente: imagini virtuale, semne algebrice.
+- Ecuația lentilelor subțiri, mărire transversală, dioptrii, lentile în contact și succesive.
+- Ochiul (modele școlare de corecție a miopiei/hipermetropiei), lupă și microscop.
+- Figuri de raze pentru cele trei cazuri de bază; laborator virtual interactiv pentru lentile convergente/divergente, cu focala și distanța obiectului reglabile.
+- Test nou „Lentile” — 12 grile de antrenament cu răspuns și explicație.
 
-## Principii didactice și limite
+## Convenția de semne
 
-- Unghiurile de incidență, reflexie și refracție sunt măsurate față de normala la suprafață. Schemele ilustrative nu sunt la scară.
-- Formula adâncimii aparente este tratată ca aproximație paraxială.
-- Indicele de refracție n din Optică nu trebuie confundat cu exponentul politropic n din Termodinamică.
-- Grilele și exemplele noi sunt originale. Filtrele de admitere sunt orientative; nu garantează corespondența cu programa oficială a fiecărei instituții și nu reprezintă subiecte oficiale.
-- Notațiile păstrate: cantitatea de substanță ν, masa molară μ, căldura latentă specifică λ, căldurile molare C_v și C_p, proporționalitatea ∝, E energia mecanică, E_p, E_pg, E_pe, μ și F_f pentru frecare la alunecare.
+Pentru obiect real: `d_o>0`. Pentru lentila convergentă `f>0`, pentru divergentă `f<0`. Imaginea reală are `d_i>0`; imaginea virtuală `d_i<0`. Formula `1/f=1/d_o+1/d_i`; mărirea algebrică `β=−d_i/d_o`. Convergența `C=1/f`, cu focala în metri și C în dioptrii.
 
-## Publicare pe GitHub Pages
+## Continuitate și surse
 
-Încarcă în rădăcina repository-ului `fizicaadmitere` aceste cinci fișiere: `index.html`, `style.css`, `date.js`, `app.js`, `README.md`. Înlocuiește fișierele din versiunea anterioară și apasă „Commit changes”. Configurarea Pages (`main` / `root`) rămâne neschimbată.
+Tot conținutul 3.12 este păstrat: Mecanică, Termodinamică, Electricitate, Optică (reflexie/refracție). Exemplele și problemele sunt originale. Etichetele de admitere sunt orientative, nu revendicări de subiecte oficiale. În afara opticii rămân valabile notațiile agreate: ν, μ, λ, C_v, C_p, E, E_p, E_pg, E_pe, μ și F_f la frecare, ∝ proporționalitate.
 
-La modificările ulterioare, crește versiunea din `index.html` pentru a evita încărcarea din cache. După publicare verifică numărul versiunii din subsolul site-ului.
+## Actualizare GitHub Pages
+
+Încarcă la rădăcina repository-ului `fizicaadmitere` fișierele `index.html`, `style.css`, `date.js`, `app.js`, `README.md`, înlocuindu-le pe cele existente. Apasă **Commit changes**. Publicarea rămâne din `main /(root)`.
+
+Pentru orice situație în care lentila este foarte aproape de focar, imaginea reală/virtuală poate fi în afara cadrului laboratorului; poziția numerică afișată rămâne cea determinată de formula lentilei. Construcțiile folosesc aproximația paraxială.

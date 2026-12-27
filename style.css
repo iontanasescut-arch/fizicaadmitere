@@ -151,3 +151,8 @@
 /* Figuri lizibile pentru ediția 3.10, inclusiv pe telefon */
 .worked-graph .method-figure{width:min(100%,500px)}
 .method-intro .method-figure{width:min(100%,460px)}
+
+/* 3.13 – diagrame optice responsive; etichetele păstrează lizibilitatea */
+#lensGraph313 svg{display:block;width:100%;height:auto;max-height:360px;}
+#lensGraph313{overflow:hidden;}
+#lensKind313{width:100%;max-width:100%;border:1px solid #cbd9e7;border-radius:10px;padding:.65rem;background:white;color:#193450;}
